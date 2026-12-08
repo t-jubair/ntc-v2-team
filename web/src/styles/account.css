@@ -1,0 +1,6 @@
+dialog{background:#0f0f0f;color:var(--text);border:1px solid var(--line);border-radius:22px;padding:24px;width:min(420px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.8)}dialog label{display:block;margin:10px 0}
+dialog input:not([type=checkbox]),dialog select{display:block;width:100%;padding:9px;background:#181818;color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit}
+dialog textarea{display:block;width:100%;min-height:80px;padding:9px;background:#181818;color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit;resize:vertical}
+.application-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}.application-card h2{font-size:20px;margin:0 0 8px}.application-card .muted,.application-status{color:var(--muted)}.application-state{text-transform:capitalize;font-weight:700;color:var(--text)}.application-status .field input{width:100%;padding:9px;background:#181818;color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit}.application-card .btn{margin-top:8px}
+@media(max-width:700px){.application-grid{grid-template-columns:1fr}}
