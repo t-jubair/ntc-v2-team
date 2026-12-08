@@ -257,7 +257,7 @@ do $$ declare tab text; begin
 end $$;
 
 drop function if exists public.admin_check(uuid);
-create function public.admin_check(t uuid, allowed text[] default null) returns text
+create or replace function public.admin_check(t uuid, allowed text[] default null) returns text
 language plpgsql security definer set search_path='' as $$
 declare a public.admin_sessions;
 begin

@@ -3,7 +3,7 @@ create extension if not exists pgcrypto with schema extensions;
 alter table public.profiles add column exam_code text unique;
 alter table public.registrations add column score numeric(7,2) check(score>=0), add column attended boolean not null default false;
 
-create function public.set_exam_code() returns trigger language plpgsql security definer set search_path='' as $$
+create or replace function public.set_exam_code() returns trigger language plpgsql security definer set search_path='' as $$
 begin
  if tg_op='UPDATE' and old.exam_code is not null then new.exam_code:=old.exam_code; return new; end if;
  loop
@@ -20,7 +20,7 @@ create table public.admin_sessions(token uuid primary key default gen_random_uui
 alter table public.admin_secret enable row level security;
 alter table public.admin_sessions enable row level security;
 
-create function public.set_admin_password(p text) returns void language plpgsql security definer set search_path='' as $$
+create or replace function public.set_admin_password(p text) returns void language plpgsql security definer set search_path='' as $$
 begin
  if pg_catalog.length(p)<20 then raise exception 'Use at least 20 characters'; end if;
  insert into public.admin_secret(id,hash) values(1,extensions.crypt(pg_catalog.encode(extensions.digest(p,'sha256'),'hex'),extensions.gen_salt('bf',10)))
@@ -29,7 +29,7 @@ begin
 end $$;
 revoke execute on function public.set_admin_password(text) from public,anon,authenticated;
 
-create function public.admin_login(p text) returns uuid language plpgsql security definer set search_path='' as $$
+create or replace function public.admin_login(p text) returns uuid language plpgsql security definer set search_path='' as $$
 declare h pg_catalog.text; t pg_catalog.uuid; x pg_catalog.text:=pg_catalog.encode(extensions.digest(p,'sha256'),'hex');
 begin
  select hash into h from public.admin_secret;
@@ -39,7 +39,7 @@ begin
  return t;
 end $$;
 
-create function public.admin_check(t uuid) returns void language plpgsql security definer set search_path='' as $$
+create or replace function public.admin_check(t uuid) returns void language plpgsql security definer set search_path='' as $$
 begin if not exists(select 1 from public.admin_sessions where token=t and expires>pg_catalog.now()) then raise exception 'Session expired'; end if; end $$;
 revoke execute on function public.admin_check(uuid) from public,anon,authenticated;
 
@@ -59,7 +59,7 @@ begin
    from public.volunteers v join public.profiles p on p.id=v.user_id join auth.users u on u.id=v.user_id));
 end $$;
 
-create function public.admin_update(t uuid,reg uuid,p_status text,p_score numeric,p_attended boolean) returns void
+create or replace function public.admin_update(t uuid,reg uuid,p_status text,p_score numeric,p_attended boolean) returns void
 language plpgsql security definer set search_path='' as $$
 begin
  perform public.admin_check(t);
@@ -67,7 +67,7 @@ begin
  if not found then raise exception 'Registration not found'; end if;
 end $$;
 
-create function public.admin_logout(t uuid) returns void language sql security definer set search_path='' as
+create or replace function public.admin_logout(t uuid) returns void language sql security definer set search_path='' as
 $$ delete from public.admin_sessions where token=t $$;
 
 create or replace function public.admin_update_profile(t uuid,p_id uuid,p_name text,p_phone text,p_school text,p_class int,p_guardian text,p_consent boolean)
@@ -373,7 +373,7 @@ do $$ declare tab text; begin
 end $$;
 
 drop function if exists public.admin_check(uuid);
-create function public.admin_check(t uuid, allowed text[] default null) returns text
+create or replace function public.admin_check(t uuid, allowed text[] default null) returns text
 language plpgsql security definer set search_path='' as $$
 declare a public.admin_sessions;
 begin
