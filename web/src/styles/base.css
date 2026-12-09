@@ -37,20 +37,24 @@ section.sec{padding:72px 0}
 .tiles{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .tile{width:140px;text-align:center}
 .tile small{display:block;margin-top:12px;color:var(--muted);font-weight:500}
-.fl{--h:150px;--hh:75px;position:relative;height:var(--h);perspective:800px;font:700 84px/var(--h) Sora,sans-serif;font-variant-numeric:tabular-nums;color:#0a0a0a}
+.fl{--h:150px;--hh:75px;position:relative;height:var(--h);perspective:900px;font:700 84px/var(--h) Sora,sans-serif;font-variant-numeric:tabular-nums;color:#0a0a0a;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.55)}
 .fl .t,.fl .b,.fl .f{position:absolute;left:0;right:0;height:var(--hh)}
-.fl .t,.fl .b{overflow:hidden;background:var(--text)}
+.fl .t,.fl .b{overflow:hidden;background:var(--text);z-index:1}
 .fl .t{top:0;border-radius:12px 12px 0 0}
 .fl .b{top:var(--hh);border-radius:0 0 12px 12px;background:#DEDCD5}
-.fl .f{top:var(--hh);transform-origin:top;transform-style:preserve-3d;z-index:2}
+.fl .f{top:0;transform-origin:bottom;transform-style:preserve-3d;z-index:3;pointer-events:none}
 .fl .ff,.fl .fb{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
-.fl .ff{background:#DEDCD5;border-radius:0 0 12px 12px}
-.fl .fb{background:var(--text);border-radius:12px 12px 0 0;transform:rotateX(180deg)}
+.fl .ff{background:var(--text);border-radius:12px 12px 0 0}
+.fl .fb{background:#DEDCD5;border-radius:0 0 12px 12px;transform:rotateX(180deg)}
 .fl span{display:block;height:var(--h);text-align:center}
-.fl .b span,.fl .ff span{margin-top:calc(var(--hh) * -1)}
-.fl::after{content:"";position:absolute;left:0;right:0;top:calc(var(--hh) - 1.5px);height:3px;background:#000;z-index:5}
-.fl.go .f{animation:fold .6s ease-in-out forwards}
-@keyframes fold{to{transform:rotateX(180deg)}}
+.fl .b span,.fl .fb span{margin-top:calc(var(--hh) * -1)}
+.fl::after{content:"";position:absolute;left:0;right:0;top:calc(var(--hh) - 1.5px);height:3px;background:#000;z-index:5;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.fl.go .f{animation:fold .58s cubic-bezier(.38,.05,.22,1) forwards}
+.fl.go .ff{animation:flip-shade-top .58s ease-in forwards}
+.fl.go .fb{animation:flip-shade-bot .58s ease-out forwards}
+@keyframes fold{0%{transform:rotateX(0deg)}75%{transform:rotateX(-184deg)}100%{transform:rotateX(-180deg)}}
+@keyframes flip-shade-top{0%{filter:brightness(1)}50%{filter:brightness(.72)}100%{filter:brightness(.72)}}
+@keyframes flip-shade-bot{0%,45%{filter:brightness(.76)}100%{filter:brightness(1)}}
 .cdmsg{text-align:center;color:var(--muted);margin-bottom:26px}
 .soon{border:1px dashed var(--line);border-radius:10px;padding:36px;text-align:center;color:var(--muted);max-width:640px;margin:0 auto}
 .seg{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
