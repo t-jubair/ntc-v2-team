@@ -1,4 +1,4 @@
--- Run once, after schema.sql and seed.sql
+-- Run once, after schema.sql.
 create extension if not exists pgcrypto with schema extensions;
 alter table public.profiles add column exam_code text unique;
 alter table public.registrations add column score numeric(7,2) check(score>=0), add column attended boolean not null default false;
@@ -114,22 +114,23 @@ begin
   fee=excluded.fee,min_class=excluded.min_class,max_class=excluded.max_class,is_open=excluded.is_open;
 end $$;
 
--- Phase 1 expansion. Run after the original supabase/admin.sql on existing
--- deployments. Fresh installs already include this migration in admin.sql.
--- All browser writes go through role-checked RPCs.
+-- Role-checked admin operations and public CMS RPCs.
 create extension if not exists pgcrypto with schema extensions;
+
+insert into public.events(slug,name,category,team_min,team_max,fee,min_class,max_class,is_open) values ('quiz-tv-series','TV Series Quiz','pass',1,1,null,7,12,false),('valorant','Valorant','game',5,5,500,null,null,true),('minecraft','Minecraft','game',1,1,250,null,null,true) on conflict(slug) do nothing;
 
 create table if not exists public.site_config(
  id boolean primary key default true check(id), maintenance_mode boolean not null default false,
  maintenance_message text not null default 'We will be back shortly.', registrations_open boolean not null default false,
  volunteer_apps_open boolean not null default false, ca_apps_open boolean not null default false,
  results_public boolean not null default false, announcement_enabled boolean not null default false,
- announcement_text text not null default '', announcement_url text not null default '',
+ announcement_text text not null default '', announcement_url text not null default '', teaser_video_url text not null default 'https://www.facebook.com/share/r/1CWLD845Nu/',
  event_start timestamptz, registration_deadline timestamptz,
  bkash_number text not null default '', nagad_number text not null default '', rocket_number text not null default '', payment_instructions text not null default '',
  show_schedule boolean not null default true, show_sponsors boolean not null default true, show_faqs boolean not null default true,
  show_gallery boolean not null default true, show_notices boolean not null default true, show_certificate_verification boolean not null default true,
  updated_at timestamptz not null default now());
+alter table public.site_config add column if not exists teaser_video_url text not null default 'https://www.facebook.com/share/r/1CWLD845Nu/';
 insert into public.site_config(id) values(true) on conflict(id) do nothing;
 
 alter table public.profiles add column if not exists referred_by_ca text;
@@ -219,6 +220,7 @@ create table if not exists public.site_content(
  id boolean primary key default true check(id), organizers jsonb not null default '[]', contact_phone text not null default '', contact_email text not null default '',
  social_links jsonb not null default '[]', venue_name text not null default '', venue_address text not null default '', venue_url text not null default '', updated_at timestamptz not null default now());
 insert into public.site_content(id) values(true) on conflict(id) do nothing;
+update public.site_content set organizers='[{"name":"Anis Hossain","role":"Organizer"},{"name":"Ahnaf Hassan Orko","role":"Organizer"},{"name":"Rayeed Ashrafee","role":"Organizer"},{"name":"Akm Shajadul Haque Alif","role":"Organizer"},{"name":"Sayara Zaman","role":"Organizer"},{"name":"Ibtesam Rahman","role":"Organizer"}]'::jsonb where id=true and organizers='[]'::jsonb;
 create table if not exists public.walk_in_participants(
  id uuid primary key default gen_random_uuid(), exam_code text not null unique check(exam_code ~ '^[0-9]{6}$'), full_name text not null,
  email text not null default '', phone text not null default '', school text not null default '', class int check(class between 5 and 13),
@@ -486,7 +488,7 @@ create or replace function public.admin_save_site_config(t uuid,p_config jsonb) 
  perform public.admin_check(t,array['cms_editor']);
  update public.site_config set maintenance_mode=coalesce((p_config->>'maintenance_mode')::pg_catalog.bool,false),maintenance_message=pg_catalog.left(coalesce(p_config->>'maintenance_message',''),500),
  registrations_open=coalesce((p_config->>'registrations_open')::pg_catalog.bool,false),volunteer_apps_open=coalesce((p_config->>'volunteer_apps_open')::pg_catalog.bool,false),ca_apps_open=coalesce((p_config->>'ca_apps_open')::pg_catalog.bool,false),results_public=coalesce((p_config->>'results_public')::pg_catalog.bool,false),
- announcement_enabled=coalesce((p_config->>'announcement_enabled')::pg_catalog.bool,false),announcement_text=pg_catalog.left(coalesce(p_config->>'announcement_text',''),500),announcement_url=pg_catalog.left(coalesce(p_config->>'announcement_url',''),500),
+ announcement_enabled=coalesce((p_config->>'announcement_enabled')::pg_catalog.bool,false),announcement_text=pg_catalog.left(coalesce(p_config->>'announcement_text',''),500),announcement_url=pg_catalog.left(coalesce(p_config->>'announcement_url',''),500),teaser_video_url=pg_catalog.left(coalesce(p_config->>'teaser_video_url',''),500),
  event_start=nullif(p_config->>'event_start','')::pg_catalog.timestamptz,registration_deadline=nullif(p_config->>'registration_deadline','')::pg_catalog.timestamptz,
  bkash_number=pg_catalog.left(coalesce(p_config->>'bkash_number',''),40),nagad_number=pg_catalog.left(coalesce(p_config->>'nagad_number',''),40),rocket_number=pg_catalog.left(coalesce(p_config->>'rocket_number',''),40),payment_instructions=pg_catalog.left(coalesce(p_config->>'payment_instructions',''),1000),
  show_schedule=coalesce((p_config->>'show_schedule')::pg_catalog.bool,true),show_sponsors=coalesce((p_config->>'show_sponsors')::pg_catalog.bool,true),show_faqs=coalesce((p_config->>'show_faqs')::pg_catalog.bool,true),show_gallery=coalesce((p_config->>'show_gallery')::pg_catalog.bool,true),show_notices=coalesce((p_config->>'show_notices')::pg_catalog.bool,true),show_certificate_verification=coalesce((p_config->>'show_certificate_verification')::pg_catalog.bool,true),updated_at=pg_catalog.now() where id=true;
@@ -888,3 +890,72 @@ end $$;
 
 -- If the prior deployment never set an admin password, run this once in SQL Editor.
 -- select public.set_admin_password($pw$PUT-A-NEW-PASSWORD-OF-AT-LEAST-20-CHARACTERS-HERE$pw$);
+
+insert into public.events(slug,name,category,team_min,team_max,fee,min_class,max_class,is_open) values
+('cp','Competitive Programming (CP)','prog',1,1,250,9,12,true),
+('code-debugging','Code Debugging','prog',1,1,150,9,12,true),
+('lfr','Line Follower Robot (LFR)','robo',1,3,600,null,null,true),
+('quiz-marvel-dc','Marvel / DC Quiz','pass',1,1,null,7,12,false),
+('quiz-anime','Anime Quiz','pass',1,1,null,null,null,false),
+('quiz-tv-series','TV Series Quiz','pass',1,1,null,7,12,false),
+('quiz-gaming','Gaming Quiz','pass',1,1,null,null,null,false),
+('chrome-dino-run','Chrome Dino Run','pass',1,1,null,null,null,false),
+('it-olympiad','IT Olympiad','pass',1,1,null,7,12,false),
+('project-display','Project Display','disp',1,3,0,7,12,true),
+('wall-magazine','Wall Magazine','disp',1,3,0,7,12,true),
+('ai-video','AI-Generated Video','subm',1,1,0,null,null,true),
+('poster-designing','Poster Designing','subm',1,1,0,null,null,true),
+('gaming-montage','Gaming Montage','subm',1,1,0,null,null,true),
+('mobile-photography','Mobile Photography','subm',1,1,250,null,null,true),
+('digital-art-display','Digital Art Display','subm',1,1,250,null,null,true),
+('tech-crack','Tech Crack','conf',1,4,1000,null,null,true),
+('startup-pitch','Startup Pitch','conf',1,1,600,9,12,true),
+('e-football','E-Football','game',1,1,200,null,null,true),
+('mlbb','MLBB','game',5,5,350,null,null,true),
+('valorant','Valorant','game',5,5,500,null,null,true),
+('minecraft','Minecraft','game',1,1,250,null,null,true),
+('clash-royale','Clash Royale','game',1,1,250,null,null,true),
+('prompt-challenge','Prompt Challenge','spec',1,1,100,null,null,true),
+('rubiks-cube','Rubik’s Cube','spec',1,1,100,null,null,true),
+('speed-typing','Speed Typing','spec',1,1,0,null,null,true)
+on conflict (slug) do nothing;
+
+insert into public.schedule_slots(day,starts_at,ends_at,title,event_slug,sort_order) select v.day,v.starts_at,v.ends_at,v.title,nullif(v.event_slug,''),v.sort_order from (values
+('Day 1 · Thursday, 4 Feb 2027','8:30','','Reporting','',1),
+('Day 1 · Thursday, 4 Feb 2027','9:00','10:00','Opening Ceremony','',2),
+('Day 1 · Thursday, 4 Feb 2027','10:00','4:00','Project Display Setup','project-display',3),
+('Day 1 · Thursday, 4 Feb 2027','10:10','10:40','IT Olympiad','it-olympiad',4),
+('Day 1 · Thursday, 4 Feb 2027','10:50','11:20','Marvel/DC Quiz','quiz-marvel-dc',5),
+('Day 1 · Thursday, 4 Feb 2027','11:30','12:00','Speed Typing','speed-typing',6),
+('Day 1 · Thursday, 4 Feb 2027','12:10','1:00','Clash Royale','clash-royale',7),
+('Day 1 · Thursday, 4 Feb 2027','1:00','2:00','Break','',8),
+('Day 1 · Thursday, 4 Feb 2027','2:00','3:00','MLBB Final','mlbb',9),
+('Day 1 · Thursday, 4 Feb 2027','2:00','3:00','Prompt Challenge','prompt-challenge',10),
+('Day 1 · Thursday, 4 Feb 2027','3:10','4:00','Minecraft','minecraft',11),
+('Day 1 · Thursday, 4 Feb 2027','3:10','3:40','Gaming Quiz','quiz-gaming',12),
+('Day 1 · Thursday, 4 Feb 2027','3:40','4:00','Rubik’s Cube','rubiks-cube',13),
+('Day 1 · Thursday, 4 Feb 2027','4:00','5:00','Workshop / Stage','',14),
+('Day 2 · Friday, 5 Feb 2027','8:30','','Reporting','',15),
+('Day 2 · Friday, 5 Feb 2027','9:00','9:50','Code Debugging','code-debugging',16),
+('Day 2 · Friday, 5 Feb 2027','10:00','4:00','Project Display (Silent Judging)','project-display',17),
+('Day 2 · Friday, 5 Feb 2027','10:00','12:00','Competitive Programming','cp',18),
+('Day 2 · Friday, 5 Feb 2027','10:00','12:00','Line Follower Robot (LFR)','lfr',19),
+('Day 2 · Friday, 5 Feb 2027','10:00','11:00','Wall Magazine Setup','wall-magazine',20),
+('Day 2 · Friday, 5 Feb 2027','10:30','11:00','TV Series Quiz','quiz-tv-series',21),
+('Day 2 · Friday, 5 Feb 2027','11:00','12:00','Wall Magazine Judging','wall-magazine',22),
+('Day 2 · Friday, 5 Feb 2027','12:30','2:00','Break','',23),
+('Day 2 · Friday, 5 Feb 2027','2:00','4:00','Tech Crack','tech-crack',24),
+('Day 2 · Friday, 5 Feb 2027','2:00','3:00','E-Football Final','e-football',25),
+('Day 2 · Friday, 5 Feb 2027','3:10','4:00','Anime Quiz','quiz-anime',26),
+('Day 2 · Friday, 5 Feb 2027','4:00','5:00','Workshop / Stage','',27),
+('Day 3 · Saturday, 6 Feb 2027','8:30','','Reporting','',28),
+('Day 3 · Saturday, 6 Feb 2027','9:30','11:30','Valorant','valorant',29),
+('Day 3 · Saturday, 6 Feb 2027','10:00','12:00','Startup Pitch','startup-pitch',30),
+('Day 3 · Saturday, 6 Feb 2027','10:00','12:00','Project Display Judging','project-display',31),
+('Day 3 · Saturday, 6 Feb 2027','12:10','1:00','Chrome Dino Run','chrome-dino-run',32),
+('Day 3 · Saturday, 6 Feb 2027','1:00','2:00','Break','',33),
+('Day 3 · Saturday, 6 Feb 2027','2:05','3:00','Workshop / Stage','',34),
+('Day 3 · Saturday, 6 Feb 2027','3:10','4:20','Speech, Performance','',35),
+('Day 3 · Saturday, 6 Feb 2027','4:30','5:30','Prize Giving','',36),
+('Day 3 · Saturday, 6 Feb 2027','5:30','6:00','Break','',37),
+('Day 3 · Saturday, 6 Feb 2027','6:00','8:00','Concert','',38)) as v(day,starts_at,ends_at,title,event_slug,sort_order) where not exists(select 1 from public.schedule_slots);
