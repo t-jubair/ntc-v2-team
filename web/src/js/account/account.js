@@ -12,15 +12,17 @@ Promise.all([sb.rpc("get_public_config"),sb.from("events").select("slug,name,cat
 function ask(title,fields,label,run){
  const d=el("dialog"),f=el("form"),msg=el("p");msg.setAttribute("role","alert");
  f.append(el("h3",{textContent:title}));
+ const no=el("button",{type:"button",className:"dialog-close",textContent:"×",ariaLabel:"Close",title:"Close",onclick:()=>d.close()});
+ f.append(no);
  for(const [name,text,type="text",req=true,value] of fields){
   if(type==="note"){f.append(el("p",{className:"muted",textContent:text}));continue}
   const l=el("label",{textContent:text+" "});
   const i=Array.isArray(type)?el("select"):type==="textarea"?el("textarea"):el("input",{type});
   if(Array.isArray(type))type.forEach(([v,t])=>i.append(new Option(t,v)));
   i.name=name;i.required=req;if(value!==undefined)i.value=value;l.append(i);f.append(l)}
- const ok=el("button",{className:"btn sm",textContent:label}),no=el("button",{type:"button",className:"btn o sm",textContent:"Close",onclick:()=>d.close()}),paidRegistration=title.startsWith("Register:")&&fields.some(x=>x[0]==="payment_info");let slide=null;
+ const ok=el("button",{className:"btn sm",textContent:label}),paidRegistration=title.startsWith("Register:")&&fields.some(x=>x[0]==="payment_info");let slide=null;
  if(paidRegistration){ok.hidden=true;const range=el("input",{type:"range",min:0,max:100,value:0,step:1,"aria-label":"Slide to confirm paid registration"}),track=el("label",{className:"slide-confirm"},el("span",{textContent:"Slide to confirm registration"}),range);range.oninput=()=>{track.style.setProperty("--slide-progress",range.value+"%");if(+range.value===100){ok.hidden=false;f.requestSubmit();setTimeout(()=>{if(range.isConnected){range.value=0;track.style.setProperty("--slide-progress","0%");ok.hidden=true}},450)}};slide=track}
- f.append(slide||document.createTextNode(""),ok," ",no,msg);d.append(f);document.body.append(d);d.onclose=()=>d.remove();d.showModal();
+ f.append(slide||document.createTextNode(""),ok," ",msg);d.append(f);document.body.append(d);d.onclose=()=>d.remove();d.showModal();
  f.onsubmit=async e=>{e.preventDefault();ok.disabled=true;
   const v=Object.fromEntries(new FormData(f));f.querySelectorAll("[type=checkbox]").forEach(c=>v[c.name]=c.checked);
   try{const note=await run(v);if(note)msg.textContent=note;else d.close()}catch(x){msg.textContent=x.message}
