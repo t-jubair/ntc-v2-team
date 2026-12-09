@@ -10,8 +10,8 @@ insert into public.events(slug,name,category,team_min,team_max,fee,min_class,max
 
 create table if not exists public.site_config(
  id boolean primary key default true check(id), maintenance_mode boolean not null default false,
- maintenance_message text not null default 'We will be back shortly.', registrations_open boolean not null default false,
- volunteer_apps_open boolean not null default false, ca_apps_open boolean not null default false,
+ maintenance_message text not null default 'We will be back shortly.', registrations_open boolean not null default true,
+ volunteer_apps_open boolean not null default true, ca_apps_open boolean not null default true,
  results_public boolean not null default false, announcement_enabled boolean not null default false,
  announcement_text text not null default '', announcement_url text not null default '', teaser_video_url text not null default 'https://www.facebook.com/share/r/1CWLD845Nu/',
  event_start timestamptz, registration_deadline timestamptz,

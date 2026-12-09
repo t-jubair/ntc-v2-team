@@ -1,8 +1,12 @@
 create table public.profiles(
  id uuid primary key references auth.users on delete cascade,
  full_name text not null check(length(full_name) between 2 and 100),
+ address text not null default '' check(length(address)<=300),
  phone text not null check(length(phone)<=20), school text not null check(length(school)<=150),
  class int not null check(class between 5 and 13), -- 13 = university
+ avatar_url text not null default '' check(length(avatar_url)<=250000),
+ facebook_url text not null default '' check(length(facebook_url)<=300),
+ instagram_url text not null default '' check(length(instagram_url)<=300),
  guardian_phone text check(length(guardian_phone)<=20), consent boolean not null default false);
 create table public.admins(user_id uuid primary key references auth.users on delete cascade);
 create table public.events(slug text primary key, name text not null, category text not null,
@@ -25,7 +29,7 @@ create function public.register(p_event text,p_team text,p_members text[],p_txn 
 language plpgsql security definer set search_path='' as $$
 declare p public.profiles; e public.events; emails pg_catalog.text[]; rid pg_catalog.uuid;
 begin
- if pg_catalog.now() < timestamptz '2026-12-15 00:00+06' then raise exception 'Registration is not open yet'; end if;
+ -- Release timing open; site_config controls registration availability in admin.sql.
  select * into p from public.profiles where id=auth.uid();
  if p.id is null then raise exception 'Complete your profile first'; end if;
  select * into e from public.events where slug=p_event;
