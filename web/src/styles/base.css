@@ -94,4 +94,4 @@ footer{background:var(--surface);border-top:1px solid var(--line);padding:44px 0
 .fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
 footer h3{font-size:16px;margin-bottom:10px}footer a{display:block;color:var(--muted);text-decoration:none;margin-bottom:4px}footer a:hover{color:var(--text)}
 @media(max-width:760px){.seg>*{grid-column:span 6!important}.two{grid-template-columns:1fr}.brand{display:none}.bar{padding-left:10px}dl{grid-template-columns:1fr}.fl{--h:104px;--hh:52px;font-size:58px}.tile{width:104px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fl.go .f{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
