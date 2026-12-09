@@ -15,17 +15,17 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 
 ---
 
-## Phase 0 — Setup and safety ⬜
-- [ ] 0.1 Local copy with push to the original disabled ✅
-- [ ] 0.2 New GitHub repo for v2 (your account)
-- [ ] 0.3 New Supabase project for v2, with all SQL migrations and seed data run
+## Phase 0 — Setup and safety 🟨
+- [x] 0.1 Local copy with push to the original disabled ✅
+- [x] 0.2 Private GitHub repo `t-jubair/ntc-v2` ✅
+- [ ] 0.3 New Supabase project for v2 in a **different Supabase account** (decided 10 Dec), with all SQL migrations and seed data run ⏸
 - [ ] 0.4 Point the v2 copy at the new database (`config.js`)
 - [ ] 0.5 New Vercel project → demo link
 - [ ] 0.6 Baseline check: the copy looks and works exactly like the original
 - [ ] 0.7 Create the first admin account on the v2 database (you set the password yourself)
 
 ## Phase 1 — Brand, menu bar, global UI (your items 1.2, 1.3, 1.4, 1.5, 1.9, 1.10, 1.11, 1.12)
-- [ ] 1.1 Event logo prepared in all sizes (favicon, app icon, loader, menu bar)
+- [ ] 1.1 Event logo = the hero title artwork (decided 10 Dec). Square icons (favicon, app icon, loader) made from a part of it — choice pending
 - [ ] 1.2 Favicon = event logo (all pages, admin included) — *item 3*
 - [ ] 1.3 Loading screen uses the event logo instead of Cyber Hub — *item 11*
 - [ ] 1.4 Upgraded menu bar — *item 2*:
@@ -43,7 +43,7 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 
 ## Phase 2 — Home page (your items 1, 1.1, 1.6, 1.7, 1.8)
 - [ ] 2.1 Animated hero title: glitch/tech effect, moving cursor, lively 3D depth — *item 1*
-- [ ] 2.2 Animated hero background that isn't fully dark (the rest of the page background stays) — *item 1.1*
+- [ ] 2.2 Animated hero background that isn't fully dark: **living circuit board** with green pulses (decided 10 Dec); the rest of the page background stays — *item 1.1*
 - [ ] 2.3 Smooth transition from the hero into the next section — *item 8*
 - [ ] 2.4 Multi-timer countdown — *item 6*:
   - timers: registration opens · registration deadline · event day (all shown)
