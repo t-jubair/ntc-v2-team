@@ -1,0 +1,137 @@
+# SCPSC National Tech Carnival 1.0 — Upgrade Roadmap (v2)
+
+Owner / head: **Talha Jubair** · Working copy: `Documents/NTC_v2` · Started 10 Dec 2026
+
+## Ground rules (apply to every phase)
+
+1. **The original is never touched.** `github.com/scpscitcch/ntc`, `ntc-jade.vercel.app` and its Supabase database stay exactly as they are. In this folder, pushing to the original is switched off (`upstream` push URL is disabled).
+2. All work goes to a **separate copy**: its own GitHub repo, its own Supabase database and its own Vercel demo link.
+3. **Nothing is removed or deleted silently.** Anything that removes or replaces existing content, features or files is listed under "Needs your OK" and waits for a yes.
+4. **Keep the theme.** The dark background, neon green, fonts and glass style stay. We upgrade them; we don't replace them.
+5. **After every phase:** test → check every screen size (phone, tablet, laptop, desktop) → put up a demo link → tell you exactly what changed and where to test it → push to the v2 repo → bump the version.
+6. Every phase must work on phones, respect "reduced motion" settings, and produce no console errors.
+
+Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on you
+
+---
+
+## Phase 0 — Setup and safety ⬜
+- [ ] 0.1 Local copy with push to the original disabled ✅
+- [ ] 0.2 New GitHub repo for v2 (your account)
+- [ ] 0.3 New Supabase project for v2, with all SQL migrations and seed data run
+- [ ] 0.4 Point the v2 copy at the new database (`config.js`)
+- [ ] 0.5 New Vercel project → demo link
+- [ ] 0.6 Baseline check: the copy looks and works exactly like the original
+- [ ] 0.7 Create the first admin account on the v2 database (you set the password yourself)
+
+## Phase 1 — Brand, menu bar, global UI (your items 1.2, 1.3, 1.4, 1.5, 1.9, 1.10, 1.11, 1.12)
+- [ ] 1.1 Event logo prepared in all sizes (favicon, app icon, loader, menu bar)
+- [ ] 1.2 Favicon = event logo (all pages, admin included) — *item 3*
+- [ ] 1.3 Loading screen uses the event logo instead of Cyber Hub — *item 11*
+- [ ] 1.4 Upgraded menu bar — *item 2*:
+  - [ ] brand reads **SCPSCNTC 1.0** with the event logo
+  - [ ] more options, e.g. a "More" menu with Results, Certificate verification, FAQ, Fest protocols, Notices, Developers and Privacy
+  - [ ] better hover effect, plus a click animation or transition — *item 4*
+  - [ ] upgraded mobile menu drawer, and the logo stays visible on phones
+  - [ ] fix "Contact" being cut off at tablet width
+- [ ] 1.5 Button contrast fix **site-wide** so hover text is always readable — *item 5*
+- [ ] 1.6 Go-to-top / go-to-bottom buttons on every page — *item 9*
+- [ ] 1.7 Footer redesign — *item 10*: event name, logo, venue and map link, contact details, every page link, and an "Organized by IT Club + Cyber Hub · Powered by Ex-Cap" logo row
+- [ ] 1.8 Remove organizer names; show emergency contacts and developers instead — *item 12* (approved)
+- [ ] 1.9 Developers: add **Talha Jubair (Head)** — approved
+- [ ] 1.10 Change "2027" in the name to **"1.0"** everywhere (tab titles, headers, forms, admin, privacy). Dates such as "4–6 Feb 2027" stay as they are.
+
+## Phase 2 — Home page (your items 1, 1.1, 1.6, 1.7, 1.8)
+- [ ] 2.1 Animated hero title: glitch/tech effect, moving cursor, lively 3D depth — *item 1*
+- [ ] 2.2 Animated hero background that isn't fully dark (the rest of the page background stays) — *item 1.1*
+- [ ] 2.3 Smooth transition from the hero into the next section — *item 8*
+- [ ] 2.4 Multi-timer countdown — *item 6*:
+  - timers: registration opens · registration deadline · event day (all shown)
+  - before registration opens → "Registration opens" is the featured timer
+  - while registration is open → "Registration deadline" is featured
+  - after registration closes → "Event starts" is featured
+  - during the event → a live state; afterwards → "Thank you / results"
+  - uses server time, so a wrong phone clock can't break it; every timer stays aligned
+- [ ] 2.5 "Be part of the carnival" with three cards: **Volunteer · Campus Ambassador · Club Partner** — *item 7*
+- [ ] 2.6 "Our segments" grouped by category; hovering (or tapping on phones) a category shows its segments, each with a **Register** button — *item 7*
+- [ ] 2.7 More explanation on the home page (to confirm with you): key facts strip, how registration works, prizes and certificates, FAQ, venue
+- [ ] 2.8 Polish the existing sections (How to participate, Video teaser) — nothing removed
+
+## Phase 3 — Page redesigns (your items 13, 14, 15, 16)
+- [ ] 3.1 About page fully redesigned — *item 13*
+- [ ] 3.2 Event "Learn more" (segment detail) page fully redesigned — *item 15*
+- [ ] 3.3 Account registration page and form redesigned — *item 15*
+- [ ] 3.4 Event registration form redesigned (a proper step-by-step page instead of the small pop-up): team, payment, confirm — *item 15*
+- [ ] 3.5 Volunteer, CA and Club Partner application forms redesigned
+- [ ] 3.6 Contact page fully redesigned — *item 16*
+- [ ] 3.7 Maintenance page redesigned — *item 14*
+- [ ] 3.8 Profile page (`#my`) tidied, and its "Loading…" bug fixed
+
+## Phase 4 — Club Partner program (new, needed for 2.5)
+- [ ] 4.1 Database: Club Partner applications (fields to confirm: club name, institution, your designation, club logo, Facebook page, expected delegation size)
+- [ ] 4.2 Apply form in the profile page, with status shown
+- [ ] 4.3 Admin queue tab next to Volunteers and CAs (approve, reject, note, export CSV)
+
+## Phase 5 — Admin panel (your item 17)
+- [ ] 5.1 Full review of every admin tab (needs you to log in in the browser pane)
+- [ ] 5.2 Redesigned admin menu bar: grouped, searchable, easy on phones. **Nothing removed.**
+- [ ] 5.3 Event logo and favicon in admin
+- [ ] 5.4 Fix any admin bugs found in 5.1
+
+## Phase 6 — Installable web app (PWA)
+- [ ] 6.1 App manifest and icons (event logo); "Install app" button on Android and iPhone
+- [ ] 6.2 Works like an app: full screen, splash screen, offline fallback page
+- [ ] 6.3 Admin console installable as its own app (organizers' phones), with the QR scanner working inside the app
+- [ ] 6.4 Safe caching: never cache private data; new versions update automatically
+
+## Phase 7 — Security and error fixes (from the 10 Dec audit)
+- [ ] 7.1 Stop phone → email lookup leaking account emails
+- [ ] 7.2 Admin login attempt limit / lockout; old single-password login disabled (needs OK)
+- [ ] 7.3 Contact form spam protection
+- [ ] 7.4 Profile picture survives email confirmation on another device
+- [ ] 7.5 Phone number uniqueness enforced in the database
+- [ ] 7.6 FAQ section hidden-by-bug fixed
+- [ ] 7.7 Placeholder phone "+8801xxxxxxxxx" replaced with real contacts
+- [ ] 7.8 Events shown on the site but missing from the database (Valorant, Minecraft, TV Series Quiz) — **needs your decision**
+- [ ] 7.9 Payment numbers (bKash, Nagad, Rocket), event dates and deadline set in the v2 admin
+- [ ] 7.10 Venue shown twice on About fixed
+- [ ] 7.11 "Per frame" fee and team-size text mismatches — **needs your decision**
+- [ ] 7.12 Classes 5–6 allowed at sign-up but no events accept them — **needs your decision**
+- [ ] 7.13 Video teaser playback check / fix
+
+## Phase 8 — Final QA and handover
+- [ ] 8.1 Every page × every screen size check (overlaps, sideways scroll, cut-off text)
+- [ ] 8.2 Keyboard, screen-reader and reduced-motion checks
+- [ ] 8.3 Speed check (images, animations, load time on mobile data)
+- [ ] 8.4 Full flow test with a test account: sign up → register → admin approves → check-in → result → certificate
+- [ ] 8.5 Handover notes: what changed, how to move v2 to the live site when you decide
+
+---
+
+## Bigger gaps (not in your list — to plan after you decide)
+These features are promised by the site and its blueprint but don't exist yet:
+- Online submission upload for AI Video, Poster/Digital Art and Photography
+- Participant QR pass and admit card (the admin scanner expects one)
+- Cyber Pass (quiz entry)
+- Email notifications (registration received, approved, rejected)
+
+## Needs your OK (nothing here happens without a yes)
+| # | Change | Status |
+|---|---|---|
+| A | Remove organizer names from About/Contact | ✅ approved (item 12) |
+| B | Rename "2027" → "1.0" in the event name | ✅ approved |
+| C | Add Talha Jubair (Head) to Developers | ✅ approved |
+| D | Delete unused files: `web/npx`, old `web/src/js/admin/admin.js`, duplicate `web/admin.html` | ⏸ |
+| E | Disable the old single-password admin login | ⏸ |
+| F | Valorant / Minecraft / TV Series Quiz: add them to the database, or hide them from the site | ⏸ |
+
+## Content needed from you
+- Event logo file (PNG or SVG, ideally on a transparent background)
+- Emergency contact names and numbers
+- Registration open date and registration deadline (date and time)
+- bKash / Nagad / Rocket numbers (for the v2 demo only, or real ones)
+- Your developer card: role text and photo (optional)
+- Confirm the Club Partner form fields (4.1)
+
+## Version log
+- v2.0.0 — copy of the original at commit `f6a70e1` (10 Dec 2026)
