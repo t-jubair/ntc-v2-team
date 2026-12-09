@@ -31,3 +31,9 @@ label,.field{display:grid;gap:4px;color:var(--m)}
 button.nav-label{display:flex;justify-content:space-between;width:100%;background:none;border:0;cursor:pointer;margin:8px 0 2px;padding:6px 8px;font-weight:700}button.nav-label::after{content:"▾";transition:rotate .2s}.closed>button.nav-label::after{rotate:-90deg}.closed>.nav-item{display:none}
 .badge.warn{background:#ff3b30;border-color:#ff3b30;color:#fff;font-weight:700;margin:0 4px 4px 0}
 table:has(tbody:empty)::after{content:"No records to show";display:table-caption;caption-side:bottom;text-align:center;padding:28px;color:var(--m)}
+.participant-card summary{display:flex;flex-wrap:wrap;align-items:center;gap:10px;cursor:pointer;list-style:none}
+.admin-avatar-thumb{width:34px;height:34px;border-radius:10px;object-fit:cover;border:1px solid rgba(57,255,20,.45);flex:none;display:grid;place-items:center;background:#111a12;color:var(--g);font:700 12px system-ui,sans-serif}
+.admin-profile-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--l)}
+.admin-profile-photo{width:64px;height:64px;border-radius:16px;object-fit:cover;border:1.5px solid rgba(57,255,20,.55);flex:none;display:grid;place-items:center;background:#111a12;color:var(--g);font:700 20px system-ui,sans-serif}
+.admin-social-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.admin-social-pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;border:1px solid var(--l);background:#111a12;font-size:12px;text-decoration:none}
