@@ -177,7 +177,7 @@ function syncEventCatalog(rows){for(const row of rows){let item=EV.find(e=>e[0]=
 const referralParam=new URLSearchParams(location.search).get("ca");if(referralParam)sessionStorage.setItem("ca_referral",referralParam);
 
 function ask(title,fields,label,run){
- const d=el("dialog"),f=el("form"),msg=el("p");msg.setAttribute("role","alert");
+ const d=el("dialog",{className:"askx"}),f=el("form"),msg=el("p");msg.setAttribute("role","alert");
  f.append(el("h3",{textContent:title}));
  const no=el("button",{type:"button",className:"dialog-close",textContent:"×",ariaLabel:"Close",title:"Close",onclick:()=>d.close()});
  f.append(no);
@@ -203,7 +203,7 @@ const newPassword=()=>ask("Set a new password",[["password","New password (8+ ch
 
 /* ===== Full Login & Register Pages ===== */
 P.login=()=>`<section class="au-page" data-auth-ui="1"><div id="auth-mount" data-auth-mode="login"></div></section>`;
-P.register=()=>`<section class="au-page" data-auth-ui="1"><div id="auth-mount" data-auth-mode="register"></div></section>`;
+P.register=()=>{const w=when(),f=d=>fmtDhaka(d,{day:"numeric",month:"short",year:"numeric"});return `<section class="au-page au-page-reg" data-auth-ui="1"><div id="auth-mount" data-auth-mode="register"></div><aside class="au-side" aria-label="How registration works"><h2>How it works</h2><ol class="au-steps"><li><b>Create your account</b><span>One account for every event, your team and your certificates.</span></li><li><b>Register for events</b><span>Opens ${f(w.opens)}, closes ${f(w.closes)}.</span></li><li><b>Get confirmed</b><span>Your status and participant ID appear on your profile.</span></li></ol><div class="au-side-note"><b>Registering on campus?</b><span>The registration desk at SCPSC can create your account and take the fee in cash. It works the same way as online.</span></div><p class="au-side-help">Need help? <a href="#contact">Contact us</a></p></aside></section>`};
 
 function renderSignedInCard(mount){
  const name=currentProfile?.full_name||user.user_metadata?.full_name||user.email;
@@ -720,8 +720,8 @@ function applicationForm(kind,existing){const volunteer=kind==="Volunteer",field
  fields.forEach(f=>{if(existing&&existing[f[0]]!==undefined)f[4]=existing[f[0]]});
  ask((existing?"Edit ":"Apply for ")+kind+" application",fields,"Save application",async values=>{if(volunteer)await sb.rpc("submit_volunteer_application",{p_data:values}).then(must);else await sb.rpc("submit_ca_application",{p_data:values}).then(must);await showMine();return "Application saved."})}
 
-addEventListener("hashchange",showMine);
-addEventListener("hashchange",loadPublicResults);
+/* v2: load after the page has rendered (fixes "Loading…" staying on #my) */
+document.addEventListener("ntc:route",()=>{if(document.getElementById("my"))showMine();loadPublicResults()});
 async function loadPublicResults(){const slot=document.getElementById("public-results"),h=location.hash.slice(1);if(!slot||!h.startsWith("ev-")||!window.SITE_CONFIG.results_public||!window.EVENT_FLAGS?.[h.slice(3)]?.results_public)return;const {data,error}=await sb.rpc("public_results",{p_event:h.slice(3)});if(error||!data?.length)return;const t=el("table"),head=el("tr");["Rank","Participant ID","Name","Marks"].forEach(x=>head.append(el("th",{textContent:x})));t.append(head,...data.map(r=>{const tr=el("tr");[r.rank,r.exam_code,r.full_name,r.score].forEach(v=>tr.append(el("td",{textContent:v})));return tr}));slot.replaceChildren(el("h3",{textContent:"Published results"}),t)}
 async function loadMyNotifications(){const box=document.getElementById("my-notifications");if(!box)return;if(!user){box.textContent="Log in to see notifications.";return}const {data,error}=await sb.rpc("my_notifications");if(error){box.textContent="Notifications are unavailable right now.";return}box.replaceChildren(...(data||[]).map(n=>{const row=el("article",{className:"notification-item"},el("h3",{textContent:n.title}),el("p",{textContent:n.body}),el("time",{textContent:new Date(n.created_at).toLocaleString()}));if(n.link&&/^https?:\/\//i.test(n.link))row.append(el("a",{href:n.link,target:"_blank",rel:"noopener noreferrer",textContent:"Open"}));if(!n.read_at)row.append(el("button",{type:"button",className:"btn o sm",textContent:"Mark read",onclick:async()=>{await sb.from("user_notifications").update({read_at:new Date().toISOString()}).eq("id",n.id);row.classList.add("read");row.querySelector("button")?.remove()}}));return row}));if(!data?.length)box.textContent="No notifications yet."}
 async function loadMyCertificates(){const box=document.getElementById("my-certificates");if(!box)return;if(!user){box.textContent="Log in to see certificates issued to you.";return}const {data,error}=await sb.rpc("my_certificates");if(error){box.textContent="Certificates are unavailable right now.";return}box.replaceChildren(...(data||[]).map(c=>{const url=new URL("/verify/",location.origin);url.searchParams.set("code",c.code);return el("article",{className:"notification-item"},el("h3",{textContent:c.recipient_type+(c.event?" · "+c.event:"")}),el("p",{className:"copy-row"},el("span",{textContent:"Code: "+c.code}),el("button",{type:"button",className:"btn o sm copy-button",dataset:{copy:c.code},textContent:"Copy code"})),el("a",{href:url.toString(),textContent:"Verify certificate"}))}));if(!data?.length)box.textContent="No certificates have been issued to this account yet."}
@@ -792,22 +792,66 @@ async function register(slug){
  const p=must(await sb.from("profiles").select("id,class,guardian_phone,consent").eq("id",user.id).maybeSingle());
  if(!p)return profile(()=>register(slug));
  const e=must(await sb.from("events").select("*").eq("slug",slug).single());
- const f=[];
- if(p.class<13&&(!p.consent||!p.guardian_phone)){
-  f.push(["guardian_note","Students in Classes 5–12 need a guardian phone number and consent to enter events.","note"]);
-  f.push(["guardian_phone","Guardian phone number","tel",true,p.guardian_phone||""]);
-  f.push(["consent","My guardian knows and consents","checkbox",true,!!p.consent]);
- }
- if(e.team_max>1){f.push(["team","Team name"]);for(let i=1;i<e.team_max;i++)f.push(["m"+i,"Teammate "+i+" email","email",i<e.team_min])}
- if(e.fee>0){f.push(["txn","Payment transaction ID (required unless fully discounted)","text",false]);f.push(["payer_phone","Sender phone / bKash, Nagad or Rocket number","tel",false]);f.push(["promo","Promo code (optional)","text",false])}
- if(e.fee>0){const pay=window.SITE_CONFIG;f.unshift(["payment_info",`Payment: ৳${e.fee}. bKash ${pay.bkash_number||"—"} · Nagad ${pay.nagad_number||"—"} · Rocket ${pay.rocket_number||"—"}. ${pay.payment_instructions||""}`,"note"]);}
- f.push(["agree","I accept the privacy policy and fest protocols","checkbox"]);
- ask("Register: "+e.name,f,"Register",async v=>{
-  if(p.class<13&&(!p.consent||!p.guardian_phone)){
-   must(await sb.from("profiles").update({guardian_phone:v.guardian_phone.trim(),consent:!!v.consent}).eq("id",user.id));
+ const needGuardian=p.class<13&&(!p.consent||!p.guardian_phone);
+ regWizard(e,p,needGuardian,async v=>{
+  if(needGuardian){
+   must(await sb.from("profiles").update({guardian_phone:String(v.guardian_phone||"").trim(),consent:!!v.consent}).eq("id",user.id));
   }
   must(await sb.rpc("register",{p_event:slug,p_team:v.team||null,p_txn:v.txn||null,p_members:Object.keys(v).filter(k=>/^m\d/.test(k)&&v[k]).map(k=>v[k]),p_payer_phone:v.payer_phone||null,p_promo:v.promo||null}));
-  showMine();return "Registered. Status: pending review."})}
+  showMine();})}
+
+/* v2 Phase 3: step-by-step event registration (details → payment → confirm). Same checks and the same "register" call as before. */
+function regWizard(e,p,needGuardian,submit){
+ const pay=window.SITE_CONFIG||{},paid=e.fee>0,isTeam=e.team_max>1;
+ const steps=[["details","Details"],...(paid?[["payment","Payment"]]:[]),["confirm","Confirm"]];
+ const d=el("dialog",{className:"regx"}),f=el("form",{noValidate:true}),msg=el("p",{className:"regx-msg"});msg.setAttribute("role","alert");
+ const field=(name,label,type="text",req=true,value="",hint="",opt=!hint)=>{const i=el("input",{type,name,required:req});if(type==="checkbox")i.checked=!!value;else i.value=value||"";if(type==="tel")i.autocomplete="tel";const l=el("label",{className:type==="checkbox"?"regx-check":"regx-field"});if(type==="checkbox")l.append(i,el("span",{textContent:label}));else l.append(el("span",{textContent:label+(req||!opt?"":" (optional)")}),i);if(hint)l.append(el("small",{textContent:hint}));return l};
+ const size=e.team_max>1?(e.team_min===e.team_max?`Team of ${e.team_max}`:`Team of ${e.team_min}–${e.team_max}`):"Solo";
+ const close=el("button",{type:"button",className:"dialog-close",textContent:"×",ariaLabel:"Close",title:"Close",onclick:()=>d.close()});
+ const head=el("div",{className:"regx-head"},el("small",{textContent:"Event registration"}),el("h3",{textContent:e.name}),el("p",{textContent:[size,paid?"৳"+e.fee:"Free"].join(" · ")}));
+ const bar=el("ol",{className:"regx-steps"},...steps.map(([,t],i)=>el("li",{},el("i",{textContent:String(i+1)}),el("span",{textContent:t}))));
+ const panes={};
+ /* Step 1: details */
+ const det=el("div",{className:"regx-pane"});
+ if(needGuardian)det.append(el("p",{className:"regx-note",textContent:"Students in Classes 5–12 need a guardian phone number and consent to enter events."}),field("guardian_phone","Guardian phone number","tel",true,p.guardian_phone||""),field("consent","My guardian knows and consents","checkbox",true,!!p.consent));
+ if(isTeam){det.append(field("team","Team name"));for(let i=1;i<e.team_max;i++)det.append(field("m"+i,"Teammate "+i+" email","email",i<e.team_min))}
+ if(!needGuardian&&!isTeam)det.append(el("p",{className:"regx-note",textContent:"No extra details are needed for this event. Continue to "+(paid?"payment.":"confirm.")}));
+ panes.details=det;
+ /* Step 2: payment */
+ if(paid){
+  const pm=el("div",{className:"regx-pane"});
+  const methods=[["bKash",pay.bkash_number],["Nagad",pay.nagad_number],["Rocket",pay.rocket_number]].filter(x=>x[1]);
+  const amt=el("div",{className:"regx-amt"},el("small",{textContent:"Amount to send"}),el("b",{textContent:"৳"+e.fee}));
+  const list=el("div",{className:"regx-pay"},...(methods.length?methods.map(([n,num])=>{const b=el("button",{type:"button",className:"btn o sm copy-button",textContent:"Copy"});b.setAttribute("data-copy",num);return el("div",{className:"regx-payrow"},el("span",{textContent:n}),el("b",{textContent:num}),b)}):[el("p",{className:"regx-note",textContent:"Payment numbers will be announced soon."})]));
+  pm.append(amt,list);
+  if(pay.payment_instructions)pm.append(el("p",{className:"regx-note",textContent:pay.payment_instructions}));
+  pm.append(field("txn","Payment transaction ID","text",false,"","Required unless a promo code fully covers the fee."),field("payer_phone","Sender phone (bKash, Nagad or Rocket number)","tel",false),field("promo","Promo code","text",false));
+  panes.payment=pm;
+ }
+ /* Step 3: confirm */
+ const sum=el("dl",{className:"regx-sum"}),con=el("div",{className:"regx-pane"},sum,field("agree","I accept the privacy policy and fest protocols","checkbox",true));
+ panes.confirm=con;
+ const range=el("input",{type:"range",min:0,max:100,value:0,step:1,ariaLabel:"Slide to confirm registration"}),slide=el("label",{className:"regx-slide"},el("span",{textContent:"Slide to confirm →"}),range);
+ if(paid)con.append(slide);
+ const back=el("button",{type:"button",className:"btn o",textContent:"Back"}),next=el("button",{type:"submit",className:"btn neon",textContent:"Continue"});
+ const foot=el("div",{className:"regx-foot"},back,next);
+ const body=el("div",{className:"regx-body"},...steps.map(([k])=>panes[k]));
+ f.append(close,head,bar,body,msg,foot);d.append(f);document.body.append(d);d.onclose=()=>d.remove();
+ let at=0,busy=false;
+ const fill=()=>{const v=values(),rows=[["Event",e.name],["Entry",size]];if(v.team)rows.push(["Team",v.team]);const mem=Object.keys(v).filter(k=>/^m\d/.test(k)&&v[k]).map(k=>v[k]);if(mem.length)rows.push(["Teammates",mem.join(", ")]);rows.push(["Fee",paid?"৳"+e.fee:"Free"]);if(paid&&v.txn)rows.push(["Transaction ID",v.txn]);if(paid&&v.promo)rows.push(["Promo code",v.promo]);sum.replaceChildren(...rows.flatMap(([a,b])=>[el("dt",{textContent:a}),el("dd",{textContent:b})]))};
+ const values=()=>{const v=Object.fromEntries(new FormData(f));f.querySelectorAll("[type=checkbox]").forEach(c=>v[c.name]=c.checked);delete v[""];return v};
+ const show=i=>{at=i;steps.forEach(([k],j)=>{panes[k].hidden=j!==i;bar.children[j].className=j<i?"done":j===i?"now":""});back.hidden=i===0;const last=i===steps.length-1;next.textContent=last?"Confirm registration":"Continue";next.hidden=last&&paid;msg.textContent="";if(steps[i][0]==="confirm")fill();const first=panes[steps[i][0]].querySelector("input");if(first&&matchMedia("(hover:hover)").matches)first.focus()};
+ const valid=()=>{const bad=[...panes[steps[at][0]].querySelectorAll("input")].find(i=>!i.checkValidity());if(bad){bad.reportValidity();bad.focus();return false}if(steps[at][0]==="payment"){const v=values();if(!String(v.txn||"").trim()&&!String(v.promo||"").trim()){msg.textContent="Enter the payment transaction ID (or a promo code that covers the fee).";return false}}return true};
+ back.onclick=()=>show(Math.max(0,at-1));
+ range.oninput=()=>{slide.style.setProperty("--p",range.value+"%");if(+range.value>=100){range.value=0;slide.style.setProperty("--p","0%");go()}};
+ const go=async()=>{if(busy||!valid())return;busy=true;next.disabled=true;slide.classList.add("busy");msg.textContent="Submitting…";
+  try{await submit(values());body.replaceChildren(el("div",{className:"regx-done"},el("i",{textContent:"✓"}),el("h4",{textContent:"You're registered"}),el("p",{textContent:paid?"Status: pending review. The team will check your payment and confirm.":"Status: pending review. You'll see updates on your profile."})));bar.hidden=true;msg.textContent="";foot.replaceChildren(el("a",{className:"btn neon",href:"#my",textContent:"Go to my profile",onclick:()=>d.close()}),el("button",{type:"button",className:"btn o",textContent:"Close",onclick:()=>d.close()}))}
+  catch(x){msg.textContent=x.message||"Could not register. Please try again."}
+  finally{busy=false;next.disabled=false;slide.classList.remove("busy")}};
+ f.onsubmit=ev=>{ev.preventDefault();if(at<steps.length-1){if(valid())show(at+1)}else go()};
+ show(0);d.showModal();return d}
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__ntcAskPreview=k=>applicationForm(k||"Volunteer");
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))window.__ntcRegPreview=(e,p={class:9},g=true)=>regWizard(e,p,g,async v=>{console.log("preview submit",v);await new Promise(r=>setTimeout(r,500))});
 
 let shown=null;
 sb.auth.onAuthStateChange((event,s)=>{

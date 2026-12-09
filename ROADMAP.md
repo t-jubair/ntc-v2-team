@@ -70,12 +70,12 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 ## Phase 3 — Page redesigns (your items 13, 14, 15, 16)
 - [x] 3.1 About page fully redesigned (new header, key-dates timeline, host cards with Ex-Cap first, fixed date/venue display, closing call to action) — *item 13*
 - [x] 3.2 Event "Learn more" (segment detail) page fully redesigned (breadcrumb, fact tiles, sticky registration card with dates, on-campus note, copy-link, "More in this track") — *item 15*
-- [ ] 3.3 Account registration page and form redesigned — *item 15*
-- [ ] 3.4 Event registration form redesigned (a proper step-by-step page instead of the small pop-up): team, payment, confirm — *item 15*
-- [ ] 3.5 Volunteer, CA and Club Partner application forms redesigned
+- [x] 3.3 Account registration page: added a "How it works" panel (steps, real dates, on-campus cash note, help link); the form itself is unchanged — *item 15*
+- [x] 3.4 Event registration is now step-by-step (Details → Payment → Confirm, then a success screen); same checks and the same server call; full-screen on phones — *item 15*
+- [x] 3.5 Volunteer and CA application forms restyled (bigger fields, full-screen on phones). Club Partner form comes with Phase 4
 - [x] 3.6 Contact page fully redesigned (email / emergency phone / venue tiles, map, host logos, form, emergency section) — *item 16*
 - [x] 3.7 Maintenance page redesigned (logo, admin message, Ex-Cap-first host row, emergency contact) — *item 14*
-- [ ] 3.8 Profile page (`#my`) tidied, and its "Loading…" bug fixed
+- [x] 3.8 Profile page "Loading…" bug fixed (data now loads after the page renders). Layout tidy-up moves to Phase 5 with the offline-registration work
 
 ## Phase 4 — Club Partner program (new, needed for 2.5)
 - [ ] 4.1 Database: Club Partner applications (fields to confirm: club name, institution, your designation, club logo, Facebook page, expected delegation size)
@@ -156,3 +156,4 @@ These features are promised by the site and its blueprint but don't exist yet:
 - v2.1.0 — Phase 1: NTC 1.0 icon set, favicon, loading screen, new header + More menu, readable button hovers, scroll buttons, new footer, emergency contact, developers page, "1.0" naming (10 Dec 2026)
 - v2.2.0 — Phase 2: living circuit hero, animated title, three-milestone countdown (server-aligned), notify list, What-is-NTC section, three join cards, segment explorer, Ex-Cap first, hidden events (10 Dec 2026)
 - v2.3.0 — Phase 3 part 1: About, Event detail, Contact and Maintenance redesigns (10 Dec 2026)
+- v2.4.0 — Phase 3 part 2: step-by-step event registration, sign-up side panel, restyled application forms, #my loading fix (10 Dec 2026)
