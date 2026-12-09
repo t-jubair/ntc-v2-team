@@ -42,3 +42,6 @@ new ResizeObserver(()=>sync()).observe(document.getElementById("app")||document.
 /* ---- Click ripple on nav links and buttons ---- */
 if(!reduce)document.addEventListener("pointerdown",e=>{const t=e.target.closest("header .pill a,.btn:not([disabled]),.more-btn,.scroll-fab button");if(!t)return;const r=t.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=document.createElement("span");s.className="rip";s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left}px;top:${e.clientY-r.top}px`;if(getComputedStyle(t).position==="static")t.style.position="relative";t.append(s);setTimeout(()=>s.remove(),650)},{passive:true});
 })();
+
+/* v2 Phase 3: copy an event's link */
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-share]");if(!b)return;const url=location.origin+"/#ev-"+b.dataset.share,label=b.innerHTML;try{if(navigator.share&&matchMedia("(hover:none)").matches){await navigator.share({title:document.title,url});return}await navigator.clipboard.writeText(url);b.textContent="Link copied ✓"}catch{b.textContent="Copy failed"}setTimeout(()=>{b.innerHTML=label},1800)});

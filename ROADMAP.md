@@ -68,13 +68,13 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 - [x] Database: `supabase/v2-01-dates-notify.sql`, `supabase/v2-02-hidden-events.sql` (applied to the v2 project)
 
 ## Phase 3 — Page redesigns (your items 13, 14, 15, 16)
-- [ ] 3.1 About page fully redesigned — *item 13*
-- [ ] 3.2 Event "Learn more" (segment detail) page fully redesigned — *item 15*
+- [x] 3.1 About page fully redesigned (new header, key-dates timeline, host cards with Ex-Cap first, fixed date/venue display, closing call to action) — *item 13*
+- [x] 3.2 Event "Learn more" (segment detail) page fully redesigned (breadcrumb, fact tiles, sticky registration card with dates, on-campus note, copy-link, "More in this track") — *item 15*
 - [ ] 3.3 Account registration page and form redesigned — *item 15*
 - [ ] 3.4 Event registration form redesigned (a proper step-by-step page instead of the small pop-up): team, payment, confirm — *item 15*
 - [ ] 3.5 Volunteer, CA and Club Partner application forms redesigned
-- [ ] 3.6 Contact page fully redesigned — *item 16*
-- [ ] 3.7 Maintenance page redesigned — *item 14*
+- [x] 3.6 Contact page fully redesigned (email / emergency phone / venue tiles, map, host logos, form, emergency section) — *item 16*
+- [x] 3.7 Maintenance page redesigned (logo, admin message, Ex-Cap-first host row, emergency contact) — *item 14*
 - [ ] 3.8 Profile page (`#my`) tidied, and its "Loading…" bug fixed
 
 ## Phase 4 — Club Partner program (new, needed for 2.5)
@@ -155,3 +155,4 @@ These features are promised by the site and its blueprint but don't exist yet:
 - v2.0.0 — copy of the original at commit `f6a70e1` (10 Dec 2026)
 - v2.1.0 — Phase 1: NTC 1.0 icon set, favicon, loading screen, new header + More menu, readable button hovers, scroll buttons, new footer, emergency contact, developers page, "1.0" naming (10 Dec 2026)
 - v2.2.0 — Phase 2: living circuit hero, animated title, three-milestone countdown (server-aligned), notify list, What-is-NTC section, three join cards, segment explorer, Ex-Cap first, hidden events (10 Dec 2026)
+- v2.3.0 — Phase 3 part 1: About, Event detail, Contact and Maintenance redesigns (10 Dec 2026)
