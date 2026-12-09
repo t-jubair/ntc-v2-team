@@ -996,7 +996,7 @@ grant execute on function public.check_phone_available(text) to anon,authenticat
 create or replace function public.resolve_login_email(p_identifier text) returns text language plpgsql stable security definer set search_path='' as $$
 declare q text:=trim(coalesce(p_identifier,'')); norm text; matched_emails text[]; begin
  if q='' then return null; end if;
- if pg_catalog.position('@' in q)>0 then return pg_catalog.lower(q); end if;
+ if pg_catalog.strpos(q,'@')>0 then return pg_catalog.lower(q); end if;
  norm:=public.normalize_phone(q);
  if pg_catalog.length(norm)<7 then return null; end if;
  select pg_catalog.array_agg(pg_catalog.lower(u.email)) into matched_emails from public.profiles p join auth.users u on u.id=p.id where p.deleted_at is null and public.normalize_phone(p.phone)=norm;

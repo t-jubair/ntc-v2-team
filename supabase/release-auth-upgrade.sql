@@ -79,7 +79,7 @@ begin
   if q = '' then
     return null;
   end if;
-  if pg_catalog.position('@' in q) > 0 then
+  if pg_catalog.strpos(q,'@') > 0 then
     return pg_catalog.lower(q);
   end if;
   norm := public.normalize_phone(q);
