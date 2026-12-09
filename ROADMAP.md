@@ -25,7 +25,7 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 - [ ] 0.7 Create the first admin account on the v2 database (you set the password yourself)
 
 ## Phase 1 — Brand, menu bar, global UI (your items 1.2, 1.3, 1.4, 1.5, 1.9, 1.10, 1.11, 1.12)
-- [ ] 1.1 Event logo = the hero title artwork (decided 10 Dec). Square icons (favicon, app icon, loader) made from a part of it — choice pending
+- [ ] 1.1 Event logo = the hero title artwork (decided 10 Dec). Square icons (favicon, app icon, loader) use **"NTC 1.0" in the logo's pixel style** (decided 10 Dec)
 - [ ] 1.2 Favicon = event logo (all pages, admin included) — *item 3*
 - [ ] 1.3 Loading screen uses the event logo instead of Cyber Hub — *item 11*
 - [ ] 1.4 Upgraded menu bar — *item 2*:
@@ -86,13 +86,13 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 
 ## Phase 7 — Security and error fixes (from the 10 Dec audit)
 - [ ] 7.1 Stop phone → email lookup leaking account emails
-- [ ] 7.2 Admin login attempt limit / lockout; old single-password login disabled (needs OK)
+- [ ] 7.2 Admin login attempt limit / lockout; old single-password login disabled (approved)
 - [ ] 7.3 Contact form spam protection
 - [ ] 7.4 Profile picture survives email confirmation on another device
 - [ ] 7.5 Phone number uniqueness enforced in the database
 - [ ] 7.6 FAQ section hidden-by-bug fixed
 - [ ] 7.7 Placeholder phone "+8801xxxxxxxxx" replaced with real contacts
-- [ ] 7.8 Events shown on the site but missing from the database (Valorant, Minecraft, TV Series Quiz) — **needs your decision**
+- [ ] 7.8 Hide Valorant + Minecraft; add TV Series Quiz to the database (decided 10 Dec)
 - [ ] 7.9 Payment numbers (bKash, Nagad, Rocket), event dates and deadline set in the v2 admin
 - [ ] 7.10 Venue shown twice on About fixed
 - [ ] 7.11 "Per frame" fee and team-size text mismatches — **needs your decision**
@@ -121,12 +121,11 @@ These features are promised by the site and its blueprint but don't exist yet:
 | A | Remove organizer names from About/Contact | ✅ approved (item 12) |
 | B | Rename "2027" → "1.0" in the event name | ✅ approved |
 | C | Add Talha Jubair (Head) to Developers | ✅ approved |
-| D | Delete unused files: `web/npx`, old `web/src/js/admin/admin.js`, duplicate `web/admin.html` | ⏸ |
-| E | Disable the old single-password admin login | ⏸ |
-| F | Valorant / Minecraft / TV Series Quiz: add them to the database, or hide them from the site | ⏸ |
+| D | Delete unused files: `web/npx`, old `web/src/js/admin/admin.js`, duplicate `web/admin.html` (v2 only; verify nothing uses them first) | ✅ approved |
+| E | Disable the old single-password admin login | ✅ approved |
+| F | Hide Valorant + Minecraft (hidden, not deleted); add TV Series Quiz to the database (closed, Cyber Pass) | ✅ approved |
 
 ## Content needed from you
-- Event logo file (PNG or SVG, ideally on a transparent background)
 - Emergency contact names and numbers
 - Registration open date and registration deadline (date and time)
 - bKash / Nagad / Rocket numbers (for the v2 demo only, or real ones)
