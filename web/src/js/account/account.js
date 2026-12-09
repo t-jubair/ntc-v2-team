@@ -203,7 +203,7 @@ const newPassword=()=>ask("Set a new password",[["password","New password (8+ ch
 
 /* ===== Full Login & Register Pages ===== */
 P.login=()=>`<section class="au-page" data-auth-ui="1"><div id="auth-mount" data-auth-mode="login"></div></section>`;
-P.register=()=>{const w=when(),f=d=>fmtDhaka(d,{day:"numeric",month:"short",year:"numeric"});return `<section class="au-page au-page-reg" data-auth-ui="1"><div id="auth-mount" data-auth-mode="register"></div><aside class="au-side" aria-label="How registration works"><h2>How it works</h2><ol class="au-steps"><li><b>Create your account</b><span>One account for every event, your team and your certificates.</span></li><li><b>Register for events</b><span>Opens ${f(w.opens)}, closes ${f(w.closes)}.</span></li><li><b>Get confirmed</b><span>Your status and participant ID appear on your profile.</span></li></ol><div class="au-side-note"><b>Registering on campus?</b><span>The registration desk at SCPSC can create your account and take the fee in cash. It works the same way as online.</span></div><p class="au-side-help">Need help? <a href="#contact">Contact us</a></p></aside></section>`};
+P.register=()=>{const w=when(),f=d=>fmtDhaka(d,{day:"numeric",month:"short",year:"numeric"});return `<section class="au-page au-page-reg su-page" data-auth-ui="1"><div class="su-wrap"><aside class="au-side su-side" aria-label="How registration works"><img class="su-mark" src="/public/icons/mark-transparent.png" alt=""><p class="eyebrow-n">Join NTC 1.0</p><h2>One account for the whole carnival</h2><ol class="au-steps"><li><b>Create your account</b><span>One account for every event, your team and your certificates.</span></li><li><b>Register for events</b><span>Opens ${f(w.opens)}, closes ${f(w.closes)}.</span></li><li><b>Get confirmed</b><span>Your status and participant ID appear on your profile.</span></li></ol><div class="su-dates"><span><small>Registration opens</small><b>${fmtDhaka(w.opens,{day:"numeric",month:"short"})}</b></span><span><small>Closes</small><b>${fmtDhaka(w.closes,{day:"numeric",month:"short"})}</b></span><span><small>Carnival</small><b>${carnDates().replace(/ \d{4}$/,"")}</b></span></div><div class="au-side-note"><b>Registering on campus?</b><span>The registration desk at SCPSC can create your account and take the fee in cash. It works the same way as online.</span></div><p class="au-side-help">Need help? <a href="#contact">Contact us</a></p></aside><div id="auth-mount" data-auth-mode="register"></div></div></section>`};
 
 function renderSignedInCard(mount){
  const name=currentProfile?.full_name||user.user_metadata?.full_name||user.email;
@@ -527,34 +527,43 @@ function mountAuthPage(){
  const submitBtn=Button({text:"Register",type:"submit",variant:"primary"});
  submitBtn.el.classList.add("au-reg-cta");
 
- const form=el("form",{className:"au-reg-form",noValidate:true},
-  el("div",{className:"au-top-asym"},
-   el("div",{className:"au-top-left"},fullName.root,addressField.root),
-   avatar.root
-  ),
-  el("div",{className:"au-reg-grid"},
-   emailField.root,phone.root,
-   school.root,classField.root,
-   facebook.root,caRef.root,
-   password.root,confirmPassword.root
-  ),
-  el("div",{className:"au-reg-footer"},
-   el("div",{className:"au-confirm-wrap"},
-    el("label",{className:"au-confirm-check",htmlFor:"reg-confirm-accuracy"},
-     confirmCheck,
-     el("span",{textContent:"I have thoroughly reviewed all the provided data and confirm that it is entirely accurate."})
-    ),
-    confirmErr
-   ),
-   submitBtn.el,
+ /* v2: step-by-step sign-up — same fields, same checks, same submit */
+ const SU_STEPS=[["About you","Name, address and photo"],["School & contact","How we reach you"],["Password","Secure and confirm"]];
+ const stepFields=[[fullName,addressField,avatar],[emailField,phone,school,classField,facebook,caRef],[password,confirmPassword]];
+ const suBar=el("ol",{className:"su-steps"},...SU_STEPS.map((x,i)=>el("li",{},el("i",{textContent:String(i+1)}),el("span",{},el("b",{textContent:x[0]}),el("small",{textContent:x[1]})))));
+ const suFill=el("div",{className:"su-fill"},el("i"));
+ const review=el("dl",{className:"su-review"});
+ const editLink=i=>{const b=el("button",{type:"button",className:"su-edit",textContent:"Edit"});b.onclick=()=>showStep(i);return b};
+ const panes=[
+  el("fieldset",{className:"su-pane"},el("legend",{className:"su-legend",textContent:"Tell us about you"}),el("div",{className:"au-top-asym"},el("div",{className:"au-top-left"},fullName.root,addressField.root),avatar.root)),
+  el("fieldset",{className:"su-pane"},el("legend",{className:"su-legend",textContent:"School and contact details"}),el("div",{className:"au-reg-grid"},emailField.root,phone.root,school.root,classField.root,facebook.root,caRef.root)),
+  el("fieldset",{className:"su-pane"},el("legend",{className:"su-legend",textContent:"Set your password"}),el("div",{className:"au-reg-grid"},password.root,confirmPassword.root),el("div",{className:"su-review-wrap"},el("div",{className:"su-review-h"},el("h3",{textContent:"Check your details"})),review),
+   el("div",{className:"au-confirm-wrap"},el("label",{className:"au-confirm-check",htmlFor:"reg-confirm-accuracy"},confirmCheck,el("span",{textContent:"I have thoroughly reviewed all the provided data and confirm that it is entirely accurate."})),confirmErr))
+ ];
+ const backBtn=el("button",{type:"button",className:"btn o su-back",textContent:"← Back"});
+ const nextBtn=el("button",{type:"submit",className:"btn neon su-next",textContent:"Continue →"});
+ let step=0;
+ const fillReview=()=>{const cls=classField.getValue(),rows=[["Name",fullName.getValue().trim(),0],["Address",addressField.getValue().trim(),0],["Photo",avatar.getFile?.()?"Added":"—",0],["Email",emailField.getValue().trim(),1],["Mobile",phone.getValue().trim(),1],["School",school.getValue().trim(),1],["Class",cls==="13"?"University":cls?"Class "+cls:"",1]];if(facebook.getValue().trim())rows.push(["Facebook",facebook.getValue().trim(),1]);if(caRef.getValue().trim())rows.push(["CA reference",caRef.getValue().trim().toUpperCase(),1]);
+  review.replaceChildren(...rows.flatMap(([k,v,i])=>[el("dt",{textContent:k}),el("dd",{},el("span",{textContent:v||"—"}),editLink(i))]))};
+ const showStep=(i,focus=true)=>{step=i;panes.forEach((pn,j)=>pn.hidden=j!==i);[...suBar.children].forEach((li,j)=>{li.className=j<i?"done":j===i?"now":"";li.toggleAttribute("aria-current",j===i)});suFill.style.setProperty("--p",(i/(panes.length-1)*100)+"%");
+  backBtn.hidden=i===0;nextBtn.hidden=i===panes.length-1;submitBtn.el.hidden=i!==panes.length-1;setFormMsg("");if(i===panes.length-1)fillReview();
+  const top=suBar.getBoundingClientRect().top;if(top<70)scrollTo({top:scrollY+top-100,behavior:"smooth"});
+  if(focus&&matchMedia("(hover:hover)").matches)stepFields[i][0].focus?.()};
+ const form=el("form",{className:"au-reg-form su-form",noValidate:true},
+  el("div",{className:"su-progress"},suBar,suFill),
+  ...panes,
+  el("div",{className:"au-reg-footer su-foot"},
+   el("div",{className:"su-btns"},backBtn,nextBtn,submitBtn.el),
    formMsg,
    el("p",{className:"au-sub-link"},document.createTextNode("Already have an account? "),el("a",{href:"#login",textContent:"Log in"}))
   )
  );
+ backBtn.onclick=()=>showStep(Math.max(0,step-1));
 
  form.onsubmit=async e=>{
   e.preventDefault();
   setFormMsg("");
+  if(step<panes.length-1){const bad=stepFields[step].map(f=>[f,f.validateNow()]).find(x=>!x[1])?.[0];if(bad){bad.focus?.();return}showStep(step+1);return}
   if(window.SITE_DATA_OFFLINE){setFormMsg("Connection unavailable. Try again in a moment.");return}
 
   const checks=[
@@ -572,6 +581,7 @@ function mountAuthPage(){
   ];
   const firstBad=checks.find(([,ok])=>!ok);
   if(firstBad){
+   const at=stepFields.findIndex(g=>g.includes(firstBad[0]));if(at>=0&&at!==step)showStep(at,false);
    firstBad[0].focus?.();
    return;
   }
@@ -643,18 +653,19 @@ function mountAuthPage(){
     el("div",{className:"au-reg-icon"},userPlusSvg()),
     el("div",{},
      el("span",{className:"au-reg-kicker",textContent:"SCPSC National Tech Carnival 1.0"}),
-     el("h1",{className:"au-reg-title",textContent:"REGISTRATION"})
+     el("h1",{className:"au-reg-title",textContent:"Create your account"})
     )
    ),
    el("p",{className:"au-reg-sub",textContent:pendingEvent
     ?`Fill in accurate details to register for ${pendingEvent[1]}.`
-    :"Fill in accurate details below to register for SCPSC National Tech Carnival 1.0."})
+    :"Three short steps. It takes about two minutes."})
   ),
   form
  );
 
  mount.replaceChildren(shell);
- requestAnimationFrame(()=>fullName.focus());
+ showStep(0,false);
+ requestAnimationFrame(()=>{if(matchMedia("(hover:hover)").matches)fullName.focus()});
 }
 
 /* ===== Profile & Applications Page (#my) ===== */

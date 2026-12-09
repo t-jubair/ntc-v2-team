@@ -157,3 +157,4 @@ These features are promised by the site and its blueprint but don't exist yet:
 - v2.2.0 — Phase 2: living circuit hero, animated title, three-milestone countdown (server-aligned), notify list, What-is-NTC section, three join cards, segment explorer, Ex-Cap first, hidden events (10 Dec 2026)
 - v2.3.0 — Phase 3 part 1: About, Event detail, Contact and Maintenance redesigns (10 Dec 2026)
 - v2.4.0 — Phase 3 part 2: step-by-step event registration, sign-up side panel, restyled application forms, #my loading fix (10 Dec 2026)
+- v2.5.0 — Neon digital countdown with milestone cards, pinned scroll walk-through for "Our segments", redesigned Events page (search, track and quick filters, new cards), step-by-step account sign-up (10 Dec 2026)
