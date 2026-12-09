@@ -5,7 +5,7 @@
 :root{--neon-c:#39ff14;--neon-soft:rgba(57,255,20,.14);--neon-line:rgba(57,255,20,.45);--ease-out:cubic-bezier(.2,.8,.2,1)}
 
 /* ---------- Header brand ---------- */
-header{view-transition-name:site-header;transition:padding .3s var(--ease-out)}
+body>header{view-transition-name:site-header;transition:padding .3s var(--ease-out)}
 header.scrolled{padding:6px 0}
 header.scrolled .bar{background:rgba(4,8,4,.94);box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 0 0 1px rgba(57,255,20,.12)}
 .brand{gap:9px;flex:0 0 auto}
