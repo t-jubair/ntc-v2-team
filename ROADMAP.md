@@ -28,21 +28,23 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 - [ ] 0.7 Create the first admin account on the v2 database (you set the password yourself) ⏸
 
 ## Phase 1 — Brand, menu bar, global UI (your items 1.2, 1.3, 1.4, 1.5, 1.9, 1.10, 1.11, 1.12)
-- [ ] 1.1 Event logo = the hero title artwork (decided 10 Dec). Square icons (favicon, app icon, loader) use **"NTC 1.0" in the logo's pixel style** (decided 10 Dec)
-- [ ] 1.2 Favicon = event logo (all pages, admin included) — *item 3*
-- [ ] 1.3 Loading screen uses the event logo instead of Cyber Hub — *item 11*
-- [ ] 1.4 Upgraded menu bar — *item 2*:
-  - [ ] brand reads **SCPSCNTC 1.0** with the event logo
-  - [ ] more options, e.g. a "More" menu with Results, Certificate verification, FAQ, Fest protocols, Notices, Developers and Privacy
-  - [ ] better hover effect, plus a click animation or transition — *item 4*
-  - [ ] upgraded mobile menu drawer, and the logo stays visible on phones
-  - [ ] fix "Contact" being cut off at tablet width
-- [ ] 1.5 Button contrast fix **site-wide** so hover text is always readable — *item 5*
-- [ ] 1.6 Go-to-top / go-to-bottom buttons on every page — *item 9*
-- [ ] 1.7 Footer redesign — *item 10*: event name, logo, venue and map link, contact details, every page link, and an "Organized by IT Club + Cyber Hub · Powered by Ex-Cap" logo row
-- [ ] 1.8 Remove organizer names; show emergency contacts and developers instead — *item 12* (approved)
-- [ ] 1.9 Developers: add **Talha Jubair (Head)** — approved
-- [ ] 1.10 Change "2027" in the name to **"1.0"** everywhere (tab titles, headers, forms, admin, privacy). Dates such as "4–6 Feb 2027" stay as they are.
+- [x] 1.1 Event logo = the hero title artwork (decided 10 Dec). Square icons (favicon, app icon, loader) use **"NTC 1.0" in the logo's pixel style** (decided 10 Dec)
+- [x] 1.2 Favicon = event logo (all pages, admin included) — *item 3*
+- [x] 1.3 Loading screen uses the event logo instead of Cyber Hub — *item 11*
+- [x] 1.4 Upgraded menu bar — *item 2*:
+  - [x] brand reads **SCPSCNTC 1.0** with the event logo
+  - [x] "More" menu: Developers, Verify a certificate, FAQ, Fest protocols, Emergency contact, Privacy policy. Results joins it when the results page exists (Phase 3); Notices is left out because that section hides itself when empty
+  - [x] better hover effect, plus a click animation or transition — *item 4*
+  - [x] upgraded mobile menu drawer, and the logo stays visible on phones
+  - [x] fix "Contact" being cut off at tablet width
+- [x] 1.5 Button contrast fix **site-wide** so hover text is always readable — *item 5*
+- [x] 1.6 Go-to-top / go-to-bottom buttons on every page — *item 9*
+- [x] 1.7 Footer redesign — *item 10*: event name, logo, venue and map link, contact details, every page link, and an "Organized by IT Club + Cyber Hub · Powered by Ex-Cap" logo row
+- [x] 1.8 Remove organizer names; show emergency contacts and developers instead — *item 12* (approved)
+- [x] 1.9 Developers: add **Talha Jubair (Head)** — approved
+- [x] 1.10 Change "2027" in the name to **"1.0"** everywhere (tab titles, headers, forms, admin, privacy). Dates such as "4–6 Feb 2027" stay as they are.
+- [x] Extra: the FAQ section was hidden whenever the database had no FAQs, even though the site has 5 built-in answers. Now it always shows (audit item).
+- [x] Extra: inner pages had no side margin between ~760px and 1120px wide; content touched the screen edge. Fixed.
 
 ## Phase 2 — Home page (your items 1, 1.1, 1.6, 1.7, 1.8)
 - [ ] 2.1 Animated hero title: glitch/tech effect, moving cursor, lively 3D depth — *item 1*
@@ -129,7 +131,7 @@ These features are promised by the site and its blueprint but don't exist yet:
 | F | Hide Valorant + Minecraft (hidden, not deleted); add TV Series Quiz to the database (closed, Cyber Pass) | ✅ approved |
 
 ## Content needed from you
-- Emergency contact names and numbers
+- ~~Emergency contact~~ received: Sajid Hossain, 01711-988862, contact@scpscntc.com
 - Registration open date and registration deadline (date and time)
 - bKash / Nagad / Rocket numbers (for the v2 demo only, or real ones)
 - Your developer card: role text and photo (optional)
@@ -137,3 +139,4 @@ These features are promised by the site and its blueprint but don't exist yet:
 
 ## Version log
 - v2.0.0 — copy of the original at commit `f6a70e1` (10 Dec 2026)
+- v2.1.0 — Phase 1: NTC 1.0 icon set, favicon, loading screen, new header + More menu, readable button hovers, scroll buttons, new footer, emergency contact, developers page, "1.0" naming (10 Dec 2026)

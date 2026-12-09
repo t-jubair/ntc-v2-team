@@ -6,14 +6,14 @@ function mountRoute(html,h,r,cfg){
  const app=document.getElementById("app"),foot=document.getElementById("foot");app.innerHTML=html;clearInterval(timer);
  if(window.SITE_DATA_OFFLINE){const n=document.createElement("p");n.className="site-data-warning";n.setAttribute("role","status");n.textContent="Live event settings are unavailable. Registration and account actions are paused until the database connection returns.";app.prepend(n)}
  const authBar=document.getElementById("auth-bar"),login=document.getElementById("login");if(authBar)authBar.hidden=!!cfg.maintenance_mode;else if(login)login.hidden=!!cfg.maintenance_mode;
- const nav=document.getElementById("nav"),allowed=NAV.filter(n=>!(n[0]==="schedule"&&!cfg.show_schedule)&&!(n[0]==="gallery"&&!cfg.show_gallery));nav.innerHTML='<i class="ln"></i>'+allowed.map(n=>`<a href="#${n[0]}" class="${n[0]===r?"on":""}">${n[1]}</a>`).join("");
+ const nav=document.getElementById("nav"),allowed=NAV.filter(n=>!(n[0]==="schedule"&&!cfg.show_schedule)&&!(n[0]==="gallery"&&!cfg.show_gallery));nav.innerHTML='<i class="ln"></i>'+allowed.map(n=>`<a href="#${n[0]}" class="${n[0]===r?"on":""}"${n[0]===r?' aria-current="page"':""}>${n[1]}</a>`).join("")+'<span class="nav-x-h">More</span>'+NAV_MORE.map(m=>`<a class="nav-x" href="${m[0]}"${m[3]?` data-go="${m[3]}"`:""}>${m[1]}</a>`).join("");
  if(cfg.maintenance_mode){const p=app.querySelector(".maintenance p");if(p)p.textContent=cfg.maintenance_message||"We will be back shortly."}
  else if(cfg.announcement_enabled&&cfg.announcement_text){const b=document.createElement("div");b.className="site-announcement";b.textContent=cfg.announcement_text;if(cfg.announcement_url&&/^https?:\/\//i.test(cfg.announcement_url)){const a=document.createElement("a");a.href=cfg.announcement_url;a.rel="noopener noreferrer";a.textContent="Details";b.append(" ",a)}app.prepend(b)}
  if(!cfg.maintenance_mode){for(const section of app.querySelectorAll("section")){const h2=section.querySelector("h2");if(!h2)continue;const text=h2.textContent.toLowerCase();if((!cfg.show_sponsors&&text.includes("partners and sponsors"))||(!cfg.show_faqs&&text==="faq")||(!cfg.show_notices&&text.includes("notices")))section.hidden=true}}
  if(typeof renderPublicCMS==="function")renderPublicCMS();if(typeof window.mountPublicFeatures==="function")window.mountPublicFeatures();
  foot.hidden=!!cfg.maintenance_mode;
  const pageTitles={login:"Log in",register:"Register",my:"My profile",developers:"Developers",privacy:"Privacy policy"};
- document.title=(h==="home"?"":(pageTitles[h]||(NAV.find(n=>n[0]===r)||[0,h])[1])+" · ")+"SCPSC National Tech Carnival 2027";
+ document.title=(h==="home"?"":(pageTitles[h]||(NAV.find(n=>n[0]===r)||[0,h])[1])+" · ")+"SCPSC National Tech Carnival 1.0";
  if(app.querySelector("#tiles"))cd();lgScan();dock();navLens();reveal();
  if(pend){const target=pend;pend=null;scrollTo_(target)}else window.scrollTo({top:0,behavior:"instant"})
 }

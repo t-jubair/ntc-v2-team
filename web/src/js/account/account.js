@@ -642,13 +642,13 @@ function mountAuthPage(){
    el("div",{className:"au-reg-title-row"},
     el("div",{className:"au-reg-icon"},userPlusSvg()),
     el("div",{},
-     el("span",{className:"au-reg-kicker",textContent:"SCPSC Tech Carnival 2027"}),
+     el("span",{className:"au-reg-kicker",textContent:"SCPSC National Tech Carnival 1.0"}),
      el("h1",{className:"au-reg-title",textContent:"REGISTRATION"})
     )
    ),
    el("p",{className:"au-reg-sub",textContent:pendingEvent
     ?`Fill in accurate details to register for ${pendingEvent[1]}.`
-    :"Fill in accurate details below to register for SCPSC National Tech Carnival 2027."})
+    :"Fill in accurate details below to register for SCPSC National Tech Carnival 1.0."})
   ),
   form
  );
