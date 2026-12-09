@@ -18,11 +18,14 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 ## Phase 0 — Setup and safety 🟨
 - [x] 0.1 Local copy with push to the original disabled ✅
 - [x] 0.2 Private GitHub repo `t-jubair/ntc-v2` ✅
-- [ ] 0.3 New Supabase project for v2 in a **different Supabase account** (decided 10 Dec), with all SQL migrations and seed data run ⏸
-- [ ] 0.4 Point the v2 copy at the new database (`config.js`)
-- [ ] 0.5 New Vercel project → demo link
-- [ ] 0.6 Baseline check: the copy looks and works exactly like the original
-- [ ] 0.7 Create the first admin account on the v2 database (you set the password yourself)
+- [x] 0.3 Supabase project `ntc-v2` (ref `irdffoyzzjhhbbgbyoqn`, Singapore) in the new account; schema → admin → release-auth-upgrade → seed loaded ✅
+  - Found and fixed: `pg_catalog.position('@' in q)` is invalid SQL, so the original SQL files fail on a fresh database. Fixed in v2 with the equivalent `strpos`.
+  - Auth site URL and redirect list set to the demo address.
+- [x] 0.4 v2 `config.js` points at the new database ✅
+- [x] 0.5 Vercel project `ntc-v2` → **https://ntc-v2-chi.vercel.app** ✅ (every push to `main` deploys automatically; a root `vercel.json` serves `web/`)
+- [x] 0.6 Baseline check: every page matches the original ✅
+  - Data difference only: the repo's seed adds 26 events and 38 schedule rows; the live database has 23 events and no saved schedule rows. Code is identical.
+- [ ] 0.7 Create the first admin account on the v2 database (you set the password yourself) ⏸
 
 ## Phase 1 — Brand, menu bar, global UI (your items 1.2, 1.3, 1.4, 1.5, 1.9, 1.10, 1.11, 1.12)
 - [ ] 1.1 Event logo = the hero title artwork (decided 10 Dec). Square icons (favicon, app icon, loader) use **"NTC 1.0" in the logo's pixel style** (decided 10 Dec)
