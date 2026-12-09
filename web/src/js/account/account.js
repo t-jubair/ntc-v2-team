@@ -1,6 +1,6 @@
 (()=>{
 if(CFG.url.includes("YOUR-"))return console.warn("Set config.js to enable accounts");
-const sb=supabase.createClient(CFG.url,CFG.key);
+const sb=supabase.createClient(CFG.url,CFG.key);window.NTC_SB=sb;/* v2: shared client for site-wide features */
 const btn=document.getElementById("login"),regBtn=document.getElementById("register-btn"),chip=document.getElementById("profile-chip");
 let user=null,currentProfile=null,pendingEventSlug=null,profileSyncPromise=null,profileSyncUid=null;
 
@@ -838,10 +838,10 @@ sb.auth.onAuthStateChange((event,s)=>{
 if(btn)btn.onclick=()=>{if(user)sb.auth.signOut();else location.hash="#login"};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-reg]");if(b)register(b.dataset.reg).catch(x=>alert(x.message))});
 
-Promise.all([sb.rpc("get_public_config"),sb.from("events").select("slug,name,category,team_min,team_max,fee,is_open,results_public"),sb.rpc("get_public_cms")]).then(([cr,er,cm])=>{
+Promise.all([sb.rpc("get_public_config"),sb.from("events").select("slug,name,category,team_min,team_max,fee,is_open,results_public,is_hidden"),sb.rpc("get_public_cms")]).then(([cr,er,cm])=>{
  if(cr.error||!cr.data)throw cr.error||new Error("Site settings unavailable");
  window.SITE_CONFIG=cr.data;
- if(!er.error)syncEventCatalog(er.data||[]);
+ if(!er.error){const rows=er.data||[],hid=new Set(rows.filter(r=>r.is_hidden).map(r=>r.slug));rows.filter(r=>!r.is_hidden).forEach(r=>HIDDEN_EVENTS.delete(r.slug));hid.forEach(x=>HIDDEN_EVENTS.add(x));for(let i=EV.length-1;i>=0;i--)if(hid.has(EV[i][0]))EV.splice(i,1);syncEventCatalog(rows.filter(r=>!r.is_hidden))}
  window.PUBLIC_CMS=cm.error?{}:cm.data||{};
  window.SITE_CONFIG_READY=true;
  route();loadPublicResults();

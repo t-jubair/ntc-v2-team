@@ -14,7 +14,7 @@ function mountRoute(html,h,r,cfg){
  foot.hidden=!!cfg.maintenance_mode;
  const pageTitles={login:"Log in",register:"Register",my:"My profile",developers:"Developers",privacy:"Privacy policy"};
  document.title=(h==="home"?"":(pageTitles[h]||(NAV.find(n=>n[0]===r)||[0,h])[1])+" · ")+"SCPSC National Tech Carnival 1.0";
- if(app.querySelector("#tiles"))cd();lgScan();dock();navLens();reveal();
+ if(app.querySelector("#tiles"))cd();if(typeof mountHome==="function")mountHome(app);lgScan();dock();navLens();reveal();
  if(pend){const target=pend;pend=null;scrollTo_(target)}else window.scrollTo({top:0,behavior:"instant"})
 }
 function route(){if(window.SITE_CONFIG_READY!==true)return;const h=location.hash.slice(1)||"home";let r=h,html;const cfg=window.SITE_CONFIG||{};

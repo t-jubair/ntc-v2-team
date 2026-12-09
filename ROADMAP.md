@@ -47,20 +47,25 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 - [x] Extra: inner pages had no side margin between ~760px and 1120px wide; content touched the screen edge. Fixed.
 
 ## Phase 2 — Home page (your items 1, 1.1, 1.6, 1.7, 1.8)
-- [ ] 2.1 Animated hero title: glitch/tech effect, moving cursor, lively 3D depth — *item 1*
-- [ ] 2.2 Animated hero background that isn't fully dark: **living circuit board** with green pulses (decided 10 Dec); the rest of the page background stays — *item 1.1*
-- [ ] 2.3 Smooth transition from the hero into the next section — *item 8*
-- [ ] 2.4 Multi-timer countdown — *item 6*:
+- [x] 2.1 Animated hero title: glitch/tech effect, moving cursor, lively 3D depth — *item 1*
+- [x] 2.2 Animated hero background that isn't fully dark: **living circuit board** with green pulses (decided 10 Dec); the rest of the page background stays — *item 1.1*
+- [x] 2.3 Smooth transition from the hero into the next section — *item 8*
+- [x] 2.4 Multi-timer countdown — *item 6*:
   - timers: registration opens · registration deadline · event day (all shown)
   - before registration opens → "Registration opens" is the featured timer
   - while registration is open → "Registration deadline" is featured
   - after registration closes → "Event starts" is featured
   - during the event → a live state; afterwards → "Thank you / results"
   - uses server time, so a wrong phone clock can't break it; every timer stays aligned
-- [ ] 2.5 "Be part of the carnival" with three cards: **Volunteer · Campus Ambassador · Club Partner** — *item 7*
-- [ ] 2.6 "Our segments" grouped by category; hovering (or tapping on phones) a category shows its segments, each with a **Register** button — *item 7*
-- [ ] 2.7 More explanation on the home page (to confirm with you): key facts strip, how registration works, prizes and certificates, FAQ, venue
-- [ ] 2.8 Polish the existing sections (How to participate, Video teaser) — nothing removed
+- [x] 2.5 "Be part of the carnival" with three cards: **Volunteer · Campus Ambassador · Club Partner** — *item 7*
+- [x] 2.6 "Our segments" grouped by category; hovering (or tapping on phones) a category shows its segments, each with a **Register** button — *item 7*
+- [x] 2.7 More explanation on the home page: new "What is NTC 1.0?" section with key facts (3 days · 8 tracks · events · dates); FAQ now always visible. Prizes are not described yet; waiting for prize details from you
+- [x] 2.8 Existing sections kept as they were (How to participate, sponsors, teaser, notices, FAQ, map). Nothing removed
+- [x] Extra: **"Notify me" list** on the home page before registration opens (database `notify_signups`; admin RPC `admin_notify_list` ready for the Phase 5 admin screen)
+- [x] Extra: the server now refuses online registrations before `registration_opens` and for hidden events (admin/offline entries allowed)
+- [x] Extra: Valorant + Minecraft hidden via `events.is_hidden` (not deleted); admin RPC `admin_set_event_hidden` ready for Phase 5
+- [x] Extra: **Ex-Cap logo first** in every logo row (decided 10 Dec)
+- [x] Database: `supabase/v2-01-dates-notify.sql`, `supabase/v2-02-hidden-events.sql` (applied to the v2 project)
 
 ## Phase 3 — Page redesigns (your items 13, 14, 15, 16)
 - [ ] 3.1 About page fully redesigned — *item 13*
@@ -130,9 +135,18 @@ These features are promised by the site and its blueprint but don't exist yet:
 | E | Disable the old single-password admin login | ✅ approved |
 | F | Hide Valorant + Minecraft (hidden, not deleted); add TV Series Quiz to the database (closed, Cyber Pass) | ✅ approved |
 
+## Decisions — 10 Dec 2026 (dates and offline registration)
+- Website launch: **15 Dec 2026**. Registration opens **25 Dec 2026, 10:00** and closes **25 Jan 2027, 23:59** (Asia/Dhaka). Event: 4–6 Feb 2027.
+- From 15 to 25 Dec visitors can browse, create accounts, and join a **"Notify me" list** for registration news.
+- **Offline (on-campus, cash) registration** goes through the same flow, done by an admin on the student's behalf:
+  - The student gets a full account and an email to set a password, so they can log in for their pass, results and certificates.
+  - Cash is marked **paid at once**, with an auto receipt number and the name of the collecting admin.
+  - Every registration is tagged **ONLINE** or **OFFLINE**, and admin lists, filters and exports show the tag.
+- **Ex-Cap logo always comes first** wherever the three logos appear.
+
 ## Content needed from you
 - ~~Emergency contact~~ received: Sajid Hossain, 01711-988862, contact@scpscntc.com
-- Registration open date and registration deadline (date and time)
+- ~~Registration dates~~ received (see Decisions)
 - bKash / Nagad / Rocket numbers (for the v2 demo only, or real ones)
 - Your developer card: role text and photo (optional)
 - Confirm the Club Partner form fields (4.1)
@@ -140,3 +154,4 @@ These features are promised by the site and its blueprint but don't exist yet:
 ## Version log
 - v2.0.0 — copy of the original at commit `f6a70e1` (10 Dec 2026)
 - v2.1.0 — Phase 1: NTC 1.0 icon set, favicon, loading screen, new header + More menu, readable button hovers, scroll buttons, new footer, emergency contact, developers page, "1.0" naming (10 Dec 2026)
+- v2.2.0 — Phase 2: living circuit hero, animated title, three-milestone countdown (server-aligned), notify list, What-is-NTC section, three join cards, segment explorer, Ex-Cap first, hidden events (10 Dec 2026)
