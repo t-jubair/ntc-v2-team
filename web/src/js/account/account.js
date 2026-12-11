@@ -374,6 +374,7 @@ function mountAuthPage(){
      }
      const {error}=await withTimeout(sb.auth.signInWithPassword({email,password:password.getValue()}),8000);
      if(error)throw new Error(/invalid login/i.test(error.message)?"Invalid email/phone or password.":error.message);
+     if(sessionStorage.getItem("ntc_after_login")==="/admin.html"){sessionStorage.removeItem("ntc_after_login");location.replace("/admin.html");return}
     },"Logging in…");
    }catch(x){
     setFormMsg(x.message||"Could not log in.");
