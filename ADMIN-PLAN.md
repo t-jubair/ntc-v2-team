@@ -41,6 +41,6 @@ Roles: super_admin, finance_admin, volunteer_ca_lead, segment_judge, cms_editor,
 - [x] D5 Scan for unsafe HTML in the admin code: none found.
 
 ### E. After the admin console
-- [ ] Security fixes from ROADMAP 7.1–7.5 and a CSP rule
+- [x] Security fixes from ROADMAP 7.1–7.5 (database v2-16, applied and tested) and a CSP rule (vercel.json; tested on 12 public pages and admin with zero violations)
 - [ ] Installable app (ROADMAP Phase 6)
 - [ ] Final checks, release, morning notes in `MORNING.md`

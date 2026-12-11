@@ -117,11 +117,11 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 - [ ] 6.4 Safe caching: never cache private data; new versions update automatically
 
 ## Phase 7 — Security and error fixes (from the 10 Dec audit)
-- [ ] 7.1 Stop phone → email lookup leaking account emails
-- [ ] 7.2 Admin login attempt limit / lockout; old single-password login disabled (approved)
-- [ ] 7.3 Contact form spam protection
-- [ ] 7.4 Profile picture survives email confirmation on another device
-- [ ] 7.5 Phone number uniqueness enforced in the database
+- [x] 7.1 Phone → email lookup limited to 20 tries per 15 min per connection (v2-16). Note: a single lookup still returns the email; full fix needs a server-side login (see MORNING.md)
+- [x] 7.2 Admin login lockout already existed (5 fails → 15 min); old single-password login switched off (v2-16, function kept)
+- [x] 7.3 Contact form spam: hidden bot trap + limits (5/hour per connection, 3/hour per email, 200/hour overall) (v2-16)
+- [x] 7.4 Picture missing after confirming on another device: one-tap "+" on My profile to add it; the sign-up device still adds it automatically
+- [x] 7.5 One account per phone number, enforced in the database with a clear message (v2-16)
 - [x] 7.6 FAQ section hidden-by-bug fixed (Phase 1 extra)
 - [~] 7.7 Placeholder phone replaced: Sajid Hossain real; two sample contacts shown as "Sample" until real ones arrive
 - [x] 7.8 Valorant + Minecraft hidden (plus 4 more segments hidden in the merge, 12 Dec). TV Series Quiz: dropped by the team's segment list

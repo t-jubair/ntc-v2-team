@@ -917,3 +917,7 @@ dialog.pf-dialog.vol-dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop
 .au-login-col .au-login-footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px;color:var(--muted)}
 .au-login-col .au-login-footer a{color:var(--neon-c);font-weight:600}
 @media(max-width:640px){footer#foot{padding-bottom:calc(112px + env(safe-area-inset-bottom))!important}}
+.hp-field{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.pf-avatar.pf-avatar-empty{position:relative;overflow:visible}
+.pf-avatar-add{position:absolute;right:-4px;bottom:-4px;width:28px;height:28px;border-radius:50%;border:2px solid #050805;background:linear-gradient(135deg,#39ff14,#a6ff7a);color:#041004;font:700 18px/1 Sora,system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 14px rgba(57,255,20,.45)}
+.pf-avatar-add:focus-visible{outline:2px solid #fff;outline-offset:2px}
