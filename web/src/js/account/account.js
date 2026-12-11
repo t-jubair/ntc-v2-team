@@ -312,7 +312,7 @@ function mountAuthPage(){
   const forgotBtn=el("button",{
    type:"button",
    className:"au-forgot-btn",
-   textContent:"FORGOT PASSWORD?",
+   textContent:"Forgot password?",
    onclick:async()=>{
     setFormMsg("");
     const raw=identifier.getValue().trim();
@@ -382,12 +382,12 @@ function mountAuthPage(){
   };
 
   const leftCol=el("div",{className:"au-login-col"},
-   el("h1",{className:"au-login-title"},el("span",{textContent:"WELCOME"}),el("span",{textContent:"BACK"})),
+   el("p",{className:"au-login-eyebrow",textContent:"SCPSC National Tech Carnival 1.0"}),el("h1",{className:"au-login-title"},el("span",{textContent:"Welcome"}),el("span",{textContent:" back"})),el("p",{className:"au-login-sub",textContent:"Log in to register for events, see your gate pass and track results."}),
    pendingEvent?el("p",{className:"au-sub-link",textContent:`Log in to register for ${pendingEvent[1]}.`}):null,
    form,
    el("div",{className:"au-login-footer"},
-    el("span",{textContent:"HAVEN'T REGISTERED YET?"}),
-    el("a",{href:"#register",textContent:"REGISTER NOW!"})
+    el("span",{textContent:"New to NTC 1.0?"}),
+    el("a",{href:"#register",textContent:"Create an account"})
    )
   );
 
@@ -1352,7 +1352,7 @@ const cleanBdPhone=v=>String(v||"").replace(/[\s\-()]/g,"");
 function createValidatedDialog(title){
  const d=el("dialog",{className:"pf-dialog vol-dialog"}),f=el("form"),msg=el("p");msg.setAttribute("role","alert");
  f.setAttribute("novalidate","");
- f.append(el("h3",{textContent:title}));
+ f.append(el("div",{className:"regx-head"},el("small",{textContent:"Join the team · NTC 1.0"}),el("h3",{textContent:title})));
  f.append(el("button",{type:"button",className:"dialog-close",textContent:"×",ariaLabel:"Close",title:"Close",onclick:()=>d.close()}));
  const errors={};
  const setErr=(name,text)=>{
@@ -1381,7 +1381,7 @@ function createValidatedDialog(title){
  return {d,f,msg,errors,setErr,mkField,validateFields};
 }
 function volunteerForm(existing){
- const {d,f,msg,errors,setErr,mkField,validateFields}=createValidatedDialog((existing?"Edit ":"Apply for ")+"Volunteer application");
+ const {d,f,msg,errors,setErr,mkField,validateFields}=createValidatedDialog((existing?"Edit your ":"")+"Volunteer application");
  const contact=el("input",{type:"tel",name:"contact_number",autocomplete:"tel",inputmode:"tel",placeholder:"01XXXXXXXXX",required:true,value:existing?.contact_number||existing?.phone||"",maxlength:17});
  const schoolId=el("input",{type:"text",name:"school_id",autocomplete:"off",inputmode:"numeric",placeholder:"e.g. 123456",required:true,value:existing?.school_id||"",maxlength:6});
  schoolId.addEventListener("input",()=>{schoolId.value=schoolId.value.replace(/\D/g,"").slice(0,6)});
@@ -1437,7 +1437,7 @@ function volunteerForm(existing){
  return d;
 }
 function caApplicationForm(kind,existing){
- const {d,f,msg,mkField,validateFields}=createValidatedDialog((existing?"Edit ":"Apply for ")+kind+" application");
+ const {d,f,msg,mkField,validateFields}=createValidatedDialog((existing?"Edit your ":"")+kind+" application");
  const phone=el("input",{type:"tel",name:"phone",autocomplete:"tel",inputmode:"tel",placeholder:"01XXXXXXXXX",required:true,value:existing?.phone||"",maxlength:30});
  const institution=el("input",{type:"text",name:"institution",required:true,value:existing?.institution||"",maxlength:150});
  const classGrade=el("input",{type:"text",name:"class_grade",required:true,value:existing?.class_grade||"",maxlength:40});
@@ -1640,6 +1640,7 @@ function bindImageSkeletons(){
 }
 
 window.mountPublicFeatures=()=>{
+ if(location.hash==="#cyberpass")setTimeout(refreshCyberPassPage,0); /* v2.7: fill the payment box after the page is drawn */
  const form=document.getElementById("public-support-form");if(form&&!form.dataset.bound){form.dataset.bound="1";form.onsubmit=async ev=>{ev.preventDefault();if(!form.reportValidity()){form.querySelector(":invalid")?.focus();window.GlassUI?.shake(form);return}const button=form.querySelector("button[type=submit]"),msg=form.querySelector('[role="status"]'),v=Object.fromEntries(new FormData(form));button.disabled=true;button.textContent="Sending…";try{const {error}=await withTimeout(sb.from("support_tickets").insert({user_id:user?.id||null,name:v.name.trim(),email:v.email.trim().toLowerCase(),subject:v.subject.trim(),message:v.message.trim()}),8000);if(error)throw error;form.reset();msg.textContent="Your message has been sent to the event team.";button.textContent="✓ Sent";await new Promise(r=>setTimeout(r,1400))}catch(x){msg.textContent=(x.message||"Could not send your message.")+" Try again.";window.GlassUI?.shake(form)}button.disabled=false;button.textContent="Send message"}}
  const stage=document.querySelector("[data-teaser-stage]"),play=stage?.querySelector("[data-video-play]");if(stage&&play&&!stage.dataset.bound){stage.dataset.bound="1";const teaserUrl=window.SITE_CONFIG?.teaser_video_url||"https://www.facebook.com/share/r/1CWLD845Nu/",fallbackLink=stage.querySelector("[data-teaser-fallback]");if(fallbackLink)fallbackLink.href=teaserUrl;play.onclick=()=>{const url=window.SITE_CONFIG?.teaser_video_url||"https://www.facebook.com/share/r/1CWLD845Nu/",player=stage.querySelector("[data-teaser-player]"),fallback=stage.querySelector("[data-teaser-fallback]");player.replaceChildren();fallback.href=url;let parsed;try{parsed=new URL(url,location.href)}catch{parsed=null}if(!parsed){window.GlassUI?.shake(stage);return}const path=parsed.pathname.toLowerCase();if(/\.(mp4|webm)$/.test(path)){const v=el("video",{controls:true,autoplay:true,playsInline:true,src:parsed.href});v.setAttribute("playsinline","");player.append(v)}else{let embed="";if(parsed.hostname.includes("youtu.be")){embed="https://www.youtube-nocookie.com/embed/"+parsed.pathname.slice(1)+"?autoplay=1&playsinline=1"}else if(parsed.hostname.includes("youtube.com")){const id=parsed.searchParams.get("v")||parsed.pathname.match(/\/embed\/([^/]+)/)?.[1];if(id)embed="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&playsinline=1"}else if(parsed.hostname.endsWith("facebook.com")){if(/^\/share\//i.test(path)){window.open(parsed.href,"_blank","noopener,noreferrer");return}embed="https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(parsed.href)+"&show_text=false&autoplay=true"}if(embed){player.append(el("iframe",{src:embed,title:"SCPSC NATIONAL TECH CARNIVAL 1.0 video teaser",allow:"autoplay; encrypted-media; picture-in-picture",allowFullscreen:true,loading:"lazy",referrerPolicy:"no-referrer-when-downgrade"}))}else{window.GlassUI?.shake(stage);return}}stage.classList.add("playing");stage.querySelector(".teaser-poster")?.setAttribute("hidden","");play.hidden=true;player.hidden=false;fallback.hidden=false}}
  mountAuthPage();
@@ -1649,58 +1650,60 @@ window.mountPublicFeatures=()=>{
  window.GlassUI?.mount(document)
 }
 
- const profile=(then,existing=currentProfile)=>{
- let pickedAvatar=null;
- const currentImg=safeImgUrl(existing?.avatar_url);
- const d=ask(existing?"Edit your profile":"Complete your profile",[
-  ["full_name","Full name","text",true,existing?.full_name||user?.user_metadata?.full_name||""],
-  ["address","Address","text",false,existing?.address||user?.user_metadata?.address||""],
-  ["phone","Phone number","tel",true,existing?.phone||user?.user_metadata?.phone||""],
-  ["school","School / Institution","text",true,existing?.school||user?.user_metadata?.school||""],
-  ["class","Class",[...[5,6,7,8,9,10,11,12].map(n=>[String(n),"Class "+n])],true,String(existing?.class||user?.user_metadata?.class||10)],
-  ["facebook_url","Facebook profile (optional)","text",false,existing?.facebook_url||""],
-  ["instagram_url","Instagram profile (optional)","text",false,existing?.instagram_url||""],
-  ["guardian_phone","Guardian phone (if under 18)","tel",false,existing?.guardian_phone||""],
-  ["consent","My guardian knows and consents (if under 18)","checkbox",false,existing?.consent||false]
- ],"Save changes",async v=>{
-  const fb=normalizeSocialUrl(v.facebook_url,"Facebook");
-  const ig=normalizeSocialUrl(v.instagram_url,"Instagram");
-  const saved=await withLoader(async()=>{
-   const avatarUrl=pickedAvatar?await uploadAvatar(user.id,pickedAvatar):(existing?.avatar_url||"");
-   return await safeUpsertProfile({
-    id:user.id,
-    full_name:v.full_name.trim(),
-    address:(v.address||"").trim(),
-    phone:v.phone.trim(),
-    school:v.school.trim(),
-    class:+v.class,
-    avatar_url:avatarUrl,
-    facebook_url:fb,
-    instagram_url:ig,
-    guardian_phone:v.guardian_phone?.trim()||null,
-    consent:!!v.consent,
-    referred_by_ca:existing?.referred_by_ca||user.user_metadata?.ca_code||null
-   });
-  },"Saving profile…");
-  currentProfile=saved;
-  syncHeader(currentProfile);
-  window.GlassUI?.toast?.("Profile saved");
-  if(then)then();
- });
- d.classList.add("pf-dialog");
- const form=d.querySelector("form");
- const thumb=currentImg?el("img",{src:currentImg,alt:"Current picture"}):el("div",{className:"pass-preview-photo",textContent:initialsOf(existing?.full_name||"SC")});
- const picInput=el("input",{type:"file",accept:"image/png,image/jpeg,image/webp"});
- picInput.onchange=async()=>{
-  if(!picInput.files?.[0])return;
+/* v2.7: Edit / complete profile restyled to match the v2 registration form.
+   Same fields and rules as before (address, guardian phone and consent stay optional here). */
+ const profile=(after,existing=currentProfile,opts={})=>{
+ const {Input,AvatarUpload}=window.AuthUI;
+ const md=user?.user_metadata||{},p=existing||{};
+ const d=el("dialog",{className:"regx pfx"}),f=el("form",{noValidate:true}),msg=el("p",{className:"regx-msg"});
+ msg.setAttribute("role","alert");f.setAttribute("data-auth-ui","1");
+ let busy=false;
+ const close=el("button",{type:"button",className:"dialog-close",textContent:"×",ariaLabel:"Close",title:"Close",onclick:()=>{if(!busy)d.close()}});
+ d.addEventListener("cancel",ev=>{if(busy)ev.preventDefault()});
+ const isNew=!existing;
+ const head=el("div",{className:"regx-head"},el("small",{textContent:"My account"}),el("h3",{textContent:isNew?"Complete your profile":"Edit profile"}),el("p",{textContent:"Keep these up to date. We use them for your gate pass, certificates and results."}));
+ const len=(min,max,what)=>v=>{const s=v.trim();return s.length<min?`Enter your ${what}`:s.length>max?`Keep it under ${max} characters`:""};
+ const optUrl=kind=>v=>{if(!v.trim())return"";try{normalizeSocialUrl(v,kind);return""}catch{return`Enter a valid ${kind} link or username`}};
+ const name=Input({id:"pf-name",name:"full_name",label:"Full name",required:true,autocomplete:"name",value:p.full_name||md.full_name||"",validate:len(2,100,"full name")});
+ const phone=Input({id:"pf-phone",name:"phone",label:"Mobile number",type:"tel",required:true,autocomplete:"tel",placeholder:"01712345678",value:p.phone||md.phone||"",validate:v=>{const s=v.trim();return !s||normalizePhone(s).length<7||s.length>20?"Enter a valid mobile number":""}});
+ const school=Input({id:"pf-school",name:"school",label:"School / institution",required:true,autocomplete:"organization",value:p.school||md.school||"",validate:len(2,150,"school or institution")});
+ const classes=[5,6,7,8,9,10,11,12].map(n=>[String(n),"Class "+n]);if(p.class===13)classes.push(["13","University"]);
+ const cls=Input({id:"pf-class",name:"class",label:"Class",required:true,options:[["","Select class"],...classes],value:String(p.class||md.class||10),validate:v=>{const n=Number(v);return Number.isInteger(n)&&n>=5&&n<=13?"":"Select your class"}});
+ const address=Input({id:"pf-address",name:"address",label:"Address (optional)",autocomplete:"street-address",value:p.address||md.address||"",validate:v=>v.trim().length>300?"Keep it under 300 characters":""});
+ const fb=Input({id:"pf-fb",name:"facebook_url",label:"Facebook (optional)",value:p.facebook_url||"",placeholder:"https://facebook.com/username",validate:optUrl("Facebook")});
+ const ig=Input({id:"pf-ig",name:"instagram_url",label:"Instagram (optional)",value:p.instagram_url||"",placeholder:"https://instagram.com/username",validate:optUrl("Instagram")});
+ const gPhone=Input({id:"pf-guardian",name:"guardian_phone",label:"Guardian phone number (optional now)",type:"tel",autocomplete:"tel",value:p.guardian_phone||"",validate:v=>{const s=v.trim();if(!s)return"";return normalizePhone(s).length<7||s.length>20?"Enter a valid phone number":""}});
+ const consent=el("input",{type:"checkbox",id:"pf-consent"});consent.checked=!!p.consent;
+ const cErr=el("p",{className:"field-error",role:"alert",hidden:true});
+ const guard=el("div",{className:"regx-warn"},el("b",{textContent:"Guardian consent"}),el("p",{className:"regx-note",textContent:"Students in Classes 5–12 need both before joining an event. You can also add them later when you register."}),gPhone.root,el("div",{className:"regx-tick"},el("label",{className:"regx-check",htmlFor:"pf-consent"},consent,el("span",{textContent:"My guardian knows and consents to my participation"})),cErr));
+ const syncGuard=()=>{guard.hidden=Number(cls.getValue())>=13};cls.input.addEventListener("change",syncGuard);syncGuard();
+ const av=AvatarUpload({id:"pf-picture",label:p.avatar_url?"Change profile picture":"Upload profile picture",hint:"JPG/PNG · optional",processFile:processAvatarFile,validate:()=>""});
+ const cur=p.avatar_url&&safeImgUrl(p.avatar_url)?el("img",{className:"pfx-avatar",src:safeImgUrl(p.avatar_url),alt:"Current profile picture"}):null;
+ const sec=(t,...kids)=>el("fieldset",{className:"pfx-sec"},el("legend",{textContent:t}),...kids);
+ const body=el("div",{className:"regx-body"},
+  sec("About you",el("div",{className:"pfx-row"},cur||el("span",{hidden:true}),av.root),name.root,address.root),
+  sec("School & contact",el("div",{className:"regx-grid"},school.root,cls.root),phone.root,guard),
+  sec("Social links",el("div",{className:"regx-grid"},fb.root,ig.root)));
+ const cancel=el("button",{type:"button",className:"btn o",textContent:"Cancel",onclick:()=>{if(!busy)d.close()}}),save=el("button",{type:"submit",className:"btn neon",textContent:isNew?"Save profile":"Save changes"});
+ const foot=el("div",{className:"regx-foot"},cancel,save);
+ f.append(close,head,body,msg,foot);d.append(f);document.body.append(d);d.onclose=()=>d.remove();
+ f.onsubmit=async ev=>{ev.preventDefault();if(busy)return;
+  const list=[name,address,school,cls,phone,fb,ig,gPhone];const bad=list.map(x=>[x,x.validateNow()]).find(x=>!x[1]);if(bad){bad[0].focus();return}
+  const young=Number(cls.getValue())<13;cErr.hidden=true;
+  if(opts.preview){msg.textContent="Preview only: nothing was saved.";return}
+  busy=true;save.disabled=true;cancel.disabled=true;msg.textContent="";
   try{
-   pickedAvatar=await processAvatarFile(picInput.files[0]);
-   if(thumb.tagName==="IMG")thumb.src=pickedAvatar.dataUrl;
-   else thumb.replaceChildren(el("img",{src:pickedAvatar.dataUrl,alt:"Preview"}));
-  }catch(x){form.querySelector("[role=alert]").textContent=x.message}
- };
- form.insertBefore(el("div",{className:"dialog-avatar-row"},thumb,el("label",{style:"margin:0;flex:1"},document.createTextNode("Update picture (optional)"),picInput)),form.children[1]);
-};
+   await withLoader(async()=>{
+    const row={id:user.id,full_name:name.getValue().trim(),phone:phone.getValue().trim(),school:school.getValue().trim(),class:Number(cls.getValue()),address:address.getValue().trim(),
+     facebook_url:fb.getValue().trim()?normalizeSocialUrl(fb.getValue(),"Facebook"):null,instagram_url:ig.getValue().trim()?normalizeSocialUrl(ig.getValue(),"Instagram"):null,
+     guardian_phone:young?(gPhone.getValue().trim()||null):(p.guardian_phone||null),consent:young?consent.checked:!!p.consent,referred_by_ca:p.referred_by_ca||md.ca_code||null};
+    const file=av.getFile();row.avatar_url=file?await uploadAvatar(user.id,file):(p.avatar_url||"");
+    currentProfile=await safeUpsertProfile(row);
+   },"Saving your profile…");
+   syncHeader(currentProfile);d.close();window.GlassUI?.toast?.("Profile saved.");if(typeof after==="function")after();
+  }catch(x){msg.textContent=x.message||"Could not save your profile. Please try again.";window.GlassUI?.shake?.(f)}
+  finally{busy=false;save.disabled=false;cancel.disabled=false}};
+ d.showModal();requestAnimationFrame(()=>name.focus());return d};
 
 /* ===== Event registration (segment-tailored) ===== */
 function entryRulesFor(slug,category){
@@ -2026,6 +2029,7 @@ function regWizard(slug,p,e,opts={}){
  const {Input}=window.AuthUI;
  const isTeam=e.team_max>1,isPaid=(Number(e.fee)||0)>0,isSubm=e.category==="subm";
  const rules=isSubm?entryRulesFor(slug,e.category):null;
+ if(p.class<13&&((e.min_class!=null&&p.class<e.min_class)||(e.max_class!=null&&p.class>e.max_class))){const lim=e.min_class!=null&&e.max_class!=null?`Classes ${e.min_class}–${e.max_class}`:e.min_class!=null?`Class ${e.min_class} and above`:`up to Class ${e.max_class}`;window.GlassUI?.toast?.(`${e.name||"This event"} is open to ${lim}. Your profile says Class ${p.class}.`);return}
  const needGuardian=p.class<13&&(!p.consent||!p.guardian_phone);
  const pay=window.SITE_CONFIG||{};
  const size=e.team_max>1?(e.team_min===e.team_max?`Team of ${e.team_max}`:`Team of ${e.team_min}–${e.team_max}`):"Solo";
@@ -2149,6 +2153,7 @@ function regWizard(slug,p,e,opts={}){
  show(0);d.showModal();return d}
 if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)){
  window.__ntcAskPreview=k=>applicationForm(k||"Volunteer");
+ window.__ntcProfilePreview=(me={full_name:"Preview Student",phone:"01700000000",school:"Preview School",class:9,address:"Savar"})=>profile(null,me,{preview:true});
  /* Local preview of the wizard (never submits): __ntcRegPreview("ai-video") */
  window.__ntcRegPreview=(slug="mlbb",p={class:9,full_name:"Preview Student",phone:"01700000000"})=>{const r=EV.find(x=>x[0]===slug)||EV[0],tm=String(r[3]).match(/\d+/g)||["1"];return regWizard(r[0],p,{name:r[1],category:r[2],fee:r[4],team_min:+tm[0],team_max:+tm[tm.length-1]},{preview:true})};
 }
@@ -2191,8 +2196,10 @@ sb.auth.onAuthStateChange((event,s)=>{
   const id=user?.id||"";
   if(user){
    try{currentProfile=await withTimeout(syncProfileForUser(user),8000)}catch{}
+   /* v2.7: admins may register before opening day to test (server checks the same) */
+   try{window.NTC_ADMIN_TEST=!!(await withTimeout(sb.rpc("is_admin").then(r=>r.data),5000))}catch{window.NTC_ADMIN_TEST=false}
   }else{
-   currentProfile=null;
+   currentProfile=null;window.NTC_ADMIN_TEST=false;
   }
   syncHeader(currentProfile);
   startNotifyWatch();

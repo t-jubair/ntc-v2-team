@@ -46,8 +46,9 @@ function mountRoute(html,h,r,cfg){
  if(!cfg.maintenance_mode){for(const section of app.querySelectorAll("section")){const h2=section.querySelector("h2");if(!h2)continue;const text=h2.textContent.toLowerCase();if((!cfg.show_sponsors&&text.includes("partners and sponsors"))||(!cfg.show_faqs&&text==="faq")||(!cfg.show_notices&&text.includes("notices")))section.hidden=true}}
  if(typeof renderPublicCMS==="function")renderPublicCMS();if(typeof window.mountPublicFeatures==="function")window.mountPublicFeatures();
  foot.hidden=!!cfg.maintenance_mode;
- const pageTitles={login:"Log in",register:"Register",my:"My profile",developers:"Developers",privacy:"Privacy policy","typing-exam":"Fast Typing Exam",cyberpass:"Cyber Pass"};
- document.title=(h==="home"?"":(pageTitles[h]||(NAV.find(n=>n[0]===r)||[0,h])[1])+" · ")+"SCPSC National Tech Carnival 1.0";
+ const pageTitles={login:"Log in",register:"Register",my:"My profile",developers:"Developers",privacy:"Privacy policy","typing-exam":"Fast Typing Exam",cyberpass:"Cyber Pass",protocols:"Fest protocols"};
+ const evT=h.startsWith("ev-")?(EV.find(x=>x[0]===h.slice(3))||[])[1]:null;
+ document.title=(h==="home"?"":(evT||pageTitles[h]||(NAV.find(n=>n[0]===r)||[0,h])[1])+" · ")+"SCPSC National Tech Carnival 1.0";
  if(app.querySelector("#tiles"))cd();if(typeof mountHome==="function")mountHome(app);document.dispatchEvent(new CustomEvent("ntc:route",{detail:{route:location.hash}}));lgScan();dock();navLens();reveal();
  window.Loader?.endFirstLoad?.();
  if(pend){const target=pend;pend=null;scrollTo_(target)}else window.scrollTo({top:0,behavior:"instant"})

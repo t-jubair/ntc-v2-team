@@ -1,6 +1,6 @@
 # Public site — fix list (checked 12 Dec 2026, nothing built yet)
 
-Status: NOTES ONLY (except R3, done). Waiting for Talha's full list before building.
+Status: **ALL BUILT in v2.7.0 (12 Dec 2026)** — see ROADMAP Phase 3B. Waiting for Talha's full list before building.
 Checked on the v2 demo (v2.6.0) at phone (375), tablet (768) and desktop (1024 / 1280).
 Admin site: not opened, as asked.
 

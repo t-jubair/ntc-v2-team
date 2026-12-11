@@ -64,6 +64,7 @@ const DEVS=[
 ];
 /* Site version shown in the footer. Bump with every release; newest entry first. */
 const CHANGELOG=[
+ ["2.7.0","12 Dec 2026",["About page: the event, then Ex-Cap, the two clubs and the school","Logo order everywhere: Ex-Cap and SCPSC on top, the two clubs below","Fest protocols now have their own page (More menu)","New look for Log in, Edit profile, Volunteer and Campus Ambassador forms","Cyber Pass page: payment details now load","Admins can test event registration before opening day","Classes 5 and 6: Rubik's Cube only (shown before the form opens)","University students can join any event","Phones: one set of scroll buttons, smaller and out of the way","Event pages show the event's name in the browser tab"]],
  ["2.6.0","12 Dec 2026",["Green background across the site","Official 3-day schedule (admins can edit it)","Cyber Pass: one pass for all four quizzes","Fast Typing Exam page","Event registration asks for team details and takes entry uploads","Gate passes, profile tabs and live notifications","SCPSC venue logo; Ex-Cap's affiliated clubs credited","Developers page and version info"]],
  ["2.5.0","10 Dec 2026",["Neon countdown","Scroll walk-through for Our segments","New Events page with search and filters","Step-by-step account sign-up"]],
  ["2.4.0","10 Dec 2026",["Step-by-step event registration","Restyled Volunteer and Campus Ambassador forms"]],

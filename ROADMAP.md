@@ -13,6 +13,13 @@ Owner / head: **Talha Jubair** · Working copy: `Documents/NTC_v2` · Started 10
 
 Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on you
 
+## Where we are (updated 12 Dec 2026)
+- Live demo: **v2.7.0** at https://ntc-v2-chi.vercel.app (team version merged in; see MERGE-PLAN.md)
+- Done: **v2.7.0 public polish** (12 Dec). Next: admin site (Phase 5) when Talha is ready
+- Order agreed: public site first, admin site after
+- Event, segment and registration details are a **format only**; real details come later
+- Blocked on Talha: first admin account (0.7), payment numbers (7.9)
+
 ---
 
 ## Phase 0 — Setup and safety 🟨
@@ -77,6 +84,21 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 - [x] 3.7 Maintenance page redesigned (logo, admin message, Ex-Cap-first host row, emergency contact) — *item 14*
 - [x] 3.8 Profile page "Loading…" bug fixed (data now loads after the page renders). Layout tidy-up moves to Phase 5 with the offline-registration work
 
+## Phase 3B — Public polish → v2.7.0 ✅ (12 Dec 2026) (found in the 12 Dec check; details in PUBLIC-FIXES.md)
+- [x] 3B.1 Cyber Pass payment box stuck on "Loading payment instructions…" (merge timing bug)
+- [x] 3B.2 Logo hierarchy: Ex-Cap + SCPSC on top, IT Club + Cyber Hub below, on About, Contact and footer, every screen size
+- [x] 3B.3 One back-to-top control on phones (v2 scroll buttons + team's `#totop` both show)
+- [x] 3B.4 Floating scroll buttons cover text and buttons on phones
+- [x] 3B.5 Log in page restyled in the v2 look (came from the team version)
+- [x] 3B.6 Event pages: browser tab shows the event name
+- [x] 3B.7 Forms and pop-ups restyled to match the site: edit profile, Volunteer, Campus Ambassador, Club Partner, and the other profile dialogs
+- [x] 3B.8 "What's new" entries for the team; version v2.7.0
+- [x] 3B.9 University "robotics only" rule removed from the database too (`supabase/v2-13-remove-university-rule.sql`, 12 Dec)
+- [x] 3B.10 Contact form too wide on tablets (fixed in v2.6.0)
+- [x] 3B.11 About page order: the event → Ex-Cap → the two clubs → the school; no rule book on About. Fest protocols moved to their own page `#protocols` (More menu), content unchanged
+- [x] 3B.12 Admins (rows in `admins`) can register before opening day to test; everyone else still waits for 25 Dec (`supabase/v2-14-…sql`)
+- [x] 3B.13 Classes 5–6: Rubik's Cube only (every other event now starts at Class 7); the form says so before opening
+
 ## Phase 4 — Club Partner program (new, needed for 2.5)
 - [ ] 4.1 Database: Club Partner applications (fields to confirm: club name, institution, your designation, club logo, Facebook page, expected delegation size)
 - [ ] 4.2 Apply form in the profile page, with status shown
@@ -100,13 +122,13 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 - [ ] 7.3 Contact form spam protection
 - [ ] 7.4 Profile picture survives email confirmation on another device
 - [ ] 7.5 Phone number uniqueness enforced in the database
-- [ ] 7.6 FAQ section hidden-by-bug fixed
-- [ ] 7.7 Placeholder phone "+8801xxxxxxxxx" replaced with real contacts
-- [ ] 7.8 Hide Valorant + Minecraft; add TV Series Quiz to the database (decided 10 Dec)
+- [x] 7.6 FAQ section hidden-by-bug fixed (Phase 1 extra)
+- [~] 7.7 Placeholder phone replaced: Sajid Hossain real; two sample contacts shown as "Sample" until real ones arrive
+- [x] 7.8 Valorant + Minecraft hidden (plus 4 more segments hidden in the merge, 12 Dec). TV Series Quiz: dropped by the team's segment list
 - [ ] 7.9 Payment numbers (bKash, Nagad, Rocket), event dates and deadline set in the v2 admin
 - [ ] 7.10 Venue shown twice on About fixed
 - [ ] 7.11 "Per frame" fee and team-size text mismatches — **needs your decision**
-- [ ] 7.12 Classes 5–6 allowed at sign-up but no events accept them — **needs your decision**
+- [x] 7.12 Classes 5–6: Rubik's Cube only (decided 12 Dec)
 - [ ] 7.13 Video teaser playback check / fix
 
 ## Phase 8 — Final QA and handover
@@ -118,12 +140,12 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 
 ---
 
-## Bigger gaps (not in your list — to plan after you decide)
-These features are promised by the site and its blueprint but don't exist yet:
-- Online submission upload for AI Video, Poster/Digital Art and Photography
-- Participant QR pass and admit card (the admin scanner expects one)
-- Cyber Pass (quiz entry)
-- Email notifications (registration received, approved, rejected)
+## Bigger gaps
+- ~~Online submission upload~~ done in v2.6.0 (merge)
+- ~~Participant QR gate pass~~ done in v2.6.0 (merge)
+- ~~Cyber Pass~~ done in v2.6.0 (merge); payment box bug in 3B.1
+- Email notifications (registration received, approved, rejected) — not built; in-site alerts exist
+- Offline (cash) registration by admins — not built (see Decisions)
 
 ## Needs your OK (nothing here happens without a yes)
 | # | Change | Status |
@@ -145,6 +167,9 @@ These features are promised by the site and its blueprint but don't exist yet:
 - **Ex-Cap logo always comes first** wherever the three logos appear.
 
 ## Content needed from you
+- Official short descriptions for Ex-Cap, SCPSC IT Club, SCPSC Cyber Hub and SCPSC (About page uses neutral placeholder text)
+- First v2 admin account (the v2 database has none yet, so the v2 admin site can't be used)
+- Real emergency contacts to replace the two samples
 - ~~Emergency contact~~ received: Sajid Hossain, 01711-988862, contact@scpscntc.com
 - ~~Registration dates~~ received (see Decisions)
 - bKash / Nagad / Rocket numbers (for the v2 demo only, or real ones)
@@ -159,3 +184,4 @@ These features are promised by the site and its blueprint but don't exist yet:
 - v2.4.0 — Phase 3 part 2: step-by-step event registration, sign-up side panel, restyled application forms, #my loading fix (10 Dec 2026)
 - v2.5.0 — Neon digital countdown with milestone cards, pinned scroll walk-through for "Our segments", redesigned Events page (search, track and quick filters, new cards), step-by-step account sign-up (10 Dec 2026)
 - v2.6.0 — Merged the team version (scpscitcch/ntc-testing@668ce84, see MERGE-PLAN.md): green maze background, official schedule, six segments hidden (not deleted), Cyber Pass, Fast Typing Exam, gate passes, profile tabs, live notifications, team registration fields and entry uploads inside the v2 wizard, CA codes, admin additions, loader, security headers (no CSP yet). Also: SCPSC venue logo, footer version line and "What's new", developers hierarchy, sample emergency contacts, organizer names removed (12 Dec 2026)
+- v2.7.0 — Public polish: About page order (event → Ex-Cap → clubs → school), Fest protocols page, logo hierarchy (Ex-Cap + SCPSC on top) on Contact and footer, new look for Log in, Edit profile, Volunteer and CA forms, Cyber Pass payment box fix, admin early-test registration, Class 5–6 Rubik's Cube only, university rule removed, one set of phone scroll buttons, event names in tab titles (12 Dec 2026)
