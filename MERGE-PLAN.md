@@ -147,3 +147,5 @@ Note: the `delete` lines in their files only clear a student's own *rejected* re
 8. **Team invite link** so a team leader can share one link and teammates confirm their own names.
 9. **Duplicate-payment guard** for students: a warning before submitting a transaction ID that was already used (admins already see DUPLICATE TRXID).
 10. **Post-event gallery upload** by admins, plus a shareable certificate link.
+
+- 12 Dec 2026: the university-students rule (robotics only) stays removed, as in the team version. Confirmed by Talha.
