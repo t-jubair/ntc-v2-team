@@ -166,6 +166,11 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
   - Every registration is tagged **ONLINE** or **OFFLINE**, and admin lists, filters and exports show the tag.
 - **Ex-Cap logo always comes first** wherever the three logos appear.
 
+## Decisions — 12 Dec 2026 (classes)
+- Participants are **Class 5–12 only. No university** (sign-up has no University option).
+- **Rubik's Cube is open to everyone** (Class 5–12). **Class 5–6 can join only Rubik's Cube**; every other event starts at Class 7 or higher.
+- The old university rule was removed from the database (v2-13), so nothing university-specific is left to enforce.
+
 ## Content needed from you
 - Official short descriptions for Ex-Cap, SCPSC IT Club, SCPSC Cyber Hub and SCPSC (About page uses neutral placeholder text)
 - First v2 admin account (the v2 database has none yet, so the v2 admin site can't be used)
