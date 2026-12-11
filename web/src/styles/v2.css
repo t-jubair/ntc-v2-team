@@ -704,3 +704,20 @@ body.segx-live .scroll-fab{opacity:0;pointer-events:none;transform:translateY(12
 @media(max-width:980px){.su-wrap{grid-template-columns:1fr}.su-side{position:static;order:2}.su-side .au-steps,.su-mark{display:none}.su-side h2{font-size:20px}}
 @media(max-width:560px){.su-page{padding:92px 12px 40px}.su-steps small{display:none}.su-steps b{font-size:12px}.su-steps li{flex-direction:column;text-align:center;gap:6px}.su-btns{position:sticky;bottom:0;z-index:5;padding:12px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#060b07 35%)}.su-btns .btn,.su-btns .au-reg-cta{flex:1;min-width:0}.su-dates b{font-size:13px}}
 @media(max-width:560px){.su-steps b{white-space:normal;line-height:1.2}}
+
+/* =====================================================================
+   v2.6 — M1: site-wide green background (from the team's ntc-testing)
+   Deep green page + animated maze, fixed behind every public page.
+   The home hero keeps its own living-circuit background.
+   ===================================================================== */
+:root{--page:#041a0d}
+html,body{background:var(--page)!important}
+#bg-maze{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;object-fit:cover;user-select:none;-webkit-user-drag:none}
+/* hero stays opaque and untouched; everything below it sits on the green */
+.home-cd{background:linear-gradient(180deg,rgba(9,32,16,.92) 0%,rgba(4,26,13,.55) 100%)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.cd-bg{background:transparent!important;box-shadow:none!important}
+footer#foot{background:linear-gradient(180deg,rgba(2,14,7,.35),rgba(2,14,7,.75))!important;border-top:1px solid rgba(57,255,20,.18)!important}
+/* page headers fade into the green instead of black */
+.pgh::after{background:linear-gradient(180deg,rgba(4,26,13,.15) 0%,rgba(4,26,13,.6) 55%,var(--page) 100%)!important}
+.evp-head{background:radial-gradient(ellipse 70% 90% at 50% 0%,rgba(30,110,45,.45) 0%,transparent 70%)!important}
+.hero.bl::before{background:radial-gradient(transparent 35%,rgba(4,26,13,.75))!important}
