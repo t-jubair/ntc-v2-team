@@ -95,3 +95,4 @@ dialog.loader-dialog::backdrop{background:#000;-webkit-backdrop-filter:none;back
 .acct-or{display:flex;align-items:center;gap:10px;color:var(--m);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
 .acct-or::before,.acct-or::after{content:"";flex:1;height:1px;background:var(--l)}
 .acct-btn{width:100%}.acct-msg:empty{display:none}
+.sidebar-install{width:100%;margin-bottom:8px}

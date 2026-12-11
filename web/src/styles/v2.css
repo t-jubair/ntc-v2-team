@@ -921,3 +921,9 @@ dialog.pf-dialog.vol-dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop
 .pf-avatar.pf-avatar-empty{position:relative;overflow:visible}
 .pf-avatar-add{position:absolute;right:-4px;bottom:-4px;width:28px;height:28px;border-radius:50%;border:2px solid #050805;background:linear-gradient(135deg,#39ff14,#a6ff7a);color:#041004;font:700 18px/1 Sora,system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 14px rgba(57,255,20,.45)}
 .pf-avatar-add:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ft-install{margin-left:6px}
+dialog.ios-install{max-width:min(92vw,380px);padding:24px;border-radius:20px;border:1px solid rgba(57,255,20,.35);background:linear-gradient(160deg,rgba(14,24,15,.97),rgba(5,9,6,.98));color:#eaf5ec;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 30px rgba(57,255,20,.1)}
+dialog.ios-install::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+dialog.ios-install h2{margin:0 0 12px;font:700 20px/1.2 Sora,system-ui,sans-serif}
+dialog.ios-install ol{margin:0 0 18px;padding-left:20px;display:grid;gap:8px;color:#c9d8cc}
+dialog.ios-install .btn{width:100%}

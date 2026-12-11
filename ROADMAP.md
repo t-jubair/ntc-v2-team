@@ -111,10 +111,10 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 - [ ] 5.4 Fix any admin bugs found in 5.1
 
 ## Phase 6 — Installable web app (PWA)
-- [ ] 6.1 App manifest and icons (event logo); "Install app" button on Android and iPhone
-- [ ] 6.2 Works like an app: full screen, splash screen, offline fallback page
-- [ ] 6.3 Admin console installable as its own app (organizers' phones), with the QR scanner working inside the app
-- [ ] 6.4 Safe caching: never cache private data; new versions update automatically
+- [x] 6.1 App manifest and icons (event logo); "Install app" button on Android and iPhone
+- [x] 6.2 Works like an app: full screen, splash screen, offline fallback page
+- [x] 6.3 Admin console installable as its own app (organizers' phones), with the QR scanner working inside the app
+- [x] 6.4 Safe caching: never cache private data; new versions update automatically
 
 ## Phase 7 — Security and error fixes (from the 10 Dec audit)
 - [x] 7.1 Phone → email lookup limited to 20 tries per 15 min per connection (v2-16). Note: a single lookup still returns the email; full fix needs a server-side login (see MORNING.md)

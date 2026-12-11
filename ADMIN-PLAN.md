@@ -42,5 +42,5 @@ Roles: super_admin, finance_admin, volunteer_ca_lead, segment_judge, cms_editor,
 
 ### E. After the admin console
 - [x] Security fixes from ROADMAP 7.1–7.5 (database v2-16, applied and tested) and a CSP rule (vercel.json; tested on 12 public pages and admin with zero violations)
-- [ ] Installable app (ROADMAP Phase 6)
+- [x] Installable app: manifest + icons, service worker (own files only, network first), offline page, "Install app" in the footer and "Install admin app" in the admin menu (iPhone shows Add-to-Home-Screen steps). Admin installs as its own app.
 - [ ] Final checks, release, morning notes in `MORNING.md`
