@@ -45,3 +45,13 @@ if(!reduce)document.addEventListener("pointerdown",e=>{const t=e.target.closest(
 
 /* v2 Phase 3: copy an event's link */
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-share]");if(!b)return;const url=location.origin+"/#ev-"+b.dataset.share,label=b.innerHTML;try{if(navigator.share&&matchMedia("(hover:none)").matches){await navigator.share({title:document.title,url});return}await navigator.clipboard.writeText(url);b.textContent="Link copied ✓"}catch{b.textContent="Copy failed"}setTimeout(()=>{b.innerHTML=label},1800)});
+
+/* ---- v2.6: "What's new" (site version history from CHANGELOG) ---- */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-whatsnew]");if(!b)return;e.preventDefault();
+ let d=document.getElementById("whatsnew");
+ if(!d){d=document.createElement("dialog");d.id="whatsnew";d.className="wn";d.setAttribute("aria-labelledby","wn-t");
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  d.innerHTML=`<div class="wn-in"><div class="wn-head"><div><small>Website updates</small><h2 id="wn-t">What’s new</h2></div><button type="button" class="wn-x" aria-label="Close" data-wn-close>×</button></div><ol class="wn-list">${CHANGELOG.map((c,i)=>`<li${i===0?' class="now"':""}><div class="wn-h"><b>v${esc(c[0])}</b>${i===0?'<em>Latest</em>':""}<time>${esc(c[1])}</time></div><ul>${c[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></li>`).join("")}</ol></div>`;
+  d.addEventListener("click",ev=>{if(ev.target===d||ev.target.closest("[data-wn-close]"))d.close()});
+  document.body.append(d)}
+ d.showModal()});
