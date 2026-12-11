@@ -86,7 +86,7 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 
 ## Phase 3B — Public polish → v2.7.0 ✅ (12 Dec 2026) (found in the 12 Dec check; details in PUBLIC-FIXES.md)
 - [x] 3B.1 Cyber Pass payment box stuck on "Loading payment instructions…" (merge timing bug)
-- [x] 3B.2 Logo hierarchy: Ex-Cap + SCPSC on top, IT Club + Cyber Hub below, on About, Contact and footer, every screen size
+- [x] 3B.2 Logo hierarchy: Ex-Cap + SCPSC on top, IT Club + Cyber Hub below on Contact and on the phone footer. **Desktop/tablet footer keeps the original single row** (Talha, 12 Dec)
 - [x] 3B.3 One back-to-top control on phones (v2 scroll buttons + team's `#totop` both show)
 - [x] 3B.4 Floating scroll buttons cover text and buttons on phones
 - [x] 3B.5 Log in page restyled in the v2 look (came from the team version)
