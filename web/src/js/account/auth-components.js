@@ -197,6 +197,7 @@
    accept:"image/png,image/jpeg,image/webp",
    className:"au-sr-file"
   });
+  fileInput.setAttribute("aria-label",label||"Profile picture");
 
   const userIcon=()=>{
    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");

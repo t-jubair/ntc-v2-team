@@ -16,7 +16,7 @@
   orbit.className="boot-orbit";
   orbit.setAttribute("aria-hidden","true");
   const img=document.createElement("img");
-  img.src="/public/icons/mark-transparent.png";
+  img.src="/public/icons/mark-transparent.webp";
   img.alt="";
   ring.append(orbit,img);
 

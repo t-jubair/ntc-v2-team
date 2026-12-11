@@ -6,7 +6,7 @@ const KEYS={"payment queue":"bkash nagad rocket trx transaction money fee verify
 const norm=s=>String(s||"").toLowerCase().replace(/\s+/g," ").trim();
 function installBtn(side){const f=side.querySelector(".sidebar-foot");if(!f||f.querySelector("[data-install-app]"))return;const b=Object.assign(document.createElement("button"),{type:"button",className:"btn secondary sidebar-install",textContent:"Install admin app",hidden:true});b.setAttribute("data-install-app","");f.prepend(b)}
 function brand(side){const b=side.querySelector(".admin-brand");if(!b||b.dataset.v2)return;b.dataset.v2="1";
- b.replaceChildren(Object.assign(document.createElement("img"),{className:"brand-logo",src:"/public/icons/mark-transparent.png",alt:"",width:36,height:36}),
+ b.replaceChildren(Object.assign(document.createElement("img"),{className:"brand-logo",src:"/public/icons/mark-transparent.webp",alt:"",width:36,height:36}),
   Object.assign(document.createElement("span"),{innerHTML:"<b>NTC 1.0</b><small>Admin console</small>"}))}
 function search(side){if(side.querySelector(".nav-search"))return;const nav=side.querySelector(".admin-nav");if(!nav)return;
  const wrap=document.createElement("div");wrap.className="nav-search";

@@ -105,10 +105,10 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 - [ ] 4.3 Admin queue tab next to Volunteers and CAs (approve, reject, note, export CSV)
 
 ## Phase 5 — Admin panel (your item 17)
-- [ ] 5.1 Full review of every admin tab (needs you to log in in the browser pane)
-- [ ] 5.2 Redesigned admin menu bar: grouped, searchable, easy on phones. **Nothing removed.**
-- [ ] 5.3 Event logo and favicon in admin
-- [ ] 5.4 Fix any admin bugs found in 5.1
+- [x] 5.1 Full review of every admin tab: all 24 tabs, desktop + phone, using a local practice copy with made-up data (see ADMIN-PLAN.md). A real signed-in check is still worth doing once you can log in.
+- [x] 5.2 Admin menu: groups kept, search added (/ or Ctrl+K), tables readable on phones. **Nothing removed.**
+- [x] 5.3 NTC logo, title and app icon in admin
+- [x] 5.4 Admin bugs fixed (D1–D4 in ADMIN-PLAN.md)
 
 ## Phase 6 — Installable web app (PWA)
 - [x] 6.1 App manifest and icons (event logo); "Install app" button on Android and iPhone
@@ -126,15 +126,15 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 - [~] 7.7 Placeholder phone replaced: Sajid Hossain real; two sample contacts shown as "Sample" until real ones arrive
 - [x] 7.8 Valorant + Minecraft hidden (plus 4 more segments hidden in the merge, 12 Dec). TV Series Quiz: dropped by the team's segment list
 - [ ] 7.9 Payment numbers (bKash, Nagad, Rocket), event dates and deadline set in the v2 admin
-- [ ] 7.10 Venue shown twice on About fixed
+- [x] 7.10 About school card shows the address instead of repeating the name
 - [ ] 7.11 "Per frame" fee and team-size text mismatches — **needs your decision**
 - [x] 7.12 Classes 5–6: Rubik's Cube only (decided 12 Dec)
-- [ ] 7.13 Video teaser playback check / fix
+- [x] 7.13 Teaser checked: Facebook share links open Facebook (cannot embed); YouTube/MP4 links play in the page
 
 ## Phase 8 — Final QA and handover
 - [ ] 8.1 Every page × every screen size check (overlaps, sideways scroll, cut-off text)
-- [ ] 8.2 Keyboard, screen-reader and reduced-motion checks
-- [ ] 8.3 Speed check (images, animations, load time on mobile data)
+- [x] 8.2 Alt text, labels, headings, reduced motion checked on 8 pages; picture upload label added
+- [~] 8.3 Home title image 530→223 KB and logo 182→77 KB (WebP, looks identical); more possible
 - [ ] 8.4 Full flow test with a test account: sign up → register → admin approves → check-in → result → certificate
 - [ ] 8.5 Handover notes: what changed, how to move v2 to the live site when you decide
 
@@ -190,3 +190,4 @@ Status key: ⬜ not started · 🟨 in progress · ✅ done · ⏸ waiting on yo
 - v2.5.0 — Neon digital countdown with milestone cards, pinned scroll walk-through for "Our segments", redesigned Events page (search, track and quick filters, new cards), step-by-step account sign-up (10 Dec 2026)
 - v2.6.0 — Merged the team version (scpscitcch/ntc-testing@668ce84, see MERGE-PLAN.md): green maze background, official schedule, six segments hidden (not deleted), Cyber Pass, Fast Typing Exam, gate passes, profile tabs, live notifications, team registration fields and entry uploads inside the v2 wizard, CA codes, admin additions, loader, security headers (no CSP yet). Also: SCPSC venue logo, footer version line and "What's new", developers hierarchy, sample emergency contacts, organizer names removed (12 Dec 2026)
 - v2.7.0 — Public polish: About page order (event → Ex-Cap → clubs → school), Fest protocols page, logo hierarchy (Ex-Cap + SCPSC on top) on Contact and footer, new look for Log in, Edit profile, Volunteer and CA forms, Cyber Pass payment box fix, admin early-test registration, Class 5–6 Rubik's Cube only, university rule removed, one set of phone scroll buttons, event names in tab titles (12 Dec 2026)
+- v2.8.0 — Admin console polish (search, logo, phone tables, missing site controls), security hardening (v2-16, CSP), installable app, lighter images (12 Dec 2026)

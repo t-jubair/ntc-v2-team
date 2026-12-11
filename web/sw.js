@@ -1,8 +1,8 @@
 /* NTC 1.0 service worker. Safe by design:
    - only this site's own files are cached (never database, login or admin data: those live on supabase.co and are not touched)
    - network first, so every visit gets the newest version; the cache is only a fallback when offline */
-const VERSION = "ntc-v2.8.0";
-const SHELL = ["/", "/index.html", "/offline.html", "/public/icons/icon-192.png", "/public/icons/mark-transparent.png", "/public/images/maze-bg.svg"];
+const VERSION = "ntc-v2.8.0-b";
+const SHELL = ["/", "/index.html", "/offline.html", "/public/icons/icon-192.png", "/public/icons/mark-transparent.webp", "/public/images/maze-bg.svg"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
