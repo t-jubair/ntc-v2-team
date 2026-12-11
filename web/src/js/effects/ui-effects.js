@@ -1,7 +1,7 @@
 /* ===== liquid glass lens (SVG displacement map used as a backdrop filter) ===== */
 const LGON=/Chrome\/|Chromium\//.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
 if(!LGON)document.documentElement.classList.add("nolg");
-const LGSEL=".bar,.box,.info,.card.flat,.soon,.gl,.ig,.btn,.strip,.strip button,.tip,.ct,.host,.mapbox,.teaser-stage,.schedule-tabs,.organizer-card,.admin-top,.admin-sidebar";
+const LGSEL=".bar,.box,.info,.card.flat,.soon,.gl,.ig,.btn,.strip,.strip button,.tip,.ct,.host,.mapbox,.teaser-stage,.schedule-tabs,.organizer-card,.join-card,.admin-top,.admin-sidebar,.pf-card,.pf-ticket,.pf-row-card,.pf-apply-card,.pf-empty,.pf-tabs,.pf-btn";
 const lgDefs=(()=>{if(!LGON)return null;const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("width","0");s.setAttribute("height","0");s.setAttribute("style","position:absolute;pointer-events:none");s.setAttribute("aria-hidden","true");const d=document.createElementNS("http://www.w3.org/2000/svg","defs");s.appendChild(d);document.body.appendChild(s);return d})();
 const lgCache=new Map();
 function lgId(w,h,r){const k=w+"x"+h+"x"+r;let id=lgCache.get(k);if(id)return id;id="lg"+lgCache.size;lgCache.set(k,id);
@@ -19,7 +19,7 @@ function lgId(w,h,r){const k=w+"x"+h+"x"+r;let id=lgCache.get(k);if(id)return id
  f.setAttribute("x","0");f.setAttribute("y","0");f.setAttribute("width",w);f.setAttribute("height",h);f.setAttribute("color-interpolation-filters","sRGB");
  f.innerHTML='<feImage href="'+c.toDataURL()+'" x="0" y="0" width="'+w+'" height="'+h+'" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="'+(bz*1.9).toFixed(1)+'" xChannelSelector="R" yChannelSelector="G"/>';
  lgDefs.appendChild(f);return id}
-function lgApply(el){if(!LGON)return;const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);
+function lgApply(el){if(!LGON||el.closest(".event-actions,.evh-btns"))return;const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight);
  if(!w||!h||w>1000||h>520||w*h>420000){el.style.removeProperty("--lf");return}
  let r=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0;if(r<10)r=16;
  el.style.setProperty("--lf","url(#"+lgId(w,h,Math.round(Math.min(r,w/2,h/2)))+")")}
@@ -37,7 +37,7 @@ function navLens(){const n=document.getElementById("nav"),ln=n.querySelector(".l
 
 /* ===== Dock-style magnification for the segment icons ===== */
 function dock(){const s=document.querySelector(".strip");if(!s)return;
- const bs=[...s.querySelectorAll("button")],tip=s.querySelector(".tip"),fine=matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const bs=[...s.querySelectorAll("button")];if(!bs.length)return;const tip=s.querySelector(".tip"),fine=matchMedia("(hover:hover) and (pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
  let mx=null;
  function lay(){const one=new Set(bs.map(b=>b.offsetTop)).size===1,on=fine&&one,sl=s.getBoundingClientRect().left+s.clientLeft,w=bs[0].offsetWidth,
   c=bs.map(b=>b.offsetLeft+b.offsetWidth/2),
@@ -54,10 +54,21 @@ function dock(){const s=document.querySelector(".strip");if(!s)return;
  s.classList.add("rest");lay()}
 
 
-function reveal(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
- const els=[...document.querySelectorAll(".card:not(.flat),.cat h2")];
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.remove("rv");io.unobserve(t);setTimeout(()=>{t.style.transitionDelay=""},900)}}),{rootMargin:"0px 0px -6% 0px",threshold:.05});
- els.forEach((el,i)=>{if(el.getBoundingClientRect().top>innerHeight*.92){el.classList.add("rv");el.style.transitionDelay=(i%3)*80+"ms";io.observe(el)}})}
+let revealIO=null;
+function reveal(){revealIO?.disconnect();revealIO=null;
+ if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ const els=[...document.querySelectorAll(".card:not(.flat),.cat h2,.sec h2,.steps .card,.join-card,.cdx,.bseg>a,.sponsor-card,.notice-card,.faq details,.ab .st,.ab .sx,.handbook li,.sday,.organizer-card,.teaser-stage,.home-map .mapbox")];
+ let remaining=0;
+ revealIO=new IntersectionObserver(es=>{
+  for(const e of es){
+   if(!e.isIntersecting)continue;
+   const t=e.target;t.classList.remove("rv");revealIO.unobserve(t);remaining--;
+   setTimeout(()=>{t.style.transitionDelay=""},600);
+  }
+  if(remaining<=0){revealIO?.disconnect();revealIO=null}
+ },{rootMargin:"0px 0px -6% 0px",threshold:.05});
+ els.forEach((el,i)=>{if(el.getBoundingClientRect().top>innerHeight*.94){el.classList.add("rv");el.style.transitionDelay=(i%4)*50+"ms";revealIO.observe(el);remaining++}});
+ if(!remaining){revealIO.disconnect();revealIO=null}}
 
 
 /* Shared, accessible interaction helpers for the public and admin surfaces. */
@@ -82,6 +93,7 @@ function reveal(){if(!("IntersectionObserver" in window)||matchMedia("(prefers-r
  document.addEventListener("click",e=>{const b=e.target.closest("[data-hold-confirm]");if(b&&!holdReady.has(b)){e.preventDefault();e.stopImmediatePropagation();b.classList.add("hold-cancel");setTimeout(()=>b.classList.remove("hold-cancel"),350);return}if(b)holdReady.delete(b)},true);
  document.addEventListener("submit",e=>{if(e.target.closest("[data-auth-ui]"))return;if(!e.target.checkValidity()){shake(e.target);return}const b=e.target.querySelector('button[type="submit"]:not([hidden])')||e.target.querySelector("button[type=submit]");if(b){pending.set(b,{html:b.innerHTML,label:labelOf(b),started:false});queueMicrotask(()=>{const state=pending.get(b);if(!state||!b.isConnected||!b.disabled)return;state.started=true;b.setAttribute("aria-busy","true");b.innerHTML='<span class="glass-spinner" aria-hidden="true"></span><span>Working…</span>'})}},true);
  document.addEventListener("invalid",e=>{if(!e.target.closest("[data-auth-ui]"))shake(e.target.form||e.target)},true);
- const observer=new MutationObserver(records=>{let changed=false;for(const r of records){if(r.type==="attributes"&&r.attributeName==="disabled"){const b=r.target,state=pending.get(b);if(state?.started&&!b.disabled){pending.delete(b);b.removeAttribute("aria-busy");b.innerHTML='<span class="glass-check" aria-hidden="true">✓</span><span>Done</span>';haptic("success");setTimeout(()=>{if(b.isConnected){b.innerHTML=state.html;b.disabled=false}},1400)}}if(r.type==="childList"){changed=true;const n=r.target.nodeType===1?r.target:r.target.parentElement;if(n?.matches?.(".notice,[role=status],[role=alert]")&&!n.closest("[data-auth-ui]")){const text=n.textContent||"";if(/error|invalid|could not|unavailable|failed|not found/i.test(text))shake(n.closest("form")||n.closest(".admin-dialog")||n);else if(/saved|sent|registered|success|copied/i.test(text))haptic("success")}}}if(changed)mount(document)});observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["disabled"]});
+ let mountRaf=0;
+ const observer=new MutationObserver(records=>{let changed=false;for(const r of records){if(r.type==="attributes"&&r.attributeName==="disabled"){const b=r.target,state=pending.get(b);if(state?.started&&!b.disabled){pending.delete(b);b.removeAttribute("aria-busy");b.innerHTML='<span class="glass-check" aria-hidden="true">✓</span><span>Done</span>';haptic("success");setTimeout(()=>{if(b.isConnected){b.innerHTML=state.html;b.disabled=false}},1400)}}if(r.type==="childList"){changed=true;const n=r.target.nodeType===1?r.target:r.target.parentElement;if(n?.matches?.(".notice,[role=status],[role=alert]")&&!n.closest("[data-auth-ui]")){const text=n.textContent||"";if(/error|invalid|could not|unavailable|failed|not found/i.test(text))shake(n.closest("form")||n.closest(".admin-dialog")||n);else if(/saved|sent|registered|success|copied/i.test(text))haptic("success")}}}if(changed&&!mountRaf)mountRaf=requestAnimationFrame(()=>{mountRaf=0;mount(document)})});observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["disabled"]});
  window.GlassUI={haptic,shake,toast,copy,mount};mount(document);window.addEventListener("hashchange",()=>{setTimeout(()=>{mount(document)},0)});
 })();

@@ -2,7 +2,7 @@
    Three milestones are always shown (registration opens, registration closes, carnival begins);
    the big flip clock follows whichever one matters right now. */
 function parts(t){const d=t-nowMs();if(d<=0)return null;const r=Math.floor(d/1e3);return[Math.floor(r/86400),Math.floor(r%86400/3600),Math.floor(r%3600/60),r%60]}
-function cd(){clearInterval(timer);const U=["Days","Hours","Minutes","Seconds"],clk=$("#tiles");
+function cd(){clearInterval(timer);const U=["Days","Hours","Minutes","Seconds"],clk=$("#tiles");if(!clk)return;
  const digit=c=>`<span class="dg"><s aria-hidden="true">8</s><i>${c}</i></span>`;
  clk.innerHTML=U.map((u,i)=>`${i?'<b class="clk-sep" aria-hidden="true"><i></i><i></i></b>':""}<div class="clk-u" data-u="${i}"><div class="clk-d" aria-hidden="true">${digit("0")+digit("0")}</div><small>${u}</small></div>`).join("");
  const units=[...clk.querySelectorAll(".clk-d")];

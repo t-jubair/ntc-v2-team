@@ -770,3 +770,34 @@ dialog.wn::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
 .btn[aria-disabled=true]{opacity:.6;pointer-events:none}
 .ab-aff{max-width:720px;margin:-4px 0 18px;color:#cfdccb}
 @media(max-width:700px){.dev-link{width:2px;height:28px}.dev-link::before{height:28px}.dev-link i{display:none}.dev-tier-2{gap:14px}.ft-ver{justify-content:center;text-align:center}}
+
+/* =====================================================================
+   v2.6 — merge with the team version (ntc-testing@668ce84)
+   ===================================================================== */
+/* start-up screen fade (the team's CSS dropped #boot.out) */
+#boot{transition:opacity .4s,transform .4s}
+#boot.out{opacity:0;transform:scale(1.08);pointer-events:none}
+#boot .boot-ring{width:148px;height:148px}
+@media(prefers-reduced-motion:reduce){#boot.out{transform:none}}
+/* the team's action loader: a calm see-through veil in v2 colours, not a black screen */
+dialog.loader-dialog{background:rgba(3,16,8,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog.loader-dialog::backdrop{background:transparent}
+dialog.loader-dialog .boot-ring{width:96px;height:96px}
+dialog.loader-dialog .boot-ring img{width:58px;height:58px;filter:drop-shadow(0 0 8px rgba(57,255,20,.4))}
+dialog.loader-dialog .loader-label{color:#cfe6c8}
+/* header session check: show a small placeholder until we know who is signed in */
+.auth-sk{display:inline-block;width:150px;height:34px;border-radius:999px}
+@media(max-width:700px){.auth-sk{width:96px}}
+/* v2 registration wizard + team fields */
+.regx .regx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px 14px;margin:6px 0}
+.regx .regx-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.regx .regx-lead{margin:0;color:var(--muted)}
+.regx .regx-lead b{color:var(--text)}
+.regx .regx-warn{display:grid;gap:8px;padding:14px;margin-bottom:12px;border-radius:16px;border:1px solid rgba(255,200,60,.35);background:rgba(255,200,60,.06)}
+.regx .regx-warn>b{color:#ffd36b;font:600 14px Sora,sans-serif}
+.regx .regx-tick .field-error{margin:4px 0 0}
+.regx .reg-drop-field{margin-top:8px}
+/* contact page: the team's support form has two fixed-width columns; let it shrink and stack on tablets */
+.ct3 .c2>*{min-width:0}
+.ct3 .support-form{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+@media(max-width:900px){.ct3 .c2{grid-template-columns:1fr}}
