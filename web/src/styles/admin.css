@@ -138,3 +138,45 @@ dialog.loader-dialog::backdrop{background:#000;-webkit-backdrop-filter:none;back
 .acct-menu .btn{width:100%;margin:0}
 @media(max-width:960px){.admin-top{--pad:12px}}
 @media(prefers-reduced-motion:reduce){.page-tab::after,.admin-nav .nav-item{transition:none}}
+/* Phase 2B: sign-in page */
+.login-page{min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:#040705}
+.login-brand{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:44px clamp(28px,5vw,64px);border-right:1px solid var(--l);background:
+ radial-gradient(60% 50% at 20% 85%,rgba(57,255,20,.16),transparent 70%),
+ radial-gradient(40% 35% at 85% 10%,rgba(57,255,20,.07),transparent 70%),
+ linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/34px 34px,
+ linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/34px 34px,#050906}
+.login-brand::after{content:"";position:absolute;inset:auto -10% -30% 30%;height:60%;background:radial-gradient(closest-side,rgba(57,255,20,.12),transparent);filter:blur(30px);pointer-events:none}
+.login-mark{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.login-mark img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(57,255,20,.4))}
+.login-mark b{display:block;font:700 17px Sora,system-ui,sans-serif;letter-spacing:.02em}
+.login-mark small{color:var(--m);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.login-copy{position:relative;z-index:1;max-width:30ch}
+.login-copy h2{font:700 clamp(28px,3.4vw,44px)/1.08 Sora,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.login-copy p{color:var(--m);font-size:15px;max-width:42ch}
+.login-facts{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:0;list-style:none}
+.login-facts li{display:grid;padding-left:12px;border-left:2px solid rgba(57,255,20,.55)}
+.login-facts b{font-size:15px}.login-facts span{color:var(--m);font-size:12px}
+.login-logos{position:relative;z-index:1;display:flex;align-items:center;gap:20px;opacity:.85}
+.login-logos img{height:30px;width:auto;object-fit:contain;filter:grayscale(.2)}
+.login-panel{display:grid;place-content:center;justify-items:center;gap:18px;padding:40px 22px}
+.login-page .admin-login{width:min(400px,100%);margin:0;padding:28px;gap:14px;border-radius:22px;background:rgba(12,18,13,.9);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.login-page .admin-login::before{content:none}
+.login-page .admin-login h1{font:700 26px Sora,system-ui,sans-serif;margin:2px 0 0}
+.login-page .admin-login .eyebrow{color:var(--g);letter-spacing:.14em;font-size:10.5px;text-transform:uppercase}
+.login-sub{color:var(--m);margin:-6px 0 4px}
+.login-page .field>span:first-child{font-size:12.5px;color:var(--m)}
+.login-page input{width:100%;padding:11px 13px;border-radius:12px;background:#0a0f0b}
+.login-page input:focus{outline:none;border-color:rgba(57,255,20,.6);box-shadow:0 0 0 3px rgba(57,255,20,.14)}
+.pw-wrap{position:relative;display:block}.pw-wrap input{padding-right:64px}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);padding:5px 10px;border:0;border-radius:8px;background:rgba(255,255,255,.06);color:var(--m);font:600 12px system-ui,sans-serif;cursor:pointer}
+.pw-eye:hover{color:var(--t)}
+.caps-hint{color:#ffd27a;font-size:12px}
+.login-page .acct-login{margin:0;gap:8px}
+.login-page .acct-btn{padding:12px 16px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-hint{color:var(--m);font-size:12px;text-align:center}
+.login-page .acct-or{margin-top:8px;font-size:11px}
+.login-submit{width:100%;padding:11px 16px}
+.login-foot{margin:0;font-size:13px}.login-foot a{color:var(--m);text-decoration:none}.login-foot a:hover{color:var(--g)}
+.login-page .notice:empty{display:none}
+.login-page .notice{padding:10px 12px;border-radius:12px;font-size:13px;border-color:rgba(255,120,120,.35);background:rgba(255,80,80,.07);color:#ffc4c4}
+@media(max-width:860px){.login-page{grid-template-columns:1fr;grid-template-rows:auto 1fr}.login-brand{gap:18px;padding:26px 22px 22px;border-right:0;border-bottom:1px solid var(--l)}.login-copy h2{font-size:26px}.login-copy p,.login-facts,.login-logos{display:none}.login-panel{place-content:start center;padding:24px 16px 32px}.login-page .admin-login{padding:22px}}

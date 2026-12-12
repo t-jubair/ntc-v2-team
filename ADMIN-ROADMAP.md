@@ -3,7 +3,7 @@
 Read this file first. Follow it phase by phase. After each phase: tick items, fill in "Done notes", update "Current state".
 
 ## Current state
-- **Phase:** 2 done. Now 2B (sign-in page), then T (teaser reels)
+- **Phase:** 2 and 2B done. Now T (teaser reels); then 3 (dashboard)
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
 - **Last deployed commit:** beb7598 (Phase 1)
 
@@ -52,9 +52,9 @@ Each new item is one page with tabs inside. All current pages kept.
 - [x] 2.11 Sidebar: install button + name/role move into a small account menu; menu fits without scrolling
 
 ## Phase 2B: Admin sign-in page redesign (asked 12 Dec)
-- [ ] 2B.1 New look matching the site: split layout (brand panel + sign-in card), NTC mark, clear "Continue as <your email>" as the main way in
-- [ ] 2B.2 Username + password form kept (D1: keep both for now), shown as the second option
-- [ ] 2B.3 Show/hide password, caps-lock hint, friendly errors, loading state, phone layout
+- [x] 2B.1 New look matching the site: split layout (brand panel + sign-in card), NTC mark, clear "Continue as <your email>" as the main way in
+- [x] 2B.2 Username + password form kept (D1: keep both for now), shown as the second option
+- [x] 2B.3 Show/hide password, caps-lock hint, friendly errors, loading state, phone layout
 
 ## Phase T: Public teaser reels (asked 12 Dec)
 Playlist: https://youtube.com/playlist?list=PLAwq-0tI4Axs ("SCPSC NTC 1.0", 3 videos on 12 Dec). New videos added to the playlist must show up by themselves.
@@ -92,5 +92,6 @@ Playlist: https://youtube.com/playlist?list=PLAwq-0tI4Axs ("SCPSC NTC 1.0", 3 vi
 
 ## Done notes
 (newest first)
+- 12 Dec, Phase 2B: login() in adminops.js builds `.login-page` (brand panel + card). NTC-account button (admin-v2 accountLogin) goes into `.acct-slot` as the main green button; username form kept below as second option; show/hide password, Caps Lock hint. CSS "Phase 2B" block; phone stacks with short brand header. Checked 1366 + 375, no sideways scroll.
 - 12 Dec, Phase 2: adminops.js panel(): `sections` (9 items, icon paths) replace `groups`; inner tabs = `.page-tabs` in the top bar; last tab per section in localStorage `adm_last`; `window.AdminNav` {sections, open(id)}; Payment page split by `paymentDesk(c, part)` into queue/promos/refunds tabs; account menu (`.acct-row` + `.acct-menu` holds Lock panel + Install). admin-v2.js: search lists tabs ("Refunds · Payments"), KEYS keyed by tab id. CSS "Phase 2" block (shell width only on >960px). Tested all 27 tabs, 0 errors, phone OK. Old adminops backup: scratchpad adminops-before-p2.js.
 - 12 Dec, Phase 1: v2-18 migration fixes admin_duplicates (qualified columns). adminops.js: emptyState() helper, Event setup empty state, Overview participants = accounts with a registration, Cyber Pass heading follows price. admin.css: .admin-empty, phone empty-table fix. Tested live in Chrome (desktop + phone), 0 errors. 1.7 still waits for the YouTube link; "Are you sure?" moved to Phase 5.

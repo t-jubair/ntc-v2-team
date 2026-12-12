@@ -30,9 +30,12 @@ function labelTables(root){root.querySelectorAll("table").forEach(t=>{const head
 // Sign in with an NTC account listed in public.admins (needs DB function admin_login_with_account). The username login above stays.
 function accountLogin(form){if(form.querySelector(".acct-login"))return;let client=null;const sbc=()=>client||(client=window.supabase.createClient(CFG.url,CFG.key));
  const msg=Object.assign(document.createElement("p"),{className:"notice acct-msg"});
- const btn=Object.assign(document.createElement("button"),{type:"button",className:"btn secondary acct-btn",textContent:"Continue with my NTC account"});
- const box=document.createElement("div");box.className="acct-login";box.append(Object.assign(document.createElement("div"),{className:"acct-or",textContent:"or"}),btn,msg);form.append(box);
- sbc().auth.getSession().then(({data})=>{const em=data?.session?.user?.email;if(em)btn.textContent="Continue as "+em}).catch(()=>{});
+ const slot=form.querySelector(".acct-slot");
+ const btn=Object.assign(document.createElement("button"),{type:"button",className:(slot?"btn":"btn secondary")+" acct-btn",textContent:"Continue with my NTC account"});
+ const hint=Object.assign(document.createElement("small"),{className:"acct-hint",textContent:"You'll sign in on the main site, then come straight back here."});
+ const box=document.createElement("div");box.className="acct-login";
+ if(slot){box.append(btn,hint,msg,Object.assign(document.createElement("div"),{className:"acct-or",textContent:"or organizer username"}));slot.append(box)}else{box.append(Object.assign(document.createElement("div"),{className:"acct-or",textContent:"or"}),btn,msg);form.append(box)}
+ sbc().auth.getSession().then(({data})=>{const em=data?.session?.user?.email;if(em){btn.textContent="Continue as "+em;hint.textContent="Signed in on this browser. Admin access is checked on the server."}}).catch(()=>{});
  btn.onclick=async()=>{btn.disabled=true;msg.textContent="";try{const {data}=await sbc().auth.getSession();if(!data?.session){sessionStorage.setItem("ntc_after_login","/admin.html");location.href="/#login";return}
   const {data:tok,error}=await sbc().rpc("admin_login_with_account");if(error)throw error;if(!tok)throw new Error("This NTC account is not an admin.");
   sessionStorage.setItem("adm",tok);sessionStorage.setItem("adm_name",data.session.user.email||"Admin");location.reload()}
