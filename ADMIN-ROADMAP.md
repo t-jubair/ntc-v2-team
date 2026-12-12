@@ -7,7 +7,7 @@ Read this file first. Follow it phase by phase. After each phase: tick items, fi
 - **Version:** one shared history in `web/src/js/core/changelog.js` (public footer, What's new, admin sidebar and sign-in). Add a new entry at the top for every release, and bump `VERSION` in `web/sw.js` to match.
 - **Change log:** every added / changed / removed item is listed in `ADMIN-CHANGES.md` (Talha asked for this). Update it every phase.
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
-- **Last deployed commit:** 8f638d0 (Phase 4)
+- **Last deployed commit:** 2df4c05 (v2.10.0 version label)
 
 ## Rules (from Talha)
 - Never remove or silently delete anything. Every current admin page stays; it can only be moved or grouped. Ask first before removing.
