@@ -70,10 +70,17 @@ async function sendSms(to: string, text: string) {
     body: JSON.stringify(body),
   });
   const raw = await r.text();
-  let d: { errorCode?: number; errorDescription?: string; data?: unknown } = {};
+  let d: Record<string, unknown> = {};
   try { d = JSON.parse(raw); } catch { /* not JSON */ }
-  if (!r.ok || (d.errorCode ?? -1) !== 0) {
-    throw new Error(`SMSQ: ${d.errorDescription || raw.slice(0, 300) || r.status}`);
+  // SMSQ answers in PascalCase (ErrorCode / ErrorDescription); accept camelCase too.
+  const code = Number(d.ErrorCode ?? d.errorCode ?? -1);
+  const desc = String(d.ErrorDescription ?? d.errorDescription ?? "");
+  if (!r.ok || code !== 0) {
+    throw new Error(`SMSQ: ${desc || raw.slice(0, 300) || r.status}`);
+  }
+  const m = Array.isArray(d.Data) ? (d.Data[0] as Record<string, unknown>) : null;
+  if (m && Number(m.MessageErrorCode ?? 0) !== 0) {
+    throw new Error(`SMSQ: ${String(m.MessageErrorDescription || "message not accepted")}`);
   }
 }
 

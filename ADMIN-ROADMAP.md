@@ -3,7 +3,7 @@
 Read this file first. Follow it phase by phase. After each phase: tick items, fill in "Done notes", update "Current state".
 
 ## Current state
-- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). 4B and 5 done (v2.12.0). Phase 8 done (v2.16.0) except sending: waiting for Talha's Brevo + SMSQ details
+- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). 4B and 5 done (v2.12.0). Phase 8 done (v2.16.1). SMS replies (SMSQ) LIVE. Email replies (Brevo) wait for the API key (see "Email and SMS" below)
 - **Version:** one shared history in `web/src/js/core/changelog.js` (public footer, What's new, admin sidebar and sign-in). Add a new entry at the top for every release, and bump `VERSION` in `web/sw.js` to match.
 - **Change log:** every added / changed / removed item is listed in `ADMIN-CHANGES.md` (Talha asked for this). Update it every phase.
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
@@ -26,6 +26,33 @@ Read this file first. Follow it phase by phase. After each phase: tick items, fi
 - Database: Supabase `irdffoyzzjhhbbgbyoqn`. Migrations in `supabase/v2-NN-*.sql`.
 - Deploy: `cd cloudflare && wrangler deploy` (serves `web/` directly; `web/.assetsignore` skips `web/supabase`). See HOSTING.md.
 - Public teaser reels: `web/src/js/teaser-reels.js` + "Teaser reels" block at the end of `web/src/styles/v2.css`. Turns on when Site controls → "Homepage teaser" is a YouTube playlist link; any other link keeps the old single-video player.
+
+## Email and SMS for support replies (read this before touching it)
+Status on 12 Dec 2026:
+- **SMS (SMSQ): LIVE.** Admin → Support inbox → open a message → SMS tab → "Send SMS" sends for real.
+- **Email (Brevo): NOT LIVE YET.** "Send email" offers "open my email app" until the Brevo key is saved.
+
+How it works:
+- The website never holds any key. The admin page calls the server function `supabase/functions/support-send` (deployed on Supabase `irdffoyzzjhhbbgbyoqn`, `--no-verify-jwt`; the admin's token is checked inside the DB functions).
+- The function looks up the person's email/phone with `admin_support_recipient`, sends, then saves the reply with `admin_support_reply_log` (ticket becomes "Replied"; people with an account also get it in their profile Alerts).
+- `{"action":"status"}` tells the admin page which services are connected (the green/orange chips at the top of the inbox).
+- Keys are Supabase secrets only (names below). Never put values in this file, in git or in website code. List names: `supabase secrets list --project-ref irdffoyzzjhhbbgbyoqn`.
+
+SMSQ (SMS):
+- Secrets: `SMSQ_API_KEY`, `SMSQ_CLIENT_ID`, `SMSQ_SENDER_ID` (= 8809617632318, approved for OTP / Transactional / Promotional).
+- API: POST https://api.smsq.global/api/v2/SendSMS (docs: https://api.smsq.global/swagger). Replies use PascalCase (`ErrorCode`, `Data[0].MessageErrorCode`); 0 = accepted. Numbers are sent as 8801XXXXXXXXX. Bangla/emoji go as Unicode (70 characters per SMS instead of 160).
+- Balance on 12 Dec 2026 after one test SMS: ৳11.91 (one English SMS cost ৳0.30, so about 40 SMS left). **Top up before registration opens.** Check: GET /api/v2/Balance with ApiKey + ClientId.
+
+Brevo (email):
+- Account is signed in on the "SCPSC Tech Carnival" Chrome profile. Free plan: 300 emails a day.
+- Verified sender: scpscntc@gmail.com (name "SCPSC National Tech Carnival"). Brevo warns that a Gmail sender is "not recommended" (some mail may go to spam). Better later: authenticate the domain scpscntc.com in Brevo (Senders, domains → Domains, add the DNS records) and send from contact@scpscntc.com.
+- Key to create: Settings → SMTP & API → API keys → Generate: name "NTC v2 support replies", Restricted, only "Transactional email: All". Brevo asks for an SMS code to Talha's phone each time (Talha types it).
+- Then: `supabase secrets set --project-ref irdffoyzzjhhbbgbyoqn BREVO_API_KEY=… BREVO_SENDER_EMAIL=scpscntc@gmail.com BREVO_SENDER_NAME="NTC 1.0 · SCPSC"` (optional `BREVO_REPLY_TO`). No redeploy needed; secrets are read on each request.
+- Brevo keys expire after 1 year (Dec 2027) **or after 90 days without use**. If email stops working, check the key in Brevo first.
+
+To change a key: create the new one, run `supabase secrets set …` with the same name, test, then delete the old key in the provider.
+
+To test without making fake data: SMSQ Balance / Brevo GET https://api.brevo.com/v3/account need no message. A real end-to-end test needs one real support message from the site (ask Talha first).
 
 ## Inspection findings (12 Dec)
 Bugs: Duplicates page DB error; phone menu cut off on the left; empty tables squeezed on phone; Event setup blank when empty; Overview counts the admin's own account as a participant; Cyber Pass heading fixed at ৳250; teaser link reset to the old Facebook link; almost no "Are you sure?" on risky actions.
@@ -108,7 +135,7 @@ Rule: same inventory check as Phase 4 (no button/field lost), notes in ADMIN-CHA
 - [x] 8.4 FAQ page under More (25 Qs, 8 topics, search); home FAQ redesigned with 6 key questions
 - [ ] 8.5 Connect Brevo (key creation waits for Brevo phone verification by Talha; sender scpscntc@gmail.com is verified): `supabase secrets set --project-ref irdffoyzzjhhbbgbyoqn BREVO_API_KEY=… BREVO_SENDER_EMAIL=… BREVO_SENDER_NAME="NTC 1.0"` (Talha to share; sender must be verified in Brevo)
 - [x] 8.6a SMSQ sending written (api.smsq.global /api/v2/SendSMS) and SMSQ_API_KEY saved as a server secret
-- [ ] 8.6b Save SMSQ_CLIENT_ID (Talha to send), optional SMSQ_SENDER_ID, then test one SMS to Talha's own number
+- [x] 8.6b SMSQ_CLIENT_ID + SMSQ_SENDER_ID saved; test SMS to Talha's own number accepted (12 Dec 2026)
 - [x] 8.7 Home venue card: Map / Satellite / Area, live badge, facts, directions (v2.16.1)
 - Test note: no real support message was created; the inbox was tested with sample messages in the browser only.
 

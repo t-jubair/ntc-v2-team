@@ -11,7 +11,7 @@ Newest phase first. "Removed" is always listed, even when empty.
 - Home "Find us, or ask us anything" map: the small "Open in Google Maps" label on the map is replaced by a full venue card (Map / Satellite / Area views, live carnival badge, dates, Day 1 start, entry, help line, gate pass tip, Get directions, Open in Google Maps, Copy address). Contact page map unchanged.
 
 ### Added
-- supabase/functions/support-send: SMSQ sending (POST https://api.smsq.global/api/v2/SendSMS, numbers sent as 8801XXXXXXXXX, Bangla/emoji sent as Unicode). Needs secrets SMSQ_API_KEY (saved) and SMSQ_CLIENT_ID (waiting), optional SMSQ_SENDER_ID.
+- supabase/functions/support-send: SMSQ sending (POST https://api.smsq.global/api/v2/SendSMS, numbers sent as 8801XXXXXXXXX, Bangla/emoji sent as Unicode). Secrets SMSQ_API_KEY, SMSQ_CLIENT_ID and SMSQ_SENDER_ID are saved; SMS sending is live (test SMS to Talha accepted).
 
 ### Removed
 - Nothing.
