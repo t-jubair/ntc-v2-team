@@ -1,6 +1,7 @@
 /* One version history for the whole project: the public footer, "What's new" and the admin panel all read this.
    Add a new entry at the TOP for every release: [version, date, [changes], time (Dhaka, optional)]. */
 const CHANGELOG=[
+ ["2.13.0","12 Dec 2026",["Admin: clicking a menu section opens its first page, at the top","Cyber Pass: the page recognises when you are signed in","Register: waits for sign-in to load instead of asking you to log in again","Clearer message when a segment is not set up yet"],"5:39 PM"],
  ["2.12.0","12 Dec 2026",["Admin: \"Hold to…\" buttons now really need a press-and-hold (before, one click was enough)","Admin: \"Are you sure?\" before moving to Trash, rejecting or revoking, bulk approve/reject, imports, school-name changes, refunds, group messages, turning off accounts, giving Super Admin, turning on maintenance and closing registration","Admin: empty tables explain what will appear there, with a shortcut button where useful","Admin: an empty search now says \"Nothing matches\" instead of looking like there is no data"],"4:08 PM"],
  ["2.11.0","12 Dec 2026",["Admin: 12 more pages redesigned inside: forms in labelled cards, two-column layouts, clear empty-page guidance","Admin: Audit log shows what changed (before → after) instead of raw code, with the full data one click away","Admin: role names in plain words (e.g. Finance Admin) and Active/Off tags on accounts","Admin: Notifications shows who will receive the message before you send","Admin: Security has a clear danger card explaining what signing everyone out does"],"3:56 PM"],
  ["2.10.0","12 Dec 2026",["Admin: one tidy heading style on every page, with each page's buttons on the right","Admin: Site controls grouped into sections (Registration & dates, What the public sees, Announcement, Maintenance, Payment details) with a save bar and Discard changes","Admin: top bar shows when the data was last updated","Admin: Page content Add item and Edit work again","Admin: version and update date shown in the panel"],"3:05 PM"],
@@ -16,3 +17,95 @@ const CHANGELOG=[
 ];
 const SITE_VERSION=CHANGELOG[0][0],SITE_UPDATED=CHANGELOG[0][1];
 window.NTC_VERSION={version:SITE_VERSION,updated:SITE_UPDATED,time:CHANGELOG[0][3]||"",log:CHANGELOG};
+
+/* Detailed notes for the organising team, shown in the admin "What's new" window (System side).
+   Same versions as CHANGELOG above, explained in full: what changed, where to find it, and why. */
+const TEAM_NOTES={
+ "2.13.0":{
+  "Fixes":[
+   "Admin menu: clicking a section (Payments, Competitions, Applications…) now always opens its FIRST page, at the top. Before, it reopened whichever tab you used last, so it looked like it started \"from the middle\".",
+   "Cyber Pass page: the big top button said \"Create account / Log in\" even when you were signed in. It now says \"Buy your Cyber Pass\" and jumps to the payment form. The account box under the instructions also refreshes itself if the page redraws.",
+   "Register buttons: if you clicked Register a moment after the page opened, it could wrongly say \"Log in or create an account\" because sign-in was still loading. It now waits for sign-in first.",
+   "Register: when a segment is missing from the database, you now get a clear message (\"This segment is not set up in the database yet…\") instead of a technical error.",
+   "Events page: the \"Register · admin test\" button's hover text showed raw code instead of the opening date. Fixed."
+  ],
+  "Found, waiting for Talha's OK":[
+   "The v2 database currently has NO segments, schedule or typing passages. They were cleared in the 12 Dec full data wipe. That is why registration fails and Admin → Segment setup says \"No segments yet\". A restore of exactly what the backup held (26 segments incl. 6 hidden, 31 schedule slots, 6 typing passages; no participant data) is ready and runs as soon as Talha says yes."
+  ],
+  "Checked":[
+   "All 27 admin pages and all public pages open with zero errors.",
+   "Phone: public pages at 390 px and admin at 500 px, no sideways scrolling."
+  ]
+ },
+ "2.12.0":{
+  "Admin panel: safety":[
+   "The three \"Hold to…\" buttons (revoke all sessions in Admin accounts, revoke all admin sessions in Security, toggle marks lock in Judging) now need a press-and-hold of about 1 second. Before, a single click was enough because the hold code was only loaded on the public site. A short tap shows \"Press and hold the button to confirm\". Keyboard users get an \"Are you sure?\" window instead.",
+   "\"Are you sure?\" window before: Move to trash; reject a Cyber Pass order; revoke a certificate; log a refund (shows amount, person, reason); bulk Apply to selected (shows how many, approve or reject); CSV import (shows rows and type); school-name normaliser (shows old → new); sending a notification to a filtered group (shows who); turning an admin account off; giving someone Super Admin; turning maintenance ON or closing registration; saving a Volunteer / CA / registration status as Rejected or Revoked.",
+   "Cancel is always the pre-selected button, so pressing Enter by mistake does nothing.",
+   "Actions that already asked before (payment reject/waive, bans, page-content delete, typing reset, broadcast to everyone) are unchanged and do not ask twice."
+  ],
+  "Admin panel: empty pages":[
+   "17 empty tables now say what will appear there, e.g. \"No payments waiting\", \"Inbox is clear\", \"Trash is empty\", \"No duplicates found\".",
+   "Shortcut buttons on empty pages: Add promo code, Add item (Page content), Check site switches (Volunteers, CAs), Open check-in desk (Walk-ins).",
+   "With a search or filter in use, an empty table says \"Nothing matches\" so it does not look like the data is gone."
+  ]
+ },
+ "2.11.0":{
+  "Admin panel: 12 pages redesigned inside (nothing removed)":[
+   "Audit log: the Change column shows each changed field as old → new (old in red, new in green) plus Added / Changed / Deleted tags; \"Show full data\" opens the complete record.",
+   "Admin accounts: form in a labelled card; roles in plain words (\"Finance Admin (payments)\"), saved values unchanged; Active / Off tags.",
+   "Security: a \"Sign out every admin\" card that explains what happens.",
+   "Judging locks: labelled segment picker, a green \"open\" / amber \"frozen\" status chip, normal-size hold button.",
+   "Certificates, Cyber Pass, Duplicates: labelled two-column cards with short hints.",
+   "Marks & results: \"Pick a segment to start\" guidance instead of an empty page.",
+   "Notifications: \"Who gets it\" and \"Message\" side by side, with a live line saying who will receive it.",
+   "Bulk tools: CSV import and bulk review as two clear cards; the loose checkbox is now a \"Select all pending in segment\" switch.",
+   "Check-in desk, Volunteers, Participant directory, Teams & bans: tidy search areas; Teams & bans uses person cards with a \"Banned\" tag.",
+   "Checked by counting every button, field and dropdown choice on all 27 pages before and after: nothing lost."
+  ]
+ },
+ "2.10.0":{
+  "Admin panel":[
+   "Version and update time shown at the bottom of the sidebar and on the sign-in page; click it to open this window.",
+   "If a newer version goes live while the admin is open, a bar offers \"Reload now\" so nobody works on an old copy.",
+   "Every page has the same heading style: title and one-line explanation on the left, the page's buttons on the right.",
+   "Website → Site switches and dates: the same 13 switches and 12 fields, grouped into Registration & dates, What the public sees, Announcement, Maintenance, Payment details. A save bar shows \"Unsaved changes\" and has Discard changes. A warning shows while maintenance is on.",
+   "Top bar shows \"Updated just now / x min ago\" instead of \"Live data\".",
+   "Page titles in the top bar match the menu names (e.g. \"Marks and results\", \"Segment setup\")."
+  ],
+  "Fixes":[
+   "Website → Page content: Add item, Edit and the Team form did not open (old crash). Fixed."
+  ]
+ },
+ "2.9.0":{
+  "Public site":[
+   "Home page video teaser: the YouTube playlist plays as swipeable reels. It starts on the middle video, always shows one on each side and loops. The middle reel plays with sound after the visitor touches the page (browsers block sound before that, so the button says \"Tap for sound\"). Tapping the reel or the button only turns sound on/off. Video and sound stop when the reels scroll off screen.",
+   "The page no longer jumps back to the top when settings or sign-in finish loading."
+  ],
+  "Admin panel":[
+   "New menu: 9 sections (Dashboard, Participants, Payments, Competitions, Applications, Event day, Website, Support inbox, System) with tabs along the top of each page. All 24 old pages still exist.",
+   "Page search box at the top of the menu; red badges show how many items are waiting.",
+   "Install app and Lock panel moved into the account menu at the bottom of the sidebar.",
+   "New sign-in page: \"Continue with my NTC account\" (main) and organizer username/password (second option), Show/Hide password, Caps Lock warning.",
+   "New dashboard: greeting, live status chips (registration, volunteer apps, CA apps, results, maintenance warning), countdown to the event, Needs attention (payments, volunteers, CAs, support), Quick actions, 6 clickable numbers, recent registrations. Only shows what your role can open.",
+   "The decorative \"6 DIGIT PARTICIPANT ID\" label on the dashboard was replaced by the countdown."
+  ],
+  "Fixes":[
+   "Duplicates page error, Overview participant count, Cyber Pass heading price, empty-state boxes, tables on phones."
+  ]
+ },
+ "2.8.0":{
+  "Public site":["Install as an app (footer: Install app) and a friendly offline page","One account per phone number","Add a missing profile picture with + on My profile","Lighter, faster home page title image"],
+  "Admin panel":["Menu search, NTC logo, phone-friendly tables","Site controls: registration opening date, event end and Notify-me switch (Dhaka time)","Install the console as its own app with the QR scanner"],
+  "Security":["Limits against bulk account lookups and contact-form spam; stricter browser security rules (CSP)"]
+ },
+ "2.7.0":{
+  "Public site":["About page order: the event, Ex-Cap, the two clubs, the school","Logo order: Ex-Cap and SCPSC on top, the two clubs below","Fest protocols page (More menu)","New look for Log in, Edit profile, Volunteer and CA forms","Cyber Pass payment details load","Class 5–12 only; Classes 5–6 only Rubik's Cube","Event names in browser tabs"],
+  "Admin panel":["Admins can test registration before opening day (\"Register · admin test\" buttons)"]
+ },
+ "2.6.0":{
+  "Merged from the team's ntc-testing (version 668ce84)":["Green maze background","Official 3-day schedule, editable by admins","Cyber Pass (one pass, four quizzes) with admin orders, price and instructions","Fast Typing Exam with admin rankings","Team details and entry uploads inside the v2 registration steps","Gate passes and the QR scanner, profile tabs, live notifications","CA codes and discounts, volunteer gate passes","Six segments hidden (not deleted): TV Series Quiz, Chrome Dino Run, Digital Art Display, Tech Crack, Valorant, Minecraft","Every admin feature of the team version kept (checked 12 Dec: all 51 database actions, 20 pages, 49 fields present)"],
+  "Not merged (Talha, 12 Dec)":["The team's 3 later home-page commits (fix 5.4, 5.6, 5.7) are intentionally not in v2"]
+ }
+};
+window.NTC_VERSION.notes=TEAM_NOTES;

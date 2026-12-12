@@ -5,6 +5,26 @@ Newest phase first. "Removed" is always listed, even when empty.
 
 ---
 
+## Phase 6: bugs from Talha + final check, v2.13.0 (12 Dec 2026)
+
+### Removed
+- "Remember the last tab per section" (added by me in Phase 2). It caused menu clicks to open a tab in the middle of a section. A menu click now always opens the first tab. The tabs along the top still reach every page.
+
+### Fixed
+- Admin menu: section click opens the first page, scrolled to the top.
+- Cyber Pass: top button follows sign-in ("Buy your Cyber Pass" when signed in); the account box waits for sign-in and refreshes after page redraws.
+- Register: waits for sign-in to load before saying "Log in or create an account".
+- Register: clear message when a segment is missing from the database (was a technical error).
+- Events page: "Register · admin test" hover text showed raw code.
+
+### Added
+- Detailed team notes in the admin "What's new" window (versions 2.6.0 to 2.13.0, grouped by Admin panel / Public site / Fixes).
+
+### Waiting for Talha
+- The v2 database has no segments, schedule or typing passages (cleared by the 12 Dec data wipe), so registration cannot work yet. A restore from the backup is prepared and needs Talha's yes.
+
+---
+
 ## Phase 5: safety and empty pages, v2.12.0 (12 Dec 2026)
 
 All of this lives in one new file, `web/src/js/admin/admin-safety.js`. It does not change what any button does: it only asks first, and Cancel means nothing happens.

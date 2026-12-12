@@ -394,3 +394,10 @@ dialog.loader-dialog::backdrop{background:#000;-webkit-backdrop-filter:none;back
 .admin-content .table-empty b{color:var(--t);font-size:15px}
 .admin-content .table-empty p{margin:0;color:var(--m);font-size:13px;max-width:460px;line-height:1.5}
 .admin-content .table-empty .btn{margin-top:6px;width:auto}
+
+/* v2.13: detailed team notes in What's new */
+.wn-admin{width:min(720px,calc(100vw - 32px))}
+.wn-admin-sub{margin:4px 0 0;color:var(--m);font-size:12.5px}
+.wn-group{margin-top:10px}
+.wn-group h4{margin:0 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
+.wn-group ul{margin:0}
