@@ -1,6 +1,7 @@
 /* One version history for the whole project: the public footer, "What's new" and the admin panel all read this.
    Add a new entry at the TOP for every release: [version, date, [changes], time (Dhaka, optional)]. */
 const CHANGELOG=[
+ ["2.17.0","12 Dec 2026",["Support replies now arrive as designed emails with the NTC 1.0 logo, in light and dark mode, on phones and computers","Each email changes with the topic: its own colour, icon, tips and quick-link buttons","Admin: Preview email in the Support inbox, as a computer or phone, light or dark"],"8:38 PM"],
  ["2.16.1","12 Dec 2026",["Home page venue card: Map, Satellite and Area views, a live carnival countdown, dates, start time, entry, help line, directions and copy address","Admin: Support inbox replies now send by email (Brevo) and SMS (SMSQ)"],"8:16 PM"],
  ["2.16.0","12 Dec 2026",["Message the team from the home page or the Contact page: name, phone, email, topic and your question","Home page: the map and the message box sit side by side","New FAQ page under More with 25 answers and a search; the home page keeps the 6 most asked questions in a new design","Admin: new Support inbox to read messages and reply by email or SMS"],"7:58 PM"],
  ["2.15.0","12 Dec 2026",["Fast Typing Exam: mistakes are checked word by word, like standard typing tests, so one slip costs only that word","Fast Typing Exam: finishing the passage early ends the exam and uses your real time, so fast typists are not held back"],"7:43 PM"],
@@ -25,6 +26,19 @@ window.NTC_VERSION={version:SITE_VERSION,updated:SITE_UPDATED,time:CHANGELOG[0][
 /* Detailed notes for the organising team, shown in the admin "What's new" window (System side).
    Same versions as CHANGELOG above, explained in full: what changed, where to find it, and why. */
 const TEAM_NOTES={
+ "2.17.0":{
+  "Reply emails":[
+   "Replies sent with \"Send email\" in the Support inbox now arrive as a designed email: the main NTC 1.0 logo at the top, your reply, the person's original question, quick-link buttons, \"Good to know\" tips, event facts (dates, venue, registration deadline, a countdown), directions, \"Did this answer your question?\" buttons, the organiser logos and the footer.",
+   "The email changes with the message topic. General (green 💬), Registration (teal 📝), Payment (amber 💳), Competitions (purple 🏆), Cyber Pass (blue 🛡️) and Sponsorship (rose 🤝) each have their own colour, tips and buttons (for example Payment: Check my payment, Fees and payment FAQ, Message the team).",
+   "Light and dark mode: it switches to dark colours in apps that support dark mode (Apple Mail, Outlook, Gmail apps follow their own rules). The logo banners are images with their own dark background, so they look the same everywhere.",
+   "Phones: buttons become full width and the facts sit two per row (one per row on very small phones). Checked from 300 px wide to desktop, and in real Gmail.",
+   "If you start your reply with \"Hi Rahim,\", that line is removed in the email because the big heading already says \"Hi Rahim, we've replied\". SMS replies are unchanged.",
+   "The \"Yes, thanks\" / \"I need more help\" buttons open an email to scpscntc@gmail.com with the reference number filled in."
+  ],
+  "Admin: Preview email":[
+   "In a message window, \"Preview email\" (Email tab) shows exactly what will be sent. Switch Computer / Phone and Light / Dark. Nothing is sent from the preview."
+  ]
+ },
  "2.16.1":{
   "Home page venue card":[
    "The map on the home page (\"Find us, or ask us anything\") is now a venue card: the map on top and the venue details below, still the same height as the message box on computers.",

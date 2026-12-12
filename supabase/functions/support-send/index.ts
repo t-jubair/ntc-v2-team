@@ -2,7 +2,7 @@
 // Called from Admin → Support inbox. The admin session token is checked by the database
 // (admin_support_recipient / admin_support_reply_log), so only signed-in admins can send.
 //
-// Secrets (set later, when Talha shares them):
+// Secrets (all set on 12 Dec 2026; optional SITE_URL = public site address used in emails):
 //   supabase secrets set --project-ref irdffoyzzjhhbbgbyoqn \
 //     BREVO_API_KEY=... BREVO_SENDER_EMAIL=... BREVO_SENDER_NAME="NTC 1.0" [BREVO_REPLY_TO=...]
 //   supabase secrets set --project-ref irdffoyzzjhhbbgbyoqn SMSQ_API_KEY=... SMSQ_CLIENT_ID=... [SMSQ_SENDER_ID=...]
@@ -10,6 +10,7 @@
 // Until a service is set up, the function answers { configured:false } and the admin panel
 // offers to open the admin's own email / SMS app instead.
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { renderEmail, type EmailInput } from "./email.ts";
 
 const ORIGINS = [
   "https://ntc-v2.me-talhajubair.workers.dev",
@@ -27,20 +28,19 @@ const smsReady = () => !!(Deno.env.get("SMSQ_API_KEY") && Deno.env.get("SMSQ_CLI
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 
-async function sendEmail(to: string, name: string, subject: string, text: string) {
-  const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#111">
-${text.split(/\n{2,}/).map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).join("")}
-<hr style="border:0;border-top:1px solid #ddd;margin:24px 0">
-<p style="font-size:12px;color:#666">SCPSC National Tech Carnival 1.0 · Savar Cantonment Public School and College</p></div>`;
+async function sendEmail(rec: EmailInput & { email: string }, subject: string, message: string) {
+  const mail = renderEmail({ ...rec, subject, message });
   const body: Record<string, unknown> = {
     sender: { email: Deno.env.get("BREVO_SENDER_EMAIL"), name: Deno.env.get("BREVO_SENDER_NAME") || "NTC 1.0" },
-    to: [{ email: to, name: name || to }],
+    to: [{ email: rec.email, name: rec.name || rec.email }],
     subject,
-    textContent: text,
-    htmlContent: html,
+    textContent: mail.text,
+    htmlContent: mail.html,
+    tags: ["support-reply", `topic-${mail.topic.toLowerCase().replace(/\s+/g, "-")}`],
+    headers: { "X-Entity-Ref-ID": `ntc-${mail.ref}-${Date.now()}` },
   };
   const replyTo = Deno.env.get("BREVO_REPLY_TO");
-  if (replyTo) body.replyTo = { email: replyTo };
+  if (replyTo) body.replyTo = { email: replyTo, name: "NTC 1.0 team" };
   const r = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "api-key": Deno.env.get("BREVO_API_KEY")!, "content-type": "application/json", accept: "application/json" },
@@ -95,6 +95,16 @@ Deno.serve(async (req) => {
 
   if (p.action === "status") return reply(200, { email: brevoReady(), sms: smsReady() });
 
+  // Admin preview of the reply email (nothing is sent or saved).
+  if (p.action === "preview") {
+    const sb0 = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { auth: { persistSession: false } });
+    const r0 = await sb0.rpc("admin_support_recipient", { t: String(p.token || ""), p_id: String(p.ticket_id || "") });
+    if (r0.error) return reply(403, { error: r0.error.message });
+    const d0 = r0.data as Record<string, string>;
+    const m0 = renderEmail({ ...d0, question: d0.message, asked_at: d0.created_at, ticket_id: d0.id, subject: String(p.subject || ""), message: String(p.message || "") } as EmailInput);
+    return reply(200, { html: m0.html, topic: m0.topic, ref: m0.ref });
+  }
+
   const token = String(p.token || ""), id = String(p.ticket_id || ""), channel = String(p.channel || "");
   const subject = String(p.subject || "").slice(0, 200), message = String(p.message || "").trim().slice(0, 5000);
   if (!token || !id || !["email", "sms"].includes(channel)) return reply(400, { error: "Missing details" });
@@ -105,7 +115,7 @@ Deno.serve(async (req) => {
   const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { auth: { persistSession: false } });
   const rec = await sb.rpc("admin_support_recipient", { t: token, p_id: id });
   if (rec.error) return reply(403, { error: rec.error.message });
-  const to = rec.data as { name: string; email: string; phone: string };
+  const to = rec.data as Record<string, string>;
 
   const log = (status: string, error = "") =>
     sb.rpc("admin_support_reply_log", { t: token, p_id: id, p_channel: channel, p_subject: subject, p_body: message, p_status: status, p_error: error });
@@ -113,7 +123,8 @@ Deno.serve(async (req) => {
   try {
     if (channel === "email") {
       if (!to.email) throw new Error("This message has no email address.");
-      await sendEmail(to.email, to.name, subject || "Reply from the NTC 1.0 team", message);
+      await sendEmail({ ...to, question: to.message, asked_at: to.created_at, ticket_id: to.id } as EmailInput & { email: string },
+        subject || "Reply from the NTC 1.0 team", message);
     } else {
       if (!to.phone) throw new Error("This message has no phone number.");
       await sendSms(to.phone, message);

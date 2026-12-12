@@ -5,6 +5,23 @@ Newest phase first. "Removed" is always listed, even when empty.
 
 ---
 
+## Phase 8.2: designed reply emails, v2.17.0 (12 Dec 2026)
+
+### Added
+- supabase/functions/support-send/email.ts: the reply email template (topic-based: General, Registration, Payment, Competitions, Cyber Pass, Sponsorship). Plain-text version included.
+- web/public/email/header.jpg (main NTC 1.0 title logo on a dark green banner), partners.jpg (SCPSC, Ex-Cap, SCPSC IT Club, SCPSC Cyber Hub), ntc-mark.png.
+- Admin Support inbox: "Preview email" (Computer / Phone, Light / Dark).
+- supabase/v2-22-support-email-data.sql (applied): admin_support_recipient also returns the original message, its time and the event dates (for the email).
+- Function action "preview" (admins only; nothing is sent or saved).
+
+### Changed
+- Reply emails: the simple text email is replaced by the designed email. A first line like "Hi Rahim," is dropped from the email body because the heading greets them. SMS unchanged.
+
+### Removed
+- Nothing.
+
+---
+
 ## Phase 8.1: home venue card + SMSQ, v2.16.1 (12 Dec 2026)
 
 ### Changed

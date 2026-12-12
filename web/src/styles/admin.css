@@ -452,3 +452,13 @@ dialog.loader-dialog::backdrop{background:#000;-webkit-backdrop-filter:none;back
 .sup-admin{margin:16px 0 20px;padding:12px 14px;border-radius:14px;border:1px solid var(--l)}
 .sup-admin summary{cursor:pointer;color:var(--m)}
 @media(max-width:600px){.sup-dlg{width:100vw;max-height:100dvh;height:100dvh;border-radius:0}.sup-dlg>*{padding-left:14px;padding-right:14px}.sup-msg{max-width:100%}.sup-compose .card-actions .btn{flex:1 1 100%}}
+/* v2.17: email preview */
+.sup-prev{width:min(860px,calc(100vw - 24px));height:calc(100vh - 40px);max-height:none;padding:0;border:1px solid var(--l);border-radius:22px;background:#0a100b;color:var(--t);display:none;flex-direction:column;overflow:hidden}
+.sup-prev[open]{display:flex}
+.sup-prev::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.sup-prev .sup-dhead{position:static;padding:18px 22px 14px}
+.sup-prev-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:12px 22px;border-bottom:1px solid var(--l)}
+.sup-prev-stage{flex:1;min-height:0;overflow:auto;background:repeating-conic-gradient(#0d150f 0 25%,#0a110c 0 50%) 0 0/22px 22px;display:flex;justify-content:center;padding:18px}
+.sup-prev-stage iframe{border:0;background:#fff;border-radius:14px;box-shadow:0 20px 50px -20px #000;height:100%;min-height:600px;transition:width .25s ease}
+.sup-prev-stage iframe.sp-desktop{width:100%;max-width:720px}.sup-prev-stage iframe.sp-phone{width:375px;max-width:100%}
+@media(max-width:600px){.sup-prev{width:100vw;height:100dvh;border-radius:0}.sup-prev-stage{padding:8px}}

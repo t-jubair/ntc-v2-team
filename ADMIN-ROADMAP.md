@@ -54,9 +54,16 @@ Brevo (email):
 1. Brevo → Settings → Senders, domains → Domains → add the domain, then add the DNS records Brevo shows (DKIM, DMARC, Brevo code) at the domain provider. Wait for "Authenticated".
 2. Brevo → Senders → add the new sender (for example contact@<domain>) and verify it.
 3. `supabase secrets set --project-ref irdffoyzzjhhbbgbyoqn BREVO_SENDER_EMAIL=contact@<domain> BREVO_REPLY_TO=contact@<domain>` (or keep reply-to on Gmail if the team still reads that).
-4. Add the new site address to `EXTRA_ORIGINS` (support-send secret, comma separated) so the admin page on the new domain may call the function, then send one test reply.
+4. Set `SITE_URL=https://<domain>` (email links and images) and add the new site address to `EXTRA_ORIGINS` (support-send secret, comma separated) so the admin page on the new domain may call the function, then send one test reply.
 5. Update this section.
 - Brevo keys expire after 1 year (Dec 2027) **or after 90 days without use**. If email stops working, check the key in Brevo first.
+
+Reply email design (v2.17.0):
+- Template: `supabase/functions/support-send/email.ts` (`renderEmail`). Topic list, colours, tips and buttons are in `TOPICS` at the top. Images: `web/public/email/` (made from `hero-title.png` and the logos).
+- Links in the email use `SITE_URL` (secret, optional; default https://ntc-v2.me-talhajubair.workers.dev). **Set `SITE_URL` when the site moves to the real domain**, or the email images and buttons keep pointing at the workers.dev address.
+- Admins can see it before sending: message window → Email tab → "Preview email".
+- Rules learned in testing: Gmail turns emoji into images, so never style all `img` tags; keep each kind of CSS in its own `<style>` block (Gmail drops a block it does not like); give stacking rows their own classes (a rule on every `tr` broke the buttons).
+- Local check: render with Node (`import { renderEmail } from ".../email.ts"`), then test widths 300–1024 px.
 
 To change a key: create the new one, run `supabase secrets set …` with the same name, test, then delete the old key in the provider.
 

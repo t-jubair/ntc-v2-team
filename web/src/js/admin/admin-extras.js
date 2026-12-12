@@ -339,6 +339,17 @@ const SUP_STATUS={open:["Open","st-open"],in_progress:["In progress","st-prog"],
 const SUP_CH={email:"Email (Brevo)",sms:"SMS (SMSQ)",email_app:"Email app",sms_app:"SMS app",whatsapp:"WhatsApp"};
 const ago=d=>{const s=(Date.now()-new Date(d))/1000;return s<60?"just now":s<3600?`${Math.floor(s/60)} min ago`:s<86400?`${Math.floor(s/3600)} h ago`:new Date(d).toLocaleDateString(undefined,{day:"numeric",month:"short"})};
 const bdIntl=p=>{const d=String(p||"").replace(/\D/g,"");return /^01\d{9}$/.test(d)?"880"+d.slice(1):d};
+/* v2.17: see the reply email exactly as it will arrive, on a computer or a phone, in light or dark mode. */
+function emailPreview(html,subject,topic){
+ document.getElementById("sup-prev")?.remove();
+ const d=el("dialog",{id:"sup-prev",className:"sup-prev"}),frame=el("iframe",{title:"Email preview",sandbox:"allow-popups allow-popups-to-escape-sandbox"});
+ let size="desktop",mode="light";
+ const draw=()=>{frame.srcdoc=mode==="dark"?html.replace("<html ",'<html class="force-dark" '):html;frame.className="sp-"+size;frame.style.colorScheme=mode;bar.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",b.dataset.v===(b.dataset.k==="size"?size:mode)))};
+ const tb=(k,v,l)=>el("button",{type:"button",className:"sup-tab",textContent:l,onclick:()=>{if(k==="size")size=v;else mode=v;draw()}},);
+ const bar=el("div",{className:"sup-prev-bar"},el("div",{className:"sup-ch"},...[["size","desktop","Computer"],["size","phone","Phone"]].map(([k,v,l])=>{const b=tb(k,v,l);b.dataset.k=k;b.dataset.v=v;return b})),el("div",{className:"sup-ch"},...[["mode","light","Light"],["mode","dark","Dark"]].map(([k,v,l])=>{const b=tb(k,v,l);b.dataset.k=k;b.dataset.v=v;return b})));
+ d.append(el("header",{className:"sup-dhead"},el("div",{},text(`Email preview · ${topic||"General"}`,"small","eyebrow"),text(subject||"(no subject)","h3"),text("Nothing is sent from here. Links open in a new tab.","span","muted")),el("button",{type:"button",className:"dialog-close",textContent:"×",ariaLabel:"Close",onclick:()=>d.close()})),bar,el("div",{className:"sup-prev-stage"},frame));
+ d.addEventListener("close",()=>d.remove());document.body.append(d);draw();d.showModal();
+}
 async function support(c,api){
  const sk=window.AdminUI?.tableSkeleton?.(["Received","From","Topic","Message","Status"],5);if(sk)c.append(sk);
  let tickets=[],svc={email:false,sms:false};
@@ -385,14 +396,14 @@ async function support(c,api){
   const smsInfo=()=>{const v=body.value,uni=/[^\x00-\x7F]/.test(v),per=uni?70:160,parts=Math.max(1,Math.ceil(v.length/(v.length>per?(uni?67:153):per)));cnt.textContent=ch==="sms"?`${v.length} characters · ${parts} SMS${uni?" (Bangla/emoji: 70 per SMS)":""}`:`${v.length} / 5000`};
   body.oninput=smsInfo;
   const chTabs=el("div",{className:"sup-ch"});
-  const sendBtn=el("button",{type:"button",className:"btn"}),appBtn=el("button",{type:"button",className:"btn secondary"}),waBtn=el("button",{type:"button",className:"btn secondary",textContent:"WhatsApp"});
+  const prevBtn=el("button",{type:"button",className:"btn secondary",textContent:"Preview email"}),sendBtn=el("button",{type:"button",className:"btn"}),appBtn=el("button",{type:"button",className:"btn secondary"}),waBtn=el("button",{type:"button",className:"btn secondary",textContent:"WhatsApp"});
   const subjWrap=el("label",{className:"field"},text("Subject","span"),subj);
   function drawCh(){
    chTabs.replaceChildren(...[["email","Email",x.email],["sms","SMS",x.phone]].map(([k,l,to])=>el("button",{type:"button",className:"sup-tab"+(ch===k?" on":""),disabled:!to,title:to?"":"No "+l.toLowerCase()+" given",onclick:()=>{ch=k;drawCh()}},text(l,"span"),text(to||"none","small"))));
    subjWrap.hidden=ch!=="email";
    if(ch==="sms"&&/\n\n\n\n— NTC 1.0 organising team$/.test(body.value))body.value=body.value.replace(/\n\n\n\n— NTC 1.0 organising team$/,"\n\n— NTC 1.0");
    sendBtn.textContent=ch==="email"?(svc.email?"Send email":"Send email (Brevo not connected)"):(svc.sms?"Send SMS":"Send SMS (SMSQ not connected)");
-   appBtn.textContent=ch==="email"?"Open in my email app":"Open in my SMS app";waBtn.hidden=ch!=="sms";smsInfo();
+   appBtn.textContent=ch==="email"?"Open in my email app":"Open in my SMS app";waBtn.hidden=ch!=="sms";prevBtn.hidden=ch!=="email";smsInfo();
   }
   const logApp=async channel=>{await api.rpc("admin_support_reply_log",{t:api.token,p_id:x.id,p_channel:channel,p_subject:ch==="email"?subj.value:"",p_body:body.value,p_status:"opened",p_error:""})};
   const openApp=async(channel=ch==="email"?"email_app":"sms_app")=>{
@@ -400,6 +411,11 @@ async function support(c,api){
    const url=channel==="email_app"?`mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent(subj.value)}&body=${encodeURIComponent(body.value)}`:channel==="whatsapp"?`https://wa.me/${bdIntl(x.phone)}?text=${encodeURIComponent(body.value)}`:`sms:${x.phone}?&body=${encodeURIComponent(body.value)}`;
    window.open(url,channel==="whatsapp"?"_blank":"_self");
    try{await logApp(channel);d.close();await reload(x.id)}catch(e){note.textContent=e.message}};
+  prevBtn.onclick=async()=>{
+   if(!body.value.trim()){note.textContent="Write a reply first.";return}
+   prevBtn.disabled=true;note.textContent="Building the preview…";
+   try{const r=await supportFn({action:"preview",token:api.token,ticket_id:x.id,subject:subj.value,message:body.value});note.textContent="";emailPreview(r.html,subj.value,r.topic)}
+   catch(e){note.textContent=e.message}finally{prevBtn.disabled=false}};
   appBtn.onclick=()=>openApp();waBtn.onclick=()=>openApp("whatsapp");
   sendBtn.onclick=async()=>{
    if(!body.value.trim()){note.textContent="Write a reply first.";return}
@@ -419,7 +435,7 @@ async function support(c,api){
     x.phone?el("div",{},text("Phone","small"),el("a",{href:"tel:"+x.phone,textContent:x.phone}),copyBtn(x.phone)):null,
     x.user_id?el("div",{},text("Account","small"),text("Has an NTC account: replies also show in their profile Alerts","span")):null),
    thread,
-   el("section",{className:"sup-compose"},el("h4",{textContent:"Reply"}),chTabs,subjWrap,el("label",{className:"field"},text("Message","span"),body),cnt,el("div",{className:"card-actions"},sendBtn,appBtn,waBtn),note),
+   el("section",{className:"sup-compose"},el("h4",{textContent:"Reply"}),chTabs,subjWrap,el("label",{className:"field"},text("Message","span"),body),cnt,el("div",{className:"card-actions"},prevBtn,sendBtn,appBtn,waBtn),note),
    el("details",{className:"sup-admin"},el("summary",{textContent:"Status and organizer note"}),el("div",{className:"form-grid"},el("label",{className:"field"},text("Status","span"),status),el("label",{className:"field"},text("Organizer note","span"),orgNote)),el("div",{className:"card-actions"},saveBtn)));
   d.addEventListener("close",()=>d.remove());
   document.body.append(d);drawCh();d.showModal();thread.lastElementChild?.scrollIntoView({block:"nearest"});
