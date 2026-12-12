@@ -3,7 +3,7 @@
 Read this file first. Follow it phase by phase. After each phase: tick items, fill in "Done notes", update "Current state".
 
 ## Current state
-- **Phase:** 2 and 2B done. Now T (teaser reels); then 3 (dashboard)
+- **Phase:** 2, 2B and T done. Next: Phase 3 (dashboard)
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
 - **Last deployed commit:** beb7598 (Phase 1)
 
@@ -22,7 +22,8 @@ Read this file first. Follow it phase by phase. After each phase: tick items, fi
 - `web/src/js/admin/admin-v2.js`: brand, menu search, phone table labels, account sign-in, install button.
 - `web/src/styles/admin.css`: all admin styles.
 - Database: Supabase `irdffoyzzjhhbbgbyoqn`. Migrations in `supabase/v2-NN-*.sql`.
-- Deploy: copy `web/` (minus `web/supabase`) to the scratchpad `cfdeploy/`, then `wrangler deploy` from `cfproj/` (see HOSTING.md).
+- Deploy: `cd cloudflare && wrangler deploy` (serves `web/` directly; `web/.assetsignore` skips `web/supabase`). See HOSTING.md.
+- Public teaser reels: `web/src/js/teaser-reels.js` + "Teaser reels" block at the end of `web/src/styles/v2.css`. Turns on when Site controls → "Homepage teaser" is a YouTube playlist link; any other link keeps the old single-video player.
 
 ## Inspection findings (12 Dec)
 Bugs: Duplicates page DB error; phone menu cut off on the left; empty tables squeezed on phone; Event setup blank when empty; Overview counts the admin's own account as a participant; Cyber Pass heading fixed at ৳250; teaser link reset to the old Facebook link; almost no "Are you sure?" on risky actions.
@@ -58,11 +59,11 @@ Each new item is one page with tabs inside. All current pages kept.
 
 ## Phase T: Public teaser reels (asked 12 Dec)
 Playlist: https://youtube.com/playlist?list=PLAwq-0tI4Axs ("SCPSC NTC 1.0", 3 videos on 12 Dec). New videos added to the playlist must show up by themselves.
-- [ ] T.1 Small endpoint on the Cloudflare host reads the playlist (video ids, Short or not), cached a few minutes
-- [ ] T.2 Teaser section becomes a reel carousel: 9:16 cards, swipe/drag/arrows/dots, centre card plays (muted autoplay), others pause, smooth snap and scale
-- [ ] T.3 No YouTube title/logo/controls visible (cropped + covered); own mute/unmute button
-- [ ] T.4 Admin Site controls "Teaser video" field accepts the playlist link; fallback if the endpoint fails (one playlist player)
-- [ ] T.5 Perfect on phone, tablet, laptop, big screen; reduced-motion respected; only nearby videos load (speed)
+- [x] T.1 Playlist read in the visitor's browser with YouTube's official player API (`getPlaylist`), cached 30 min in localStorage. (A server endpoint was tried and dropped: Google blocks Cloudflare servers.)
+- [x] T.2 Teaser section becomes a reel carousel: 9:16 cards, swipe/drag/arrows/dots, centre card plays (muted autoplay), others pause, smooth snap and scale
+- [x] T.3 No YouTube title/logo/controls visible (cropped + covered); own mute/unmute button
+- [x] T.4 Admin Site controls "Teaser video" field accepts the playlist link; fallback if the endpoint fails (one playlist player)
+- [x] T.5 Perfect on phone, tablet, laptop, big screen; reduced-motion respected; only nearby videos load (speed)
 
 ## Phase 3: Dashboard
 - [ ] 3.1 "Needs attention" row: pending payments, volunteers, CAs, open support tickets (click to open)
@@ -92,6 +93,7 @@ Playlist: https://youtube.com/playlist?list=PLAwq-0tI4Axs ("SCPSC NTC 1.0", 3 vi
 
 ## Done notes
 (newest first)
+- 12 Dec, Phase T: teaser-reels.js (loaded in index.html). 9:16 cards, scroll-snap + scale by distance, arrows/dots/keys/mouse drag, centre reel autoplays muted (not with reduced motion or data saver), others pause, players kept only for nearby reels, own Sound button, loop by seeking on end. YouTube title/logo cropped (iframe taller than card) and its start icon hidden by keeping the cover image ~4 s then crossfading. Landscape videos cropped to fill. Fallback: one playlist player if the API fails. CSP script-src + https://www.youtube.com (vercel.json and web/_headers). DB: site_config.teaser_video_url = playlist link. Tested local + live, desktop + 375 phone, 0 CSP violations. Known noise: one 404 per landscape video (tall thumbnail check).
 - 12 Dec, Phase 2B: login() in adminops.js builds `.login-page` (brand panel + card). NTC-account button (admin-v2 accountLogin) goes into `.acct-slot` as the main green button; username form kept below as second option; show/hide password, Caps Lock hint. CSS "Phase 2B" block; phone stacks with short brand header. Checked 1366 + 375, no sideways scroll.
 - 12 Dec, Phase 2: adminops.js panel(): `sections` (9 items, icon paths) replace `groups`; inner tabs = `.page-tabs` in the top bar; last tab per section in localStorage `adm_last`; `window.AdminNav` {sections, open(id)}; Payment page split by `paymentDesk(c, part)` into queue/promos/refunds tabs; account menu (`.acct-row` + `.acct-menu` holds Lock panel + Install). admin-v2.js: search lists tabs ("Refunds · Payments"), KEYS keyed by tab id. CSS "Phase 2" block (shell width only on >960px). Tested all 27 tabs, 0 errors, phone OK. Old adminops backup: scratchpad adminops-before-p2.js.
 - 12 Dec, Phase 1: v2-18 migration fixes admin_duplicates (qualified columns). adminops.js: emptyState() helper, Event setup empty state, Overview participants = accounts with a registration, Cyber Pass heading follows price. admin.css: .admin-empty, phone empty-table fix. Tested live in Chrome (desktop + phone), 0 errors. 1.7 still waits for the YouTube link; "Are you sure?" moved to Phase 5.
