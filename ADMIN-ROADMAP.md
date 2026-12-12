@@ -3,7 +3,7 @@
 Read this file first. Follow it phase by phase. After each phase: tick items, fill in "Done notes", update "Current state".
 
 ## Current state
-- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). 4B and 5 done (v2.12.0). Next: Phase 6 (phone pass and final check)
+- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). 4B and 5 done (v2.12.0). Next: Phase 6 (in progress: 3 bugs from Talha, then phone pass, click-through, detailed What's new)
 - **Version:** one shared history in `web/src/js/core/changelog.js` (public footer, What's new, admin sidebar and sign-in). Add a new entry at the top for every release, and bump `VERSION` in `web/sw.js` to match.
 - **Change log:** every added / changed / removed item is listed in `ADMIN-CHANGES.md` (Talha asked for this). Update it every phase.
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
@@ -101,10 +101,16 @@ Rule: same inventory check as Phase 4 (no button/field lost), notes in ADMIN-CHA
 - [x] 5.2 Every empty table/page: short friendly message + main action button
 - Done: new `web/src/js/admin/admin-safety.js` (loaded by admin.html). Found and fixed: hold-to-confirm code was never loaded in the admin, so the 3 "Hold to…" buttons fired on one click. Tested on copies of buttons (no handlers) and with form submit swapped for a logger, so nothing was sent to the database. 27 pages, 0 errors; 500px no overflow.
 
-## Phase 6: Phone pass and final check
+## Phase 6: Bugs from Talha + phone pass and final check (started 12 Dec, Talha away: "finish everything")
+Talha's report (12 Dec): admin test registration shows an error; Cyber Pass page says "Log in or create account" while logged in; admin menu click opens the page scrolled to the middle. Wants every command and logic working, and a detailed What's new so the team sees every update. Do NOT bring in the team's later ntc-testing commits (fix 5.4/5.6/5.7).
+- [ ] 6.A Admin menu/tab click: page starts at the top (and Back keeps its place)
+- [ ] 6.B Admin early-test registration: find the error, fix it, check every segment type (solo, team, upload, quiz) up to the final step
+- [ ] 6.C Cyber Pass page recognises a signed-in account (no "Log in or create account" when logged in)
+- [ ] 6.D Check every other signed-in flow for the same auth bug (Typing exam, Volunteer/CA apply, profile tabs, notifications)
 - [ ] 6.1 Every page at 390 px: no sideways scroll, tabs scroll sideways, buttons reachable
-- [ ] 6.2 Full click-through of all pages with zero console errors
-- [ ] 6.3 Update ROADMAP.md, What's new entry, memory
+- [ ] 6.2 Full click-through of all pages with zero console errors (risky buttons tested on copies only)
+- [ ] 6.3 Detailed "What's new" the team can read: every update since v2.0, admin and public, in plain words
+- [ ] 6.4 Update ROADMAP.md, ADMIN-CHANGES.md, version, memory; deploy + push
 
 ## Open decisions (ask Talha, do not guess)
 - D1 Admin sign-in: Talha (12 Dec): keep both for now; may change later.
