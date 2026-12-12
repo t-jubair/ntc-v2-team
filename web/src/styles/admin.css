@@ -96,3 +96,7 @@ dialog.loader-dialog::backdrop{background:#000;-webkit-backdrop-filter:none;back
 .acct-or::before,.acct-or::after{content:"";flex:1;height:1px;background:var(--l)}
 .acct-btn{width:100%}.acct-msg:empty{display:none}
 .sidebar-install{width:100%;margin-bottom:8px}
+/* Phase 1 fixes */
+.admin-empty{display:grid;justify-items:start;gap:8px;margin:4px 0 18px;padding:28px;border:1px dashed var(--l);border-radius:18px;background:rgba(255,255,255,.02)}
+.admin-empty b{font-size:16px}.admin-empty p{margin:0;color:var(--m);max-width:52ch}
+@media(max-width:700px){.admin-content table.v2-stack:has(tbody:empty)::after{display:block;padding:22px 12px;border:1px dashed var(--l);border-radius:14px}}
