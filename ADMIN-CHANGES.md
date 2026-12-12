@@ -5,6 +5,20 @@ Newest phase first. "Removed" is always listed, even when empty.
 
 ---
 
+## Phase 8.3: pages open at the top, v2.17.1 (12 Dec 2026)
+
+### Changed
+- web/src/js/core/router.js: `history.scrollRestoration="manual"` (the browser no longer restores the old position a few seconds after a reload or revisit). After a route change, a second check one frame later finishes the move to the top if a smooth scroll was still running.
+- web/src/js/core/home.js: the "tracks" tab section (`.segx`) on screens ≤760px slides only its tab row (`row.scrollTo`) instead of `scrollIntoView`, which also scrolled the whole page there when the home page opened.
+
+### Removed
+- Nothing.
+
+### Database
+- None.
+
+---
+
 ## Phase 8.2: designed reply emails, v2.17.0 (12 Dec 2026)
 
 ### Added

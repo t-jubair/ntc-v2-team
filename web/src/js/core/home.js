@@ -73,7 +73,7 @@ function mountHome(app){
  /* ---------- Segment explorer ---------- */
  const sx=app.querySelector(".segx");
  if(sx){const tabs=[...sx.querySelectorAll(".segx-tab")],panels=[...sx.querySelectorAll(".segx-panel")];let hov=0;
-  const sel=(i,focus)=>{tabs.forEach((t,j)=>{const on_=j===i;t.setAttribute("aria-selected",on_);t.tabIndex=on_?0:-1});panels.forEach((p,j)=>p.hidden=j!==i);if(focus)tabs[i].focus();if(innerWidth<=760)tabs[i].scrollIntoView({block:"nearest",inline:"center",behavior:reduce?"auto":"smooth"})};
+  const sel=(i,focus)=>{tabs.forEach((t,j)=>{const on_=j===i;t.setAttribute("aria-selected",on_);t.tabIndex=on_?0:-1});panels.forEach((p,j)=>p.hidden=j!==i);if(focus)tabs[i].focus();if(innerWidth<=760){/* v2.17.1: slide only the tab row sideways; scrollIntoView also moved the whole page down to this section when the home page opened on a phone */const row=tabs[i].parentElement;if(row&&row.scrollWidth>row.clientWidth){const tr=tabs[i].getBoundingClientRect(),rr=row.getBoundingClientRect();row.scrollTo({left:row.scrollLeft+tr.left-rr.left-(row.clientWidth-tr.width)/2,behavior:reduce?"auto":"smooth"})}}};
   tabs.forEach((t,i)=>{on(t,"click",()=>sel(i));if(fine){on(t,"pointerenter",()=>{clearTimeout(hov);hov=setTimeout(()=>sel(i),90)});on(t,"pointerleave",()=>clearTimeout(hov))}
    on(t,"keydown",e=>{const n=tabs.length,k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();sel((i+k+n)%n,true)}else if(e.key==="Home"){e.preventDefault();sel(0,true)}else if(e.key==="End"){e.preventDefault();sel(n-1,true)}})});
   offs.push(()=>clearTimeout(hov));

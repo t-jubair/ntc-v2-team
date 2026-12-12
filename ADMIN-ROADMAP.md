@@ -80,7 +80,7 @@ Menu: 24 items in 5 groups, needs scrolling, related pages scattered, names inco
 - [x] 1.4 Event setup: friendly empty state with "Add segment"
 - [x] 1.5 Overview: participants = accounts with at least one registration; show sign-ups separately
 - [x] 1.6 Cyber Pass heading shows the real price
-- [ ] 1.7 Teaser link: waiting for Talha's YouTube link (set it in Site controls)
+- [x] 1.7 Teaser link: done. Site controls holds the YouTube playlist (PLAwq-0tI4Axs); the home page shows it as reels (Phase T). Checked 12 Dec: 3 videos, no errors.
 
 ## Phase 2: New menu (24 items become 9)
 Each new item is one page with tabs inside. All current pages kept.

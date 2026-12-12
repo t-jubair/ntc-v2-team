@@ -1,6 +1,7 @@
 /* One version history for the whole project: the public footer, "What's new" and the admin panel all read this.
    Add a new entry at the TOP for every release: [version, date, [changes], time (Dhaka, optional)]. */
 const CHANGELOG=[
+ ["2.17.1","12 Dec 2026",["Every visit, reload and shared link now opens at the top of the page, on phones and computers"],"8:53 PM"],
  ["2.17.0","12 Dec 2026",["Support replies now arrive as designed emails with the NTC 1.0 logo, in light and dark mode, on phones and computers","Each email changes with the topic: its own colour, icon, tips and quick-link buttons","Admin: Preview email in the Support inbox, as a computer or phone, light or dark"],"8:38 PM"],
  ["2.16.1","12 Dec 2026",["Home page venue card: Map, Satellite and Area views, a live carnival countdown, dates, start time, entry, help line, directions and copy address","Admin: Support inbox replies now send by email (Brevo) and SMS (SMSQ)"],"8:16 PM"],
  ["2.16.0","12 Dec 2026",["Message the team from the home page or the Contact page: name, phone, email, topic and your question","Home page: the map and the message box sit side by side","New FAQ page under More with 25 answers and a search; the home page keeps the 6 most asked questions in a new design","Admin: new Support inbox to read messages and reply by email or SMS"],"7:58 PM"],
@@ -26,6 +27,14 @@ window.NTC_VERSION={version:SITE_VERSION,updated:SITE_UPDATED,time:CHANGELOG[0][
 /* Detailed notes for the organising team, shown in the admin "What's new" window (System side).
    Same versions as CHANGELOG above, explained in full: what changed, where to find it, and why. */
 const TEAM_NOTES={
+ "2.17.1":{
+  "Pages open at the top":[
+   "Fixed: on phones the home page opened partway down, at the \"tracks\" tab section. When that section picked its first tab it also scrolled the whole page to itself. Now only the row of tabs slides sideways; the page stays put.",
+   "Fixed: a few seconds after a reload, the browser moved the visitor back to where they had been before. The site now tells the browser not to do that, so a visit, a reload or a shared link (for example the FAQ or an event page) always opens at the top.",
+   "Fixed: tapping a menu link while the page was still gliding (for example just after \"Go to bottom\") could leave the new page slightly scrolled down.",
+   "Unchanged: the buttons that jump to a spot on a page (event categories, Emergency contacts) still jump there, and Back works as before."
+  ]
+ },
  "2.17.0":{
   "Reply emails":[
    "Replies sent with \"Send email\" in the Support inbox now arrive as a designed email: the main NTC 1.0 logo at the top, your reply, the person's original question, quick-link buttons, \"Good to know\" tips, event facts (dates, venue, registration deadline, a countdown), directions, \"Did this answer your question?\" buttons, the organiser logos and the footer.",

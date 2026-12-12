@@ -1,3 +1,5 @@
+/* v2.17.1: the browser must not put a visitor back where they were last time (it did this a few seconds after load, so a visit, reload or shared link opened halfway down). Every page opens at the top. */
+try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch{}
 let pend=null,timer=null,cleanHomeMotion=null;
 function mountHomeMotion(){
  cleanHomeMotion?.();cleanHomeMotion=null;
@@ -53,7 +55,7 @@ function mountRoute(html,h,r,cfg){
  document.title=(h==="home"?"":(evT||pageTitles[h]||(NAV.find(n=>n[0]===r)||[0,h])[1])+" · ")+"SCPSC National Tech Carnival 1.0";
  if(app.querySelector("#tiles"))cd();if(typeof mountHome==="function")mountHome(app);document.dispatchEvent(new CustomEvent("ntc:route",{detail:{route:location.hash}}));lgScan();dock();navLens();reveal();
  window.Loader?.endFirstLoad?.();
- if(pend){const target=pend;pend=null;scrollTo_(target)}else window.scrollTo({top:sameView?keepY:0,behavior:"instant"})/* a refresh of the same page (new settings, sign-in) keeps the visitor where they are */
+ if(pend){const target=pend;pend=null;scrollTo_(target)}else{window.scrollTo({top:sameView?keepY:0,behavior:"instant"});if(!sameView)requestAnimationFrame(()=>{if(scrollY>1)window.scrollTo({top:0,behavior:"instant"})})/* v2.17.1: a smooth scroll still running when the link was pressed could leave the new page a little way down */}/* a refresh of the same page (new settings, sign-in) keeps the visitor where they are */
 }
 function route(){if(window.SITE_CONFIG_READY!==true)return;const h=location.hash.slice(1)||"home";let r=h,html;const cfg=window.SITE_CONFIG||{};
  if(cfg.maintenance_mode){html=`<div class="maint"><div class="maint-in maintenance"><div class="boot-ring maint-ring"><img src="/public/icons/mark-transparent.webp" alt=""></div><p class="maint-k">SCPSC National Tech Carnival 1.0</p><h1>We’ll be back soon</h1><p class="maint-msg"></p><div class="maint-logos">${LOGO.map((src,i)=>`<span><img src="${src}" alt=""><small>${LOGOROLES[i]}</small><b>${LOGONAMES[i]}</b></span>`).join("")}</div><div class="maint-c"><a href="tel:${EMERG[0].phone}">Emergency: ${EMERG[0].name} · ${EMERG[0].display}</a><a href="mailto:${MAIL}">${MAIL}</a></div></div></div>`;r="home"}
