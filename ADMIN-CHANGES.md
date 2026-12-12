@@ -5,6 +5,22 @@ Newest phase first. "Removed" is always listed, even when empty.
 
 ---
 
+## Phase 7B: standard typing scoring, v2.15.0 (12 Dec 2026)
+
+### Removed
+- Nothing.
+
+### Changed
+- Mistakes counted word by word instead of letter position (supabase/v2-14-typing-word-scoring.sql: new typing_score_text, typing_exam_submit updated; same arguments, same columns).
+- Accuracy = correct / (correct + mistakes) (before: correct / typed).
+- Finishing the passage early ends the exam and uses the real time (before: always 2 minutes, which capped scores at about 62–70 WPM).
+- Exam page highlighting follows the same word-by-word rule.
+
+### Fixed
+- Result card could show the word "null" for a result below the minimum accuracy (found in testing before release).
+
+---
+
 ## Phase 7: typing exam switch and judging, data restore, v2.14.0 (12 Dec 2026)
 
 ### Removed

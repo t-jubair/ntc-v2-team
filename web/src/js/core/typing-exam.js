@@ -39,7 +39,9 @@
  function judgingRules(a){
   const pen=+(a?.error_penalty??1),min=+(a?.min_accuracy??85);
   return [
-   el("li",{textContent:`Score = (characters typed ÷ 5 − ${pen===1?"":pen+" × "}mistakes) ÷ minutes. Every wrong character is a mistake.`}),
+   el("li",{textContent:`Score = (characters typed ÷ 5 − ${pen===1?"":pen+" × "}mistakes) ÷ minutes.`}),
+   el("li",{textContent:"Each word is checked against the same word in the passage. Wrong, missing or extra letters are mistakes, and a slip only affects that word."}),
+   el("li",{textContent:"Finish the whole passage before time runs out and the exam ends at once, scored on the time you actually took."}),
    el("li",{textContent:`Accuracy below ${min}% is not ranked.`}),
    el("li",{textContent:"Ranking: highest score first; ties go to the more accurate typist."}),
    el("li",{textContent:"Leaving the page, paste attempts, backspaces and reloads are recorded and shown to the judges."})];
@@ -75,7 +77,7 @@
   card.append(
    text(heading,"h2"),
    el("div",{className:"tp-big"},text(String(r.score??r.net_wpm??"—"),"b"),text(r.score!=null?"score (net WPM after mistakes)":"net WPM","small")),
-   r.qualified===false?text(`Your accuracy is below the ${r.min_accuracy??85}% minimum, so this result is not ranked.`,"p","notice"):null,
+   ...(r.qualified===false?[text(`Your accuracy is below the ${r.min_accuracy??85}% minimum, so this result is not ranked.`,"p","notice")]:[]),
    el("div",{className:"tp-stats"},
     el("div",{},text("Accuracy","span"),text(`${r.accuracy??"—"}%`,"b")),
     el("div",{},text("Raw WPM","span"),text(String(r.raw_wpm??"—"),"b")),
@@ -123,17 +125,29 @@
    el("div",{},text("Accuracy","span"),accEl),
    el("div",{},text("Chars","span"),charEl));
 
+  /* v2.15: word-by-word checking, the same rule the server scores with (typing_score_text) */
+  const pw=[];{const re=/\S+/g;let m;while((m=re.exec(passage)))pw.push([m.index,m[0]])}
+  let finished=false;
   const paint=()=>{
-   const typed=ta.value;let correct=0;
-   charSpans.forEach((s,i)=>{
-    if(i>=typed.length){s.className=i===typed.length?"tp-cur":""}
-    else if(typed[i]===passage[i]){s.className="tp-ok";correct++}
-    else s.className="tp-bad";
+   const typed=ta.value.replace(/^\s+/,""),tw=typed.split(/\s+/);let correct=0,errs=0,cur=-1;
+   charSpans.forEach(s=>s.className="");
+   tw.forEach((w,i)=>{
+    if(i>=pw.length){errs+=w.length;return}
+    const [st,p]=pw[i],done=i<tw.length-1;
+    for(let j=0;j<w.length;j++){if(j<p.length){const ok=w[j]===p[j];charSpans[st+j].className=ok?"tp-ok":"tp-bad";ok?correct++:errs++}else{errs++;charSpans[st+p.length-1].className="tp-bad"}}
+    if(done){for(let j=w.length;j<p.length;j++){charSpans[st+j].className="tp-miss";errs++}if(i<pw.length-1){charSpans[st+p.length].className="tp-ok";correct++}}
+    else cur=st+Math.min(w.length,p.length);
    });
+   if(cur>=0&&charSpans[cur]&&!charSpans[cur].className)charSpans[cur].className="tp-cur";
    const elapsed=Math.max(0,Math.min(duration,duration-remaining()));
    wpmEl.textContent=elapsed>=3?String(Math.round((correct/5)/(elapsed/60))):"0";
-   accEl.textContent=(typed.length?Math.round(correct/typed.length*100):100)+"%";
-   charEl.textContent=String(typed.length);
+   accEl.textContent=(correct+errs?Math.round(correct/(correct+errs)*100):100)+"%";
+   charEl.textContent=String(ta.value.length);
+   const last=tw[tw.length-1]||"";
+   if(!finished&&pw.length&&(tw.length>pw.length||(tw.length===pw.length&&last.length>=pw[pw.length-1][1].length))){
+    finished=true;ta.readOnly=true;msg.textContent="Passage finished — submitting with the time you took.";
+    window.removeEventListener("blur",away);setTimeout(()=>submitExam(root,ta.value),150);
+   }
   };
   const remaining=()=>duration-(Date.now()-startedAt)/1000;
 

@@ -398,3 +398,4 @@ footer#foot{margin-top:56px;padding:44px 0 28px;border-top:1px solid rgba(57,255
 
 /* v2.14: typing exam admin-test banner */
 .tp-admin-test{border-color:rgba(255,190,80,.45);color:#ffd58a}
+.tp-passage .tp-miss{color:#ff9a9a;text-decoration:underline wavy rgba(255,93,93,.8);text-underline-offset:3px}

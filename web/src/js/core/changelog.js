@@ -1,6 +1,7 @@
 /* One version history for the whole project: the public footer, "What's new" and the admin panel all read this.
    Add a new entry at the TOP for every release: [version, date, [changes], time (Dhaka, optional)]. */
 const CHANGELOG=[
+ ["2.15.0","12 Dec 2026",["Fast Typing Exam: mistakes are checked word by word, like standard typing tests, so one slip costs only that word","Fast Typing Exam: finishing the passage early ends the exam and uses your real time, so fast typists are not held back"],"7:43 PM"],
  ["2.14.0","12 Dec 2026",["Fast Typing Exam: stays closed until an organiser switches it on; admins can test it before","Fast Typing Exam: only people registered for Speed Typing can take it","Fast Typing Exam: mistakes now lower the score, and very low accuracy is not ranked","Registration works again: the competition list is back"],"7:37 PM"],
  ["2.13.0","12 Dec 2026",["Admin: clicking a menu section opens its first page, at the top","Cyber Pass: the page recognises when you are signed in","Register: waits for sign-in to load instead of asking you to log in again","Clearer message when a segment is not set up yet"],"5:39 PM"],
  ["2.12.0","12 Dec 2026",["Admin: \"Hold to…\" buttons now really need a press-and-hold (before, one click was enough)","Admin: \"Are you sure?\" before moving to Trash, rejecting or revoking, bulk approve/reject, imports, school-name changes, refunds, group messages, turning off accounts, giving Super Admin, turning on maintenance and closing registration","Admin: empty tables explain what will appear there, with a shortcut button where useful","Admin: an empty search now says \"Nothing matches\" instead of looking like there is no data"],"4:08 PM"],
@@ -22,6 +23,15 @@ window.NTC_VERSION={version:SITE_VERSION,updated:SITE_UPDATED,time:CHANGELOG[0][
 /* Detailed notes for the organising team, shown in the admin "What's new" window (System side).
    Same versions as CHANGELOG above, explained in full: what changed, where to find it, and why. */
 const TEAM_NOTES={
+ "2.15.0":{
+  "Fast Typing Exam: fairer scoring (the standard way, as on Monkeytype and 10FastFingers)":[
+   "Word by word: each typed word is compared with the same word in the passage. Wrong, missing or extra letters in that word are mistakes. Before, letters were compared by position, so one skipped letter made every later letter wrong and the person could drop below the 85% minimum.",
+   "Example: typing \"th cat sat\" for \"the cat sat\" is now 1 mistake (before: almost every letter after it was wrong).",
+   "Finishing early: the passages are 619–702 characters, so with a fixed 2 minutes nobody could score above about 62–70 WPM and the fastest typists would tie. Now, finishing the whole passage ends the exam at once and the score uses the real time taken.",
+   "Accuracy = correct ÷ (correct + mistakes). The exam page colours letters the same way: green correct, red wrong, wavy underline for letters left out of a finished word.",
+   "The admin Typing rankings page explains this under \"Exam switch and judging\"."
+  ]
+ },
  "2.14.0":{
   "Fast Typing Exam: open switch":[
    "New switch in Admin → Competitions → Typing rankings → \"Exam switch and judging\": \"Exam open to participants\". It is OFF now.",

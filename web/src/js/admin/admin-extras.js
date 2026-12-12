@@ -366,7 +366,7 @@ async function typingRankings(c,api){
    el("label",{className:"check-field"},openSw," Exam open to participants"),
    el("label",{className:"field"},el("span",{textContent:"Minimum accuracy to be ranked (%)"}),minAcc),
    el("label",{className:"field"},el("span",{textContent:"Penalty per mistake"}),pen)),
-  el("p",{className:"muted",textContent:"Score = (characters typed ÷ 5 − penalty × mistakes) ÷ minutes. Penalty 1 is the standard net WPM. Changing the penalty or minimum re-ranks everyone instantly."}),
+  el("p",{className:"muted",textContent:"Score = (characters typed ÷ 5 − penalty × mistakes) ÷ minutes. Penalty 1 is the standard net WPM. Mistakes are counted word by word (a slip only affects that word); finishing the passage early uses the real time taken. Changing the penalty or minimum re-ranks everyone instantly."}),
   el("div",{className:"card-actions"},saveSet),stNote);
  setForm.onsubmit=async e=>{e.preventDefault();
   if(openSw.checked&&!cfg.open){const ok=window.openGlassDialog?await openGlassDialog({title:"Open the typing exam?",message:"Everyone registered for Speed Typing can start the timed exam right away. Only do this when the competition starts.",confirmLabel:"Open the exam"}):confirm("Open the typing exam to participants?");if(!ok)return}

@@ -1,7 +1,7 @@
 /* NTC 1.0 service worker. Safe by design:
    - only this site's own files are cached (never database, login or admin data: those live on supabase.co and are not touched)
    - network first, so every visit gets the newest version; the cache is only a fallback when offline */
-const VERSION = "ntc-v2.14.0";
+const VERSION = "ntc-v2.15.0";
 const SHELL = ["/", "/index.html", "/offline.html", "/public/icons/icon-192.png", "/public/icons/mark-transparent.webp", "/public/images/maze-bg.svg"];
 // Some hosts drop ".html" with a redirect; store a clean copy so offline pages still open.
 const clean = res => res.redirected ? res.blob().then(b => new Response(b, { status: res.status, statusText: res.statusText, headers: res.headers })) : res;

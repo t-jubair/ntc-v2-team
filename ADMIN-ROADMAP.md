@@ -3,7 +3,7 @@
 Read this file first. Follow it phase by phase. After each phase: tick items, fill in "Done notes", update "Current state".
 
 ## Current state
-- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). 4B and 5 done (v2.12.0). Phase 7 done (v2.14.0). Next: waiting for Talha's next request
+- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). 4B and 5 done (v2.12.0). Phase 7 done (v2.15.0). Next: waiting for Talha's next request
 - **Version:** one shared history in `web/src/js/core/changelog.js` (public footer, What's new, admin sidebar and sign-in). Add a new entry at the top for every release, and bump `VERSION` in `web/sw.js` to match.
 - **Change log:** every added / changed / removed item is listed in `ADMIN-CHANGES.md` (Talha asked for this). Update it every phase.
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
@@ -106,6 +106,7 @@ Rule: same inventory check as Phase 4 (no button/field lost), notes in ADMIN-CHA
 - [x] 7.2 Judging (Talha chose): mistakes + score penalty + minimum accuracy; cheating signals (left page, pastes, reloads, backspaces)
 - [x] 7.3 Talha did NOT choose: judge Verified/Disqualified review, rankings by class group. Do not add unless asked
 - [x] 7.4 SQL: supabase/v2-13-typing-switch-judging.sql (applied)
+- [x] 7.5 v2.15.0: word-by-word mistakes + finish-early real time (Talha: "do what is actually done everywhere"); SQL v2-14-typing-word-scoring.sql applied; tested with sample answers + fake-database page test
 
 ## Phase 6: Bugs from Talha + phone pass and final check ✅ (12 Dec, v2.13.0 + v2.14.0)
 Talha's report (12 Dec): admin test registration shows an error; Cyber Pass page says "Log in or create account" while logged in; admin menu click opens the page scrolled to the middle. Wants every command and logic working, and a detailed What's new so the team sees every update. Do NOT bring in the team's later ntc-testing commits (fix 5.4/5.6/5.7).
