@@ -401,3 +401,11 @@ dialog.loader-dialog::backdrop{background:#000;-webkit-backdrop-filter:none;back
 .wn-group{margin-top:10px}
 .wn-group h4{margin:0 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
 .wn-group ul{margin:0}
+
+/* v2.14: typing exam switch + judging */
+.typing-settings h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.typing-signals{display:flex;flex-wrap:wrap;gap:4px;max-width:220px}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;color:var(--m);white-space:nowrap}
+.typing-signals .chip{font-size:11px;padding:2px 7px}
+.chip.warn{border-color:rgba(255,190,80,.5);color:#ffc966;background:rgba(255,190,80,.08)}
+.chip.ok{border-color:rgba(80,255,120,.45);color:var(--g)}

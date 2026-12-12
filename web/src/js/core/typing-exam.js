@@ -36,6 +36,14 @@
   }
  }
 
+ function judgingRules(a){
+  const pen=+(a?.error_penalty??1),min=+(a?.min_accuracy??85);
+  return [
+   el("li",{textContent:`Score = (characters typed ÷ 5 − ${pen===1?"":pen+" × "}mistakes) ÷ minutes. Every wrong character is a mistake.`}),
+   el("li",{textContent:`Accuracy below ${min}% is not ranked.`}),
+   el("li",{textContent:"Ranking: highest score first; ties go to the more accurate typist."}),
+   el("li",{textContent:"Leaving the page, paste attempts, backspaces and reloads are recorded and shown to the judges."})];
+ }
  function stopTimer(){
   if(tick){clearInterval(tick);tick=null}
   examLive=false;
@@ -66,10 +74,12 @@
   const card=el("article",{className:"tp-result"});
   card.append(
    text(heading,"h2"),
-   el("div",{className:"tp-big"},text(String(r.net_wpm??"—"),"b"),text("net WPM","small")),
+   el("div",{className:"tp-big"},text(String(r.score??r.net_wpm??"—"),"b"),text(r.score!=null?"score (net WPM after mistakes)":"net WPM","small")),
+   r.qualified===false?text(`Your accuracy is below the ${r.min_accuracy??85}% minimum, so this result is not ranked.`,"p","notice"):null,
    el("div",{className:"tp-stats"},
     el("div",{},text("Accuracy","span"),text(`${r.accuracy??"—"}%`,"b")),
     el("div",{},text("Raw WPM","span"),text(String(r.raw_wpm??"—"),"b")),
+    r.errors!=null?el("div",{},text("Mistakes","span"),text(String(r.errors),"b")):null,
     el("div",{},text("Correct chars","span"),text(String(r.correct_chars??"—"),"b")),
     el("div",{},text("Typed chars","span"),text(String(r.typed_chars??"—"),"b")),
     r.rank?el("div",{},text("Current rank","span"),text("#"+r.rank,"b")):null
@@ -80,12 +90,16 @@
   return card;
  }
 
+ const sigKey=id=>"ntc-typing-sig-"+id;
+ const readSig=id=>{try{return JSON.parse(localStorage.getItem(sigKey(id))||"{}")}catch{return {}}};
+ let sigId=null;
  async function submitExam(root,typed){
-  stopTimer();
+  stopTimer();const signals=sigId?readSig(sigId):{};
   root.replaceChildren(text("Submitting your result…","p"));
   try{
-   const {data,error}=await sb.rpc("typing_exam_submit",{p_typed:typed});
+   const {data,error}=await sb.rpc("typing_exam_submit",{p_typed:typed,p_signals:signals});
    if(error)throw error;
+   if(sigId)try{localStorage.removeItem(sigKey(sigId))}catch{}
    root.replaceChildren(resultCard(data));
   }catch(x){
    root.replaceChildren(el("article",{className:"tp-result"},text("Could not submit","h2"),text(friendly(x)+" Check your connection and try again.","p"),
@@ -130,8 +144,16 @@
   window.addEventListener("beforeunload",warnLeave);
   ta.focus();
   ta.addEventListener("input",paint);
-  ta.addEventListener("paste",e=>{e.preventDefault();msg.textContent="Pasting is not allowed in the exam — please type it yourself."});
-  finish.onclick=()=>submitExam(root,ta.value);
+  sigId=start.attempt_id||null;
+  const sig=Object.assign({backspaces:0,tab_switches:0,paste_attempts:0},sigId?readSig(sigId):{});
+  const saveSig=()=>{if(sigId)try{localStorage.setItem(sigKey(sigId),JSON.stringify(sig))}catch{}};
+  ta.addEventListener("keydown",e=>{if(e.key==="Backspace"||e.key==="Delete"){sig.backspaces++;saveSig()}});
+  const away=()=>{if(!examLive)return;sig.tab_switches++;saveSig();msg.textContent="Leaving the exam page is recorded and shown to the judges."};
+  window.addEventListener("blur",away);
+  const offAway=()=>{window.removeEventListener("blur",away);removeEventListener("hashchange",offAway)};addEventListener("hashchange",offAway);
+  ta.addEventListener("paste",e=>{e.preventDefault();sig.paste_attempts++;saveSig();msg.textContent="Pasting is not allowed in the exam — please type it yourself. Paste attempts are recorded."});
+  ta.addEventListener("drop",e=>{e.preventDefault();sig.paste_attempts++;saveSig()});
+  finish.onclick=()=>{window.removeEventListener("blur",away);submitExam(root,ta.value)};
   paint();
   const step=()=>{
    const left=remaining();
@@ -166,6 +188,15 @@
      el("button",{type:"button",className:"btn sm",textContent:"Try again",onclick:()=>renderExam()})));
     return;
    }
+   if(access?.closed||access?.need_registration){
+    root.replaceChildren(el("article",{className:"tp-result"},
+     text(access.closed?"The exam is not open yet":"Register for Speed Typing first","h2"),
+     text(access.reason,"p","notice"),
+     el("ul",{className:"tp-rules"},...judgingRules(access)),
+     el("div",{className:"toolbar"},
+      el("a",{className:access.closed?"btn o sm":"btn neon sm",href:"#ev-speed-typing",textContent:access.closed?"Speed Typing details":"Register for Speed Typing"}))));
+    return;
+   }
    renderPreview(root,access?.reason||"Please log in first to participate in this exam.");
    return;
   }
@@ -181,9 +212,11 @@
    el("li",{textContent:`Duration: ${access.duration_seconds||120} seconds. The timer starts the moment you press Start — refreshing the page resumes the same attempt and timer.`}),
    el("li",{textContent:"Type the passage exactly as shown. Pasting text is blocked."}),
    el("li",{textContent:"One attempt per participant. Your WPM and accuracy are verified on the server and the report goes directly to the exam admins."}),
-   el("li",{textContent:"Ranking: highest net WPM first; ties go to the more accurate typist."}));
+   ...judgingRules(access));
   root.replaceChildren(
-   el("article",{className:"tp-result"},text(att?"Exam in progress":"Ready when you are","h2"),notes,startBtn,
+   el("article",{className:"tp-result"},
+    access.admin_test?text("Admin test: the exam is closed to participants, so only admins can take it now. Your attempt is a test; reset it in Admin → Competitions → Typing rankings.","p","notice tp-admin-test"):null,
+    text(att?"Exam in progress":"Ready when you are","h2"),notes,startBtn,
     access.registration_status?text(`Registration status: ${access.registration_status}`,"p","muted"):null));
   startBtn.onclick=async()=>{
    startBtn.disabled=true;startBtn.textContent="Starting…";

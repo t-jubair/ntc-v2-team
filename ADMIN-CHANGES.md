@@ -5,6 +5,25 @@ Newest phase first. "Removed" is always listed, even when empty.
 
 ---
 
+## Phase 7: typing exam switch and judging, data restore, v2.14.0 (12 Dec 2026)
+
+### Removed
+- Nothing. The typing ranking order changed (see Changed). The old ranking by net WPM is still shown as the "Net WPM" column.
+
+### Database (Talha approved)
+- Restored from ~/Documents/NTC_v2_data_backup_2026-12-12: 26 events (6 hidden), 31 schedule_slots, 6 typing_passages. Nothing else.
+- supabase/v2-13-typing-switch-judging.sql applied: new site_config columns typing_exam_open (off), typing_min_accuracy (85), typing_error_penalty (1); new typing_attempts columns errors, backspaces, tab_switches, paste_attempts, resumes; new functions typing_ranked, admin_typing_settings; typing_exam_submit now takes an optional p_signals.
+
+### Added
+- Typing exam open switch with admin test while closed; registered-only when open.
+- Judging: mistakes, score with penalty, minimum accuracy, cheating signals, Flagged count.
+
+### Changed
+- Typing rankings: ranked by score (after mistakes) and minimum accuracy, instead of net WPM only. Columns: Rank, Participant, Score, Net WPM, Accuracy, Mistakes, Signals, Report, Action. Raw WPM moved into the report.
+- Before: anyone signed in could take the exam at any time. Now: closed until switched on, then registered participants only.
+
+---
+
 ## Phase 6: bugs from Talha + final check, v2.13.0 (12 Dec 2026)
 
 ### Removed

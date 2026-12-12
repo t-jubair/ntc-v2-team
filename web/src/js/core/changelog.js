@@ -1,6 +1,7 @@
 /* One version history for the whole project: the public footer, "What's new" and the admin panel all read this.
    Add a new entry at the TOP for every release: [version, date, [changes], time (Dhaka, optional)]. */
 const CHANGELOG=[
+ ["2.14.0","12 Dec 2026",["Fast Typing Exam: stays closed until an organiser switches it on; admins can test it before","Fast Typing Exam: only people registered for Speed Typing can take it","Fast Typing Exam: mistakes now lower the score, and very low accuracy is not ranked","Registration works again: the competition list is back"],"7:37 PM"],
  ["2.13.0","12 Dec 2026",["Admin: clicking a menu section opens its first page, at the top","Cyber Pass: the page recognises when you are signed in","Register: waits for sign-in to load instead of asking you to log in again","Clearer message when a segment is not set up yet"],"5:39 PM"],
  ["2.12.0","12 Dec 2026",["Admin: \"Hold to…\" buttons now really need a press-and-hold (before, one click was enough)","Admin: \"Are you sure?\" before moving to Trash, rejecting or revoking, bulk approve/reject, imports, school-name changes, refunds, group messages, turning off accounts, giving Super Admin, turning on maintenance and closing registration","Admin: empty tables explain what will appear there, with a shortcut button where useful","Admin: an empty search now says \"Nothing matches\" instead of looking like there is no data"],"4:08 PM"],
  ["2.11.0","12 Dec 2026",["Admin: 12 more pages redesigned inside: forms in labelled cards, two-column layouts, clear empty-page guidance","Admin: Audit log shows what changed (before → after) instead of raw code, with the full data one click away","Admin: role names in plain words (e.g. Finance Admin) and Active/Off tags on accounts","Admin: Notifications shows who will receive the message before you send","Admin: Security has a clear danger card explaining what signing everyone out does"],"3:56 PM"],
@@ -21,6 +22,27 @@ window.NTC_VERSION={version:SITE_VERSION,updated:SITE_UPDATED,time:CHANGELOG[0][
 /* Detailed notes for the organising team, shown in the admin "What's new" window (System side).
    Same versions as CHANGELOG above, explained in full: what changed, where to find it, and why. */
 const TEAM_NOTES={
+ "2.14.0":{
+  "Fast Typing Exam: open switch":[
+   "New switch in Admin → Competitions → Typing rankings → \"Exam switch and judging\": \"Exam open to participants\". It is OFF now.",
+   "While OFF: participants see \"The exam is not open yet\". Admins (accounts in the admin list) can still take it as an admin test, with a yellow \"Admin test\" note on the page.",
+   "While ON: only people registered for Speed Typing can take it. Others see \"Register for Speed Typing first\" with a button.",
+   "Turn it ON when the competition starts. Opening asks \"Are you sure?\" first. Anyone already in the middle of the exam can still finish if it is switched off.",
+   "Admin test attempts are marked \"Admin test\" in the rankings. Reset them with Reset attempt before the real competition."
+  ],
+  "Fast Typing Exam: judging":[
+   "Mistakes: every wrong character counts as a mistake and is shown per person.",
+   "Score = (characters typed ÷ 5 − penalty × mistakes) ÷ minutes. Penalty 1 (default) is the standard net WPM. Admins can change the penalty.",
+   "Minimum accuracy (default 85%): results below it are listed as \"Below 85%\" but not ranked. Admins can change it.",
+   "Ranking: highest score, then accuracy, then raw speed, then who submitted first. Changing the penalty or minimum re-ranks everyone at once.",
+   "Cheating signals for judges, next to each result: times the person left the page, paste attempts, page reloads, and backspaces. Anything suspicious is highlighted in yellow, and a \"Flagged\" count is at the top.",
+   "Participants see the same rules on the exam page, and their result shows score, mistakes and whether it is ranked."
+  ],
+  "Registration":[
+   "The competition list (26 segments, 6 of them hidden), the 3-day schedule (31 slots) and the 6 typing passages were copied back from the 12 Dec backup with Talha's OK. They had been cleared by the full data wipe, which is why Register showed an error. No users, registrations or payments were restored.",
+   "Checked up to the final \"Slide to confirm\" step without registering: solo paid (CP, Rubik's Cube, Startup Pitch, Prompt Challenge), teams (LFR, MLBB team of 5), free (Project Display, Speed Typing), uploads (AI Video asks for the file). Quizzes go through Cyber Pass."
+  ]
+ },
  "2.13.0":{
   "Fixes":[
    "Admin menu: clicking a section (Payments, Competitions, Applications…) now always opens its FIRST page, at the top. Before, it reopened whichever tab you used last, so it looked like it started \"from the middle\".",
@@ -29,8 +51,8 @@ const TEAM_NOTES={
    "Register: when a segment is missing from the database, you now get a clear message (\"This segment is not set up in the database yet…\") instead of a technical error.",
    "Events page: the \"Register · admin test\" button's hover text showed raw code instead of the opening date. Fixed."
   ],
-  "Found, waiting for Talha's OK":[
-   "The v2 database currently has NO segments, schedule or typing passages. They were cleared in the 12 Dec full data wipe. That is why registration fails and Admin → Segment setup says \"No segments yet\". A restore of exactly what the backup held (26 segments incl. 6 hidden, 31 schedule slots, 6 typing passages; no participant data) is ready and runs as soon as Talha says yes."
+  "Found":[
+   "The v2 database had NO segments, schedule or typing passages (cleared in the 12 Dec full data wipe), so registration failed. Restored in 2.14.0."
   ],
   "Checked":[
    "All 27 admin pages and all public pages open with zero errors.",

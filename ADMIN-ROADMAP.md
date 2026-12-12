@@ -3,7 +3,7 @@
 Read this file first. Follow it phase by phase. After each phase: tick items, fill in "Done notes", update "Current state".
 
 ## Current state
-- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). 4B and 5 done (v2.12.0). Phase 6 done (v2.13.0) except 6.B, which waits for Talha's yes to restore segments/schedule/typing passages to the v2 database
+- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). 4B and 5 done (v2.12.0). Phase 7 done (v2.14.0). Next: waiting for Talha's next request
 - **Version:** one shared history in `web/src/js/core/changelog.js` (public footer, What's new, admin sidebar and sign-in). Add a new entry at the top for every release, and bump `VERSION` in `web/sw.js` to match.
 - **Change log:** every added / changed / removed item is listed in `ADMIN-CHANGES.md` (Talha asked for this). Update it every phase.
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
@@ -101,10 +101,16 @@ Rule: same inventory check as Phase 4 (no button/field lost), notes in ADMIN-CHA
 - [x] 5.2 Every empty table/page: short friendly message + main action button
 - Done: new `web/src/js/admin/admin-safety.js` (loaded by admin.html). Found and fixed: hold-to-confirm code was never loaded in the admin, so the 3 "Hold to…" buttons fired on one click. Tested on copies of buttons (no handlers) and with form submit swapped for a logger, so nothing was sent to the database. 27 pages, 0 errors; 500px no overflow.
 
-## Phase 6: Bugs from Talha + phone pass and final check ✅ except 6.B (12 Dec, v2.13.0)
+## Phase 7: Fast Typing Exam switch + judging ✅ (12 Dec, v2.14.0)
+- [x] 7.1 Switch "Exam open to participants" (Admin → Competitions → Typing rankings). Off = admin test only; on = registered for Speed Typing only
+- [x] 7.2 Judging (Talha chose): mistakes + score penalty + minimum accuracy; cheating signals (left page, pastes, reloads, backspaces)
+- [x] 7.3 Talha did NOT choose: judge Verified/Disqualified review, rankings by class group. Do not add unless asked
+- [x] 7.4 SQL: supabase/v2-13-typing-switch-judging.sql (applied)
+
+## Phase 6: Bugs from Talha + phone pass and final check ✅ (12 Dec, v2.13.0 + v2.14.0)
 Talha's report (12 Dec): admin test registration shows an error; Cyber Pass page says "Log in or create account" while logged in; admin menu click opens the page scrolled to the middle. Wants every command and logic working, and a detailed What's new so the team sees every update. Do NOT bring in the team's later ntc-testing commits (fix 5.4/5.6/5.7).
 - [x] 6.A Admin menu/tab click: page starts at the top. Cause: Phase 2 "remember last tab" made a section click reopen the last-used (middle) tab. Now a section click opens its first tab; window + workspace scrolled to top on tab change
-- [ ] 6.B Admin early-test registration. ROOT CAUSE: the v2 database has 0 segments (also 0 schedule slots, 0 typing passages), cleared by the 12 Dec full data wipe; `.single()` on events then errors. Code fixed (clear message, maybeSingle). WAITING FOR TALHA'S YES to run scratchpad restore_setup.sql (26 events, 31 schedule_slots, 6 typing_passages from ~/Documents/NTC_v2_data_backup_2026-12-12/all-data.json; the CLI refuses DB writes without the user). After restore: test solo/team/upload/quiz up to the final step
+- [x] 6.B Admin early-test registration: segments/schedule/typing passages restored with Talha's OK; every type checked up to the final step (not registered)
 - [x] 6.C Cyber Pass: hero button was hard-coded "Create account / Log in"; now follows sign-in ("Buy your Cyber Pass" → form). State box waits for authReady, uses the loaded session, refills after router redraws and on auth change
 - [x] 6.D register() waited on nothing: now waits for authReady + getSession before saying "log in". Profile already waits; typing exam uses getSession (OK, Start enabled for Talha; not pressed). Also fixed raw code in the "Register · admin test" hover text (pages.js)
 - [x] 6.1 Public pages at 390 px (built-in browser) and admin at 500 px (Chrome minimum): no sideways scroll
