@@ -121,7 +121,7 @@
       const dot = h("button", { type: "button", className: "reels-dot", ariaLabel: `Go to reel ${i + 1}` });
       dot.onclick = () => goTo(i);
       dots.append(dot);
-      card.addEventListener("click", () => { if (moved) return; if (i === active) toggle(); else goTo(i); });
+      card.addEventListener("click", () => { if (moved) return; if (i === active) toggleSound(); else goTo(i); });
       return card;
     });
     stage.append(...cards);
@@ -220,11 +220,7 @@
           onAutoplayBlocked: () => { unlocked = false; showSoundState(); applySound(i); cmd(i, "playVideo"); },
           onStateChange: e => {
             if (e.data === 0) { try { entry.player.seekTo(0, true); if (i === active && visible && !userPaused) entry.player.playVideo(); } catch {} return; }
-            if (e.data === 1 && i === active && !card.classList.contains("is-live")) {
-              clearTimeout(entry.t);
-              entry.t = setTimeout(() => { if (i === active) card.classList.add("is-live"); }, entry.shown ? 1800 : 4200);
-              entry.shown = true;
-            }
+            if (e.data === 1 && i === active && visible) { clearTimeout(entry.t); entry.t = setTimeout(() => { if (i === active && visible) card.classList.add("is-live"); }, 150); }
             if (e.data === 1) { card.classList.add("is-playing"); card.classList.remove("is-paused"); if (i !== active || !visible) cmd(i, "pauseVideo"); }
             else if (e.data === 2) { card.classList.remove("is-playing"); if (i === active && userPaused) card.classList.add("is-paused"); }
           }
@@ -250,16 +246,21 @@
       prune();
     }
 
-    function toggle() {
-      const card = cards[active];
-      if (!players.has(active)) { userPaused = false; create(active); return; }
-      if (card.classList.contains("is-playing")) { userPaused = true; cmd(active, "pauseVideo"); card.classList.add("is-paused"); }
-      else { userPaused = false; card.classList.remove("is-paused"); play(active); }
+    // Sound on/off only; the video keeps playing.
+    function toggleSound() {
+      if (!unlocked) { unlocked = true; soundOn = true; }
+      else soundOn = !soundOn;
+      showSoundState(); applySound(active);
+      const card = cards[active], st = card.querySelector(".reel-state");
+      st.replaceChildren(svg(soundOn ? ICON.sound : ICON.muted)); st.classList.add("snd");
+      card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash");
+      clearTimeout(card._f); card._f = setTimeout(() => card.classList.remove("flash"), 750);
+      if (visible && !card.classList.contains("is-playing")) settle();
     }
 
     // First real interaction anywhere on the page lets the browser play sound.
     const unlock = e => {
-      if (unlocked || sound.contains(e.target)) return;
+      if (unlocked || sound.contains(e.target) || cards[active].contains(e.target)) return;
       unlocked = true; showSoundState();
       if (soundOn) { applySound(active); if (visible && !userPaused) cmd(active, "playVideo"); }
     };
@@ -269,16 +270,11 @@
     // Controls ------------------------------------------------------------
     prev.onclick = () => nudge(-1);
     next.onclick = () => nudge(1);
-    sound.onclick = () => {
-      if (!unlocked) { unlocked = true; soundOn = true; }
-      else soundOn = !soundOn;
-      showSoundState(); applySound(active);
-      if (soundOn && visible && !cards[active].classList.contains("is-playing")) { userPaused = false; settle(); }
-    };
+    sound.onclick = toggleSound;
     stage.addEventListener("keydown", e => {
       if (e.key === "ArrowRight") { e.preventDefault(); nudge(1); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); nudge(-1); }
-      else if ((e.key === " " || e.key === "Enter") && e.target === stage) { e.preventDefault(); toggle(); }
+      else if ((e.key === " " || e.key === "Enter" || e.key === "m") && e.target === stage) { e.preventDefault(); toggleSound(); }
     });
 
     // Swipe / drag (touch and mouse). Vertical page scrolling stays native.
@@ -323,19 +319,33 @@
       clearTimeout(wheelT); wheelT = setTimeout(() => animateTo(Math.round(pos), 300), 120);
     }, { passive: false });
 
+    function hideAll() {
+      players.forEach((p, i) => { clearTimeout(p.t); cmd(i, "pauseVideo"); });
+      cards.forEach(c => c.classList.remove("is-live", "is-playing"));
+    }
+    // Plays only while the reels are properly on screen; the moment they leave, video and sound stop.
     const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting && e.intersectionRatio >= 0.3 && !document.hidden;
-      if (visible) loadApi().then(() => settle()).catch(() => {});
-      else players.forEach((p, i) => cmd(i, "pauseVideo"));
-    }, { threshold: [0, 0.3, 0.6] });
-    io.observe(root);
-    const onVis = () => { if (document.hidden) cmd(active, "pauseVideo"); else if (visible) settle(); };
+      const now = e.isIntersecting && e.intersectionRatio >= 0.55 && !document.hidden;
+      if (now === visible) return;
+      visible = now;
+      if (visible) loadApi().then(() => { if (visible) settle(); }).catch(() => {});
+      else hideAll();
+    }, { threshold: [0, 0.25, 0.55, 0.8, 1] });
+    io.observe(stage);
+    // Get the middle player ready just before the visitor reaches the teaser, so it starts instantly.
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      near.disconnect();
+      loadApi().then(() => { if (!players.has(active)) create(active); }).catch(() => {});
+    }, { rootMargin: "900px 0px" });
+    near.observe(stage);
+    const onVis = () => { if (document.hidden) hideAll(); else if (visible) settle(); };
     document.addEventListener("visibilitychange", onVis);
     addEventListener("resize", render);
     // The page can be re-rendered (new settings, sign-in): when this carousel leaves the page, release everything.
     const gone = new MutationObserver(() => {
       if (root.isConnected) return;
-      gone.disconnect(); io.disconnect(); cancelAnimationFrame(anim);
+      gone.disconnect(); io.disconnect(); near.disconnect(); cancelAnimationFrame(anim);
       UNLOCK.forEach(t => document.removeEventListener(t, unlock, { capture: true }));
       document.removeEventListener("visibilitychange", onVis); removeEventListener("resize", render);
       players.forEach(p => { clearTimeout(p.t); try { p.player.destroy(); } catch {} }); players.clear();
