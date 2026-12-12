@@ -236,3 +236,59 @@ dialog.loader-dialog::backdrop{background:#000;-webkit-backdrop-filter:none;back
  .section-heading.dash-head{align-items:center}
 }
 @media(prefers-reduced-motion:reduce){.dash-q,.dash-act,.stat-link,.dash-arrow{transition:none}.dash-q:hover,.dash-act:hover,.stat-link:hover{transform:none}}
+
+/* ---------- Phase 4: page design system ---------- */
+/* 4.1 one heading style on every page: title + short line on the left, actions on the right */
+.admin-content .section-heading{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-columns:max-content;grid-auto-flow:column;align-items:center;column-gap:10px;row-gap:3px;margin:2px 0 4px}
+.admin-content .section-heading>*{grid-row:1/span 2}
+.admin-content .section-heading>div:first-child,.admin-content .section-heading>h2,.admin-content .section-heading>p{grid-column:1;grid-row:auto}
+.admin-content .section-heading h2{margin:0;font-size:19px;line-height:1.25;letter-spacing:-.01em}
+.admin-content .section-heading p{margin:3px 0 0;color:var(--m);font-size:13px;line-height:1.5;max-width:70ch}
+.admin-content .section-heading>h2+p{margin-top:0}
+.section-heading.dash-head{margin:22px 0 4px}
+@media(max-width:700px){
+ .admin-content .section-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+ .admin-content .section-heading>div:first-child,.admin-content .section-heading>h2,.admin-content .section-heading>p{flex:1 1 100%}
+}
+/* consistent cards and tables */
+.admin-content .table-wrap{border-radius:16px}
+.admin-content .btn{min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.admin-content .btn.sm{min-height:30px}
+.admin-content .btn:disabled{opacity:.55;cursor:not-allowed}
+.admin-content .btn:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+/* 4.3 Page content: kind pills under the heading */
+.cms-kinds{margin:2px 0 4px}
+.cms-form-host:empty{display:none}
+.cms-form-host{scroll-margin-top:90px}
+/* 4.2 Site controls in sections */
+.site-config-form.site-v4{background:none;border:0;padding:0;backdrop-filter:none;display:grid;gap:14px}
+.site-jump{display:flex;flex-wrap:wrap;gap:6px;padding:2px 0}
+.site-jump::-webkit-scrollbar{display:none}
+.site-jump a{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--l);color:var(--m);font-size:12.5px;text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s}
+.site-jump a:hover,.site-jump a:focus-visible{color:var(--t);border-color:rgba(57,255,20,.5);outline:0}
+.site-sec{background:var(--s);border:1px solid var(--l);border-radius:18px;padding:18px;display:grid;gap:14px;scroll-margin-top:60px}
+.site-sec header h3{margin:0;font-size:16px}
+.site-sec header p{margin:3px 0 0;color:var(--m);font-size:13px}
+.site-sec .switch-grid{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:10px}
+.site-sec .switch-card{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.02);cursor:pointer}
+.site-sec .switch-card input{flex:none;margin-top:1px}
+.sw-text{display:grid;gap:2px}.sw-text>span{font-weight:600;font-size:13.5px}.sw-text small{color:var(--m);font-size:12px;line-height:1.4}
+.site-sec .switch-card:has(input:checked){border-color:rgba(57,255,20,.35)}
+.site-sec .danger-switch:has(input:checked){border-color:rgba(255,190,70,.55);background:rgba(255,190,70,.06)}
+.site-sec .field-grid{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}
+.site-sec .field-grid .span-2{grid-column:1/-1}
+.warn-notice{border-color:rgba(255,190,70,.5);background:rgba(255,190,70,.08);color:#ffd99a}
+.save-bar{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 16px;margin-top:4px;border:1px solid var(--l);border-radius:16px;background:rgba(8,12,9,.94);backdrop-filter:blur(14px);box-shadow:0 -10px 30px rgba(0,0,0,.45);transition:border-color .2s}
+.save-bar .save-state{font-size:13px;color:var(--m);display:inline-flex;align-items:center;gap:8px}
+.save-bar .save-state::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 8px rgba(57,255,20,.6)}
+.save-bar.dirty{border-color:rgba(255,190,70,.55)}
+.save-bar.dirty .save-state{color:#ffd99a}.save-bar.dirty .save-state::before{background:#ffbe46;box-shadow:0 0 8px rgba(255,190,70,.6)}
+.save-bar .save-note{margin:0;font-size:13px;color:var(--m);flex:1 1 200px}
+.save-bar .save-actions{display:flex;gap:8px;margin-left:auto}
+@media(max-width:560px){.save-bar .save-actions{width:100%}.save-bar .save-actions .btn{flex:1}}
+/* 4.5 freshness label */
+.top-status.stale{color:#ffd99a;border-color:rgba(255,190,70,.45)}
+@media(prefers-reduced-motion:reduce){.site-jump a,.save-bar{transition:none}}
+/* 4.4 form buttons keep their natural size (some stretched full width before) */
+.admin-content :is(.cms-form,.admin-account-form,.dialog-form)>.btn,.admin-content :is(.cms-form,.admin-account-form)>button{justify-self:start;align-self:flex-start;width:auto;min-width:160px}
+@media(max-width:560px){.admin-content :is(.cms-form,.admin-account-form)>.btn,.admin-content :is(.cms-form,.admin-account-form)>button{width:100%;justify-self:stretch;align-self:stretch}}

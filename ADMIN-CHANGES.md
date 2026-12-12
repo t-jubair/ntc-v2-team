@@ -1,0 +1,106 @@
+# Admin panel: what was added, changed and removed
+
+Plain list of every visible change to the admin panel, phase by phase, so nothing disappears without a record.
+Newest phase first. "Removed" is always listed, even when empty.
+
+---
+
+## Phase 4: page design system (12 Dec 2026)
+
+**Checked:** before starting, every button, switch and field on all 27 admin pages was recorded. After the changes the same check was run again:
+nothing is missing on any page. The only extra control is the new "Discard changes" button on Site controls.
+
+### Removed
+- Nothing.
+- The top-bar label "Live data" was **replaced** (not removed) by "Updated just now / Updated x min ago" (see Changed).
+
+### Added
+- **Site controls:** short explanation under every switch (for example "Visitors only see the 'We'll be back soon' page").
+- **Site controls:** shortcut chips at the top to jump to each section.
+- **Site controls:** a save bar that stays at the bottom of the screen. It says "All changes saved" or "Unsaved changes".
+- **Site controls:** a new **Discard changes** button (appears only when something has been changed).
+- **Site controls:** an orange warning at the top when Maintenance mode is switched on.
+- **Page content:** a page heading ("Public website content") with a short line that changes per type (Schedule, Sponsors, FAQs, Notices & downloads, Segment details, Team/contact/venue).
+- **Page content:** opening Add item or Edit now scrolls the form into view.
+- **Short description lines** under the headings of five pages that had none: Judging, Walk-in roster, Support inbox, Trash, Bulk tools.
+- **Top bar:** the freshness label turns orange after 10 minutes, as a hint to press Refresh. Hovering shows the exact load time.
+
+### Changed
+- **Site controls** are grouped into five sections. All 13 switches and 12 fields are still there, with the same names, so saving works exactly as before:
+  - *Registration & dates:* Master registrations open, Volunteer applications open, Campus Ambassador applications open, "Notify me" sign-ups open, Registration opens, Registration deadline, Event start, Event end.
+  - *What the public sees:* Public results visible, Show schedule page, Show sponsors section, Show FAQs, Show gallery, Show notices, Show certificate verification, Homepage teaser link.
+  - *Announcement:* Announcement banner enabled, Announcement text, Announcement link URL.
+  - *Maintenance:* Maintenance mode, Maintenance message.
+  - *Payment details:* bKash number, Nagad number, Rocket number, Payment instructions.
+- **One heading style on every page:** title and short line on the left, the page's buttons on the right (they stack on phones). Before, some pages put the line next to the title and some buttons sat below.
+- **Page content:** "Add item" / "Edit team/footer details" moved from its own row to the right of the heading.
+- **Payment queue:** the heading now comes first and the revenue cards sit under it (they were above the heading).
+- **Top bar:** "Live data" → "Updated just now", then "Updated 3 min ago", and so on. Refresh is unchanged.
+- **Form buttons** no longer stretch the full width on laptops (for example "Save validated rows" on Bulk tools). On phones they are still full width.
+- **Page titles** in the top bar now match the menu names:
+  - Segments and results → Marks and results
+  - Event setup → Segment setup
+  - Global site controls → Site switches and dates
+  - Public website content → Page content
+  - Fast Typing Rankings → Fast typing rankings
+  - Certificate manager → Certificates
+  - Cyber Pass management → Cyber Pass
+  - Participant controls and teams → Teams, suspensions and bans
+
+### Fixed (bug that existed before Phase 4)
+- **Page content: Add item, Edit and the Team/contact/venue form did not open at all** (a script error). Now all six content types open their form with every field. Saving logic was not touched.
+
+---
+
+## Phase 3: dashboard (12 Dec 2026)
+
+### Removed
+- The decorative "6 DIGIT PARTICIPANT ID" chip on the welcome card (it was not a button and did nothing). Its place is taken by the event countdown.
+
+### Added
+- Greeting in Dhaka time ("Good afternoon").
+- Status chips: registration, volunteer applications, CA applications, results, and a warning when maintenance is on. They open Site switches.
+- Countdown to the event ("54 days to go"; "Live" during, "Done" after).
+- "Needs attention": payments to verify, volunteer applications, CA applications, open support tickets.
+- "Quick actions": check-in desk, add segment, site switches, send notification, walk-in roster.
+- Friendly "No registrations yet" box instead of an empty table.
+
+### Changed
+- "Open Gate Pass QR Scanner" button moved from the welcome card into Quick actions ("Open gate pass scanner").
+- The six number cards: same numbers, now 3 per row and clickable.
+- "View participants" lined up on the right of its heading.
+
+---
+
+## Phase 2B: sign-in page (12 Dec 2026)
+
+### Removed
+- Nothing. Both sign-in methods (NTC account and organizer username/password) kept.
+
+### Added
+- Brand panel (logo, dates, venue, club logos), Show/Hide password, Caps Lock warning, "Back to the public site" link.
+
+---
+
+## Phase 2: menu (12 Dec 2026)
+
+### Removed
+- Nothing. All 24 old menu pages still exist.
+
+### Changed
+- 24 menu items grouped into 9 sections with tabs along the top of each page.
+- Payments split into tabs: Payment queue, Promo codes, Refunds, Cyber Pass.
+- Install app and Lock panel moved into the account menu at the bottom of the sidebar.
+
+### Added
+- Waiting-count badges, page search, remembers the last tab per section.
+
+---
+
+## Phase 1: bug fixes (12 Dec 2026)
+
+### Removed
+- Nothing.
+
+### Fixed
+- Duplicates page error, Overview participant count, Cyber Pass heading price, empty-state boxes, phone tables.

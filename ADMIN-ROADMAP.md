@@ -3,7 +3,8 @@
 Read this file first. Follow it phase by phase. After each phase: tick items, fill in "Done notes", update "Current state".
 
 ## Current state
-- **Phase:** 2, 2B, T and 3 done. Next: Phase 4 (page design system)
+- **Phase:** 2, 2B, T, 3 and 4 done. Next: Phase 5 (safety and empty states)
+- **Change log:** every added / changed / removed item is listed in `ADMIN-CHANGES.md` (Talha asked for this). Update it every phase.
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
 - **Last deployed commit:** 48edde8 (Phase 3)
 
@@ -71,11 +72,11 @@ Playlist: https://youtube.com/playlist?list=PLAwq-0tI4Axs ("SCPSC NTC 1.0", 3 vi
 - [x] 3.3 Heading + "View participants" button aligned
 
 ## Phase 4: Page design system
-- [ ] 4.1 One page header style (title, short line, actions on the right) on every page/tab
-- [ ] 4.2 Site controls split into sections: Registration & dates · What the public sees · Announcement · Maintenance · Payment details; sticky Save bar
-- [ ] 4.3 Website CMS: proper heading; "Add item" on the right, not wrapping
-- [ ] 4.4 Same buttons, spacing, cards and tables everywhere; consistent names ("Typing rankings", no "desk/manager" mix)
-- [ ] 4.5 Top bar: "Live data" becomes a real "Updated x min ago" with Refresh
+- [x] 4.1 One page header style (title, short line, actions on the right) on every page/tab
+- [x] 4.2 Site controls split into sections: Registration & dates · What the public sees · Announcement · Maintenance · Payment details; sticky Save bar
+- [x] 4.3 Website CMS: proper heading; "Add item" on the right, not wrapping
+- [x] 4.4 Same buttons, spacing, cards and tables everywhere; consistent names ("Typing rankings", no "desk/manager" mix)
+- [x] 4.5 Top bar: "Live data" becomes a real "Updated x min ago" with Refresh
 
 ## Phase 5: Safety and empty states
 - [ ] 5.1 "Are you sure?" on reject, revoke, delete, ban, bulk actions
@@ -93,6 +94,7 @@ Playlist: https://youtube.com/playlist?list=PLAwq-0tI4Axs ("SCPSC NTC 1.0", 3 vi
 
 ## Done notes
 (newest first)
+- 12 Dec, Phase 4 (details in ADMIN-CHANGES.md): Site controls in 5 sections + sticky save bar + Discard + maintenance warning (same 13 switches / 12 fields / names); one shared `.section-heading` style for all pages (admin.css "Phase 4" block); headings/lines added to Page content + 5 pages; Payment queue heading first; "Live data" → "Updated x min ago" (`freshness()` + `loadedAt` in adminops.js); top-bar titles match menu names; form buttons natural width. Fixed old bug: Page content Add item / Edit / Team form crashed (admin-cms.js `E()` assigned `dataset`). Verified with a before/after inventory of all 27 pages: no button or field lost; only "Discard changes" added; 0 errors; 1440 + 500 px.
 - 12 Dec, Phase 3 (dashboard, `overview()` in adminops.js + "Phase 3: Dashboard" block in admin.css): welcome card keeps "LIVE OPERATIONS" + text, adds a Dhaka-time greeting and live status chips (registration / volunteer apps / CA apps / results, plus a warning chip when maintenance is on; chips open Site switches). The decorative "6 DIGIT PARTICIPANT ID" chip is replaced by a countdown to the event (from site_config.event_start/event_end, falls back to 4–6 Feb 2027; shows "Live" during, "Done" after). New "Needs attention": payments to verify, volunteer apps, CA apps, open support tickets (green when something waits, "All clear" otherwise; click opens the page). New "Quick actions": gate pass scanner (the old welcome button, kept), check-in desk, add segment (opens the Create segment form), site switches, send notification, walk-in roster. Same 6 numbers kept, now 3 per row and clickable. Recent registrations: heading left, "View participants" right; friendly empty state. Everything is filtered by the admin's role (only pages they can open). Tested: all 18 dashboard buttons open the right page/form, Refresh, 0 console errors, 1440 + 500 px, no sideways scroll.
 - 12 Dec, Phase T round 3 (Talha: "video still, only sound; button should stop sound not pause; play only when on screen"): cover image now fades to the video ~0.15 s after it really starts (was ~4 s, so people heard sound over a still picture). Tapping the middle reel or the button = sound on/off only (a mute/sound icon flashes on the reel); the video never pauses on tap. Plays only while at least ~55% of the reels are on screen; scroll away = video and sound stop and the cover image returns; scroll back = carries on. Middle player is prepared ~900 px before the section so it starts quickly.
 - 12 Dec, Phase T round 2 (Talha: "always a video left, middle and right; autoplay with sound"): reels rebuilt as an endless ring (no scroll-snap track; cards placed by transform around a centre). Starts on the middle video of the playlist; always neighbours on both sides; next after the last wraps to the first. Swipe/drag (1 swipe = 1 reel), arrows, dots, keys, trackpad sideways scroll. Sound is ON by default: plays with sound once the visitor has touched the page anywhere; before that browsers only allow muted autoplay, so the button shows "Tap for sound" (pulsing) and the first tap anywhere turns sound on. Also fixed in core/router.js: a same-page re-render (fresh settings / sign-in arriving after load) no longer throws the visitor back to the top; real navigation still starts at the top.
