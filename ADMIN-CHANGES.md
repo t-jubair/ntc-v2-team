@@ -13,6 +13,8 @@ Newest phase first. "Removed" is always listed, even when empty.
 ### Added
 - supabase/functions/support-send: SMSQ sending (POST https://api.smsq.global/api/v2/SendSMS, numbers sent as 8801XXXXXXXXX, Bangla/emoji sent as Unicode). Secrets SMSQ_API_KEY, SMSQ_CLIENT_ID and SMSQ_SENDER_ID are saved; SMS sending is live (test SMS to Talha accepted).
 
+- Brevo connected: secrets BREVO_API_KEY, BREVO_SENDER_EMAIL / BREVO_REPLY_TO (scpscntc@gmail.com for now), BREVO_SENDER_NAME. Email sending is live (test email to Talha arrived in the inbox).
+
 ### Removed
 - Nothing.
 

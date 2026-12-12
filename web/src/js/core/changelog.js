@@ -1,7 +1,7 @@
 /* One version history for the whole project: the public footer, "What's new" and the admin panel all read this.
    Add a new entry at the TOP for every release: [version, date, [changes], time (Dhaka, optional)]. */
 const CHANGELOG=[
- ["2.16.1","12 Dec 2026",["Home page venue card: Map, Satellite and Area views, a live carnival countdown, dates, start time, entry, help line, directions and copy address","Admin: SMS replies from the Support inbox now send through SMSQ"],"8:16 PM"],
+ ["2.16.1","12 Dec 2026",["Home page venue card: Map, Satellite and Area views, a live carnival countdown, dates, start time, entry, help line, directions and copy address","Admin: Support inbox replies now send by email (Brevo) and SMS (SMSQ)"],"8:16 PM"],
  ["2.16.0","12 Dec 2026",["Message the team from the home page or the Contact page: name, phone, email, topic and your question","Home page: the map and the message box sit side by side","New FAQ page under More with 25 answers and a search; the home page keeps the 6 most asked questions in a new design","Admin: new Support inbox to read messages and reply by email or SMS"],"7:58 PM"],
  ["2.15.0","12 Dec 2026",["Fast Typing Exam: mistakes are checked word by word, like standard typing tests, so one slip costs only that word","Fast Typing Exam: finishing the passage early ends the exam and uses your real time, so fast typists are not held back"],"7:43 PM"],
  ["2.14.0","12 Dec 2026",["Fast Typing Exam: stays closed until an organiser switches it on; admins can test it before","Fast Typing Exam: only people registered for Speed Typing can take it","Fast Typing Exam: mistakes now lower the score, and very low accuracy is not ranked","Registration works again: the competition list is back"],"7:37 PM"],
@@ -35,7 +35,7 @@ const TEAM_NOTES={
   ],
   "Support replies":[
    "SMS replies now send for real through SMSQ from the Support inbox (sender 8809617632318). A test SMS to Talha's number was accepted on 12 Dec. Keep the SMSQ balance topped up (about ৳0.30 per SMS).",
-   "Email replies through Brevo switch on once the Brevo API key is created (Brevo asks for a phone verification first)."
+   "Email replies now send for real through Brevo, from \"SCPSC National Tech Carnival\". When people reply to that email, it goes to scpscntc@gmail.com (this changes when the real domain is set up)."
   ]
  },
  "2.16.0":{

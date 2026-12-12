@@ -3,7 +3,7 @@
 Read this file first. Follow it phase by phase. After each phase: tick items, fill in "Done notes", update "Current state".
 
 ## Current state
-- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). 4B and 5 done (v2.12.0). Phase 8 done (v2.16.1). SMS replies (SMSQ) LIVE. Email replies (Brevo) wait for the API key (see "Email and SMS" below)
+- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). 4B and 5 done (v2.12.0). Phase 8 done (v2.16.1). SMS (SMSQ) and email (Brevo) replies both LIVE (see "Email and SMS" below)
 - **Version:** one shared history in `web/src/js/core/changelog.js` (public footer, What's new, admin sidebar and sign-in). Add a new entry at the top for every release, and bump `VERSION` in `web/sw.js` to match.
 - **Change log:** every added / changed / removed item is listed in `ADMIN-CHANGES.md` (Talha asked for this). Update it every phase.
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
@@ -30,7 +30,7 @@ Read this file first. Follow it phase by phase. After each phase: tick items, fi
 ## Email and SMS for support replies (read this before touching it)
 Status on 12 Dec 2026:
 - **SMS (SMSQ): LIVE.** Admin → Support inbox → open a message → SMS tab → "Send SMS" sends for real.
-- **Email (Brevo): NOT LIVE YET.** "Send email" offers "open my email app" until the Brevo key is saved.
+- **Email (Brevo): LIVE.** "Send email" sends for real. Test email to Talha arrived in the Gmail inbox (not spam) on 12 Dec 2026.
 
 How it works:
 - The website never holds any key. The admin page calls the server function `supabase/functions/support-send` (deployed on Supabase `irdffoyzzjhhbbgbyoqn`, `--no-verify-jwt`; the admin's token is checked inside the DB functions).
@@ -45,9 +45,17 @@ SMSQ (SMS):
 
 Brevo (email):
 - Account is signed in on the "SCPSC Tech Carnival" Chrome profile. Free plan: 300 emails a day.
-- Verified sender: scpscntc@gmail.com (name "SCPSC National Tech Carnival"). Brevo warns that a Gmail sender is "not recommended" (some mail may go to spam). Better later: authenticate the domain scpscntc.com in Brevo (Senders, domains → Domains, add the DNS records) and send from contact@scpscntc.com.
-- Key to create: Settings → SMTP & API → API keys → Generate: name "NTC v2 support replies", Restricted, only "Transactional email: All". Brevo asks for an SMS code to Talha's phone each time (Talha types it).
-- Then: `supabase secrets set --project-ref irdffoyzzjhhbbgbyoqn BREVO_API_KEY=… BREVO_SENDER_EMAIL=scpscntc@gmail.com BREVO_SENDER_NAME="NTC 1.0 · SCPSC"` (optional `BREVO_REPLY_TO`). No redeploy needed; secrets are read on each request.
+- Secrets: `BREVO_API_KEY` (key "NTC v2 support replies", Restricted: Transactional email only, created 12 Dec 2026), `BREVO_SENDER_EMAIL` = scpscntc@gmail.com, `BREVO_SENDER_NAME` = SCPSC National Tech Carnival, `BREVO_REPLY_TO` = scpscntc@gmail.com.
+- Talha's decision (12 Dec 2026): **for now, replies from people come to scpscntc@gmail.com.** Because Gmail addresses can't be sent from other services, Brevo shows the sender as "SCPSC National Tech Carnival <scpscntc@…brevosend.com>"; the reply-to makes "Reply" go to scpscntc@gmail.com. Check that inbox for answers.
+- Creating a new Brevo key asks for a code (SMS to Talha's phone, or email to scpscntc@gmail.com). Talha types it.
+- No redeploy is needed after changing secrets; they are read on each request.
+
+**Later, when the real domain is bought and the site moves to it (Talha's plan):**
+1. Brevo → Settings → Senders, domains → Domains → add the domain, then add the DNS records Brevo shows (DKIM, DMARC, Brevo code) at the domain provider. Wait for "Authenticated".
+2. Brevo → Senders → add the new sender (for example contact@<domain>) and verify it.
+3. `supabase secrets set --project-ref irdffoyzzjhhbbgbyoqn BREVO_SENDER_EMAIL=contact@<domain> BREVO_REPLY_TO=contact@<domain>` (or keep reply-to on Gmail if the team still reads that).
+4. Add the new site address to `EXTRA_ORIGINS` (support-send secret, comma separated) so the admin page on the new domain may call the function, then send one test reply.
+5. Update this section.
 - Brevo keys expire after 1 year (Dec 2027) **or after 90 days without use**. If email stops working, check the key in Brevo first.
 
 To change a key: create the new one, run `supabase secrets set …` with the same name, test, then delete the old key in the provider.
@@ -133,7 +141,7 @@ Rule: same inventory check as Phase 4 (no button/field lost), notes in ADMIN-CHA
 - [x] 8.2 Admin Support inbox: list + conversation window; reply by email / SMS; fallback to own email/SMS app or WhatsApp; replies saved; account Alerts
 - [x] 8.3 Server function support-send deployed (Brevo email ready to switch on; SMSQ adapter waits for API details)
 - [x] 8.4 FAQ page under More (25 Qs, 8 topics, search); home FAQ redesigned with 6 key questions
-- [ ] 8.5 Connect Brevo (key creation waits for Brevo phone verification by Talha; sender scpscntc@gmail.com is verified): `supabase secrets set --project-ref irdffoyzzjhhbbgbyoqn BREVO_API_KEY=… BREVO_SENDER_EMAIL=… BREVO_SENDER_NAME="NTC 1.0"` (Talha to share; sender must be verified in Brevo)
+- [x] 8.5 Brevo connected 12 Dec 2026 (secrets saved; test email arrived in inbox). Old instructions: `supabase secrets set --project-ref irdffoyzzjhhbbgbyoqn BREVO_API_KEY=… BREVO_SENDER_EMAIL=… BREVO_SENDER_NAME="NTC 1.0"` (Talha to share; sender must be verified in Brevo)
 - [x] 8.6a SMSQ sending written (api.smsq.global /api/v2/SendSMS) and SMSQ_API_KEY saved as a server secret
 - [x] 8.6b SMSQ_CLIENT_ID + SMSQ_SENDER_ID saved; test SMS to Talha's own number accepted (12 Dec 2026)
 - [x] 8.7 Home venue card: Map / Satellite / Area, live badge, facts, directions (v2.16.1)
