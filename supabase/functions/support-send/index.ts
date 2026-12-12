@@ -5,7 +5,8 @@
 // Secrets (set later, when Talha shares them):
 //   supabase secrets set --project-ref irdffoyzzjhhbbgbyoqn \
 //     BREVO_API_KEY=... BREVO_SENDER_EMAIL=... BREVO_SENDER_NAME="NTC 1.0" [BREVO_REPLY_TO=...]
-//   SMSQ: the API details are not known yet. Fill in sendSms() below and set its secrets.
+//   supabase secrets set --project-ref irdffoyzzjhhbbgbyoqn SMSQ_API_KEY=... SMSQ_CLIENT_ID=... [SMSQ_SENDER_ID=...]
+//   (SMSQ API: https://api.smsq.global/swagger — POST /api/v2/SendSMS with apiKey + clientId)
 // Until a service is set up, the function answers { configured:false } and the admin panel
 // offers to open the admin's own email / SMS app instead.
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -22,9 +23,7 @@ const cors = (origin: string | null) => ({
 });
 
 const brevoReady = () => !!(Deno.env.get("BREVO_API_KEY") && Deno.env.get("BREVO_SENDER_EMAIL"));
-const smsReady = () => !!(Deno.env.get("SMSQ_API_KEY") && Deno.env.get("SMSQ_API_URL") && SMS_ADAPTER_DONE);
-// Set to true once sendSms() is written for SMSQ's real API.
-const SMS_ADAPTER_DONE = false;
+const smsReady = () => !!(Deno.env.get("SMSQ_API_KEY") && Deno.env.get("SMSQ_CLIENT_ID"));
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 
@@ -50,12 +49,32 @@ ${text.split(/\n{2,}/).map((p) => `<p>${esc(p).replace(/\n/g, "<br>")}</p>`).joi
   if (!r.ok) throw new Error(`Brevo: ${r.status} ${(await r.text()).slice(0, 300)}`);
 }
 
-// deno-lint-ignore require-await
-async function sendSms(_to: string, _text: string) {
-  // TODO when Talha shares the SMSQ details: call SMSQ's API here with
-  // Deno.env.get("SMSQ_API_KEY"), Deno.env.get("SMSQ_API_URL") (and sender ID if needed),
-  // throw an Error on failure, then set SMS_ADAPTER_DONE = true.
-  throw new Error("SMSQ is not connected yet");
+// SMSQ (https://api.smsq.global/swagger): POST /api/v2/SendSMS, JSON body, errorCode 0 = accepted.
+async function sendSms(to: string, text: string) {
+  const digits = to.replace(/\D/g, "");
+  const number = /^01\d{9}$/.test(digits) ? "88" + digits : digits; // 01XXXXXXXXX -> 8801XXXXXXXXX
+  const unicode = /[^\x00-\x7F]/.test(text);
+  const body: Record<string, unknown> = {
+    apiKey: Deno.env.get("SMSQ_API_KEY"),
+    clientId: Deno.env.get("SMSQ_CLIENT_ID"),
+    mobileNumbers: number,
+    message: text,
+    is_Unicode: unicode,
+    is_Flash: false,
+  };
+  const sender = Deno.env.get("SMSQ_SENDER_ID");
+  if (sender) body.senderId = sender;
+  const r = await fetch("https://api.smsq.global/api/v2/SendSMS", {
+    method: "POST",
+    headers: { "content-type": "application/json", accept: "application/json" },
+    body: JSON.stringify(body),
+  });
+  const raw = await r.text();
+  let d: { errorCode?: number; errorDescription?: string; data?: unknown } = {};
+  try { d = JSON.parse(raw); } catch { /* not JSON */ }
+  if (!r.ok || (d.errorCode ?? -1) !== 0) {
+    throw new Error(`SMSQ: ${d.errorDescription || raw.slice(0, 300) || r.status}`);
+  }
 }
 
 Deno.serve(async (req) => {

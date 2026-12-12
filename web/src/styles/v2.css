@@ -1073,3 +1073,44 @@ dialog.ios-install .btn{width:100%}
 @media(max-width:620px){.faq-cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-4px;margin-right:-4px;padding:0 4px 4px}.faq-cats::-webkit-scrollbar{display:none}}
 .faq2-side .sec-lead{text-align:left}
 @media(max-width:900px){.faq2-side .sec-lead{text-align:center}}
+/* v2.16.1: home venue card */
+.reach-map.rx{display:flex;flex-direction:column;min-height:0;background:linear-gradient(180deg,rgba(10,20,12,.9),rgba(6,12,8,.95));border-color:rgba(57,255,20,.22);box-shadow:0 18px 50px -24px rgba(57,255,20,.25)}
+.rx-frame{position:relative;flex:1 1 auto;min-height:280px;overflow:hidden;background:#0b120d}
+.rx-frame::after{content:"";position:absolute;inset:auto 0 0;height:56px;background:linear-gradient(transparent,rgba(6,12,8,.85));pointer-events:none}
+.rx .mapbox iframe{transition:filter .35s ease}
+.rx[data-view=sat] .mapbox iframe{filter:saturate(.9) brightness(.9)}
+.rx-top{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.rx-top>*{pointer-events:auto}
+.rx-live{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(5,12,7,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);font:600 12px Sora,sans-serif;color:#eaf5ec}
+.rx-live i{width:8px;height:8px;border-radius:50%;background:var(--neon-c,#39ff14);box-shadow:0 0 0 0 rgba(57,255,20,.6);animation:rxPulse 2s infinite}
+.rx-live[data-state=over] i{background:#8a948c;animation:none}
+.rx-live[data-state=now] i{background:#ff5d5d;box-shadow:0 0 0 0 rgba(255,93,93,.6)}
+@keyframes rxPulse{70%{box-shadow:0 0 0 9px rgba(57,255,20,0)}100%{box-shadow:0 0 0 0 rgba(57,255,20,0)}}
+@media(prefers-reduced-motion:reduce){.rx-live i{animation:none}}
+.rx-views{display:inline-flex;padding:3px;border-radius:999px;background:rgba(5,12,7,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14)}
+.rx-views button{border:0;background:none;color:#c8d3ca;font:600 12px Sora,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:30px}
+.rx-views button.on{background:var(--neon-c,#39ff14);color:#041006}
+.rx-views button:focus-visible{outline:2px solid var(--neon-c,#39ff14);outline-offset:2px}
+.rx-info{flex:none;display:grid;gap:14px;padding:18px 20px 20px;border-top:1px solid rgba(255,255,255,.08)}
+.rx-head{display:flex;gap:12px;align-items:flex-start}
+.rx-ic{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(57,255,20,.12);border:1px solid rgba(57,255,20,.3);color:var(--neon-c,#39ff14)}
+.rx-ic svg{width:20px;height:20px}
+.rx-head small{display:block;color:var(--neon-c,#39ff14);font:600 11px Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.rx-head h3{margin:2px 0 3px;font:700 17px/1.3 Sora,sans-serif;text-align:left}
+.rx-head p{margin:0;color:#9fb0a3;font-size:13px;line-height:1.45}
+.rx-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.rx-fact{display:flex;gap:9px;align-items:flex-start;padding:10px 11px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);min-width:0}
+.rx-fact>i{flex:none;color:var(--neon-c,#39ff14);margin-top:1px}
+.rx-fact>div{min-width:0}
+.rx-fact dt{color:#8fa094;font-size:11px;margin:0}
+.rx-fact dd{margin:1px 0 0;font:600 13px/1.3 Sora,sans-serif;color:#eef6ef;overflow-wrap:anywhere}
+.rx-fact dd a{color:inherit;text-decoration:none}.rx-fact dd a:hover{color:var(--neon-c,#39ff14)}
+.rx-tip{margin:0;font-size:13px;color:#9fb0a3}.rx-tip a{color:var(--neon-c,#39ff14)}
+.rx-acts{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:1180px) and (min-width:901px){.rx-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.reach-map.rx{min-height:0}.rx-frame{flex:none;height:clamp(240px,56vw,400px);min-height:0}}
+@media(max-width:640px){.rx-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.rx-info{padding:16px}.rx-acts .btn{flex:1 1 auto;justify-content:center;text-align:center}}
+@media(max-width:380px){.rx-views button{padding:6px 9px}.rx-live{font-size:11px;padding:6px 10px}}
+.rx-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px) and (min-width:641px){.rx-facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.rx-frame{height:clamp(220px,min(56vw,62vh),400px)}}

@@ -106,8 +106,10 @@ Rule: same inventory check as Phase 4 (no button/field lost), notes in ADMIN-CHA
 - [x] 8.2 Admin Support inbox: list + conversation window; reply by email / SMS; fallback to own email/SMS app or WhatsApp; replies saved; account Alerts
 - [x] 8.3 Server function support-send deployed (Brevo email ready to switch on; SMSQ adapter waits for API details)
 - [x] 8.4 FAQ page under More (25 Qs, 8 topics, search); home FAQ redesigned with 6 key questions
-- [ ] 8.5 Connect Brevo: `supabase secrets set --project-ref irdffoyzzjhhbbgbyoqn BREVO_API_KEY=… BREVO_SENDER_EMAIL=… BREVO_SENDER_NAME="NTC 1.0"` (Talha to share; sender must be verified in Brevo)
-- [ ] 8.6 Connect SMSQ: write sendSms() in supabase/functions/support-send/index.ts from SMSQ's API docs, set SMSQ_API_KEY / SMSQ_API_URL, set SMS_ADAPTER_DONE=true, redeploy
+- [ ] 8.5 Connect Brevo (key creation waits for Brevo phone verification by Talha; sender scpscntc@gmail.com is verified): `supabase secrets set --project-ref irdffoyzzjhhbbgbyoqn BREVO_API_KEY=… BREVO_SENDER_EMAIL=… BREVO_SENDER_NAME="NTC 1.0"` (Talha to share; sender must be verified in Brevo)
+- [x] 8.6a SMSQ sending written (api.smsq.global /api/v2/SendSMS) and SMSQ_API_KEY saved as a server secret
+- [ ] 8.6b Save SMSQ_CLIENT_ID (Talha to send), optional SMSQ_SENDER_ID, then test one SMS to Talha's own number
+- [x] 8.7 Home venue card: Map / Satellite / Area, live badge, facts, directions (v2.16.1)
 - Test note: no real support message was created; the inbox was tested with sample messages in the browser only.
 
 ## Phase 7: Fast Typing Exam switch + judging ✅ (12 Dec, v2.14.0)

@@ -5,6 +5,19 @@ Newest phase first. "Removed" is always listed, even when empty.
 
 ---
 
+## Phase 8.1: home venue card + SMSQ, v2.16.1 (12 Dec 2026)
+
+### Changed
+- Home "Find us, or ask us anything" map: the small "Open in Google Maps" label on the map is replaced by a full venue card (Map / Satellite / Area views, live carnival badge, dates, Day 1 start, entry, help line, gate pass tip, Get directions, Open in Google Maps, Copy address). Contact page map unchanged.
+
+### Added
+- supabase/functions/support-send: SMSQ sending (POST https://api.smsq.global/api/v2/SendSMS, numbers sent as 8801XXXXXXXXX, Bangla/emoji sent as Unicode). Needs secrets SMSQ_API_KEY (saved) and SMSQ_CLIENT_ID (waiting), optional SMSQ_SENDER_ID.
+
+### Removed
+- Nothing.
+
+---
+
 ## Phase 8: message the team, support inbox replies, FAQ, v2.16.0 (12 Dec 2026)
 
 ### Removed
