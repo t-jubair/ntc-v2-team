@@ -6,7 +6,7 @@ Read this file first. Follow it phase by phase. After each phase: tick items, fi
 - **Phase:** 2, 2B, T, 3 and 4 done. Next: Phase 5 (safety and empty states)
 - **Change log:** every added / changed / removed item is listed in `ADMIN-CHANGES.md` (Talha asked for this). Update it every phase.
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
-- **Last deployed commit:** 48edde8 (Phase 3)
+- **Last deployed commit:** 8f638d0 (Phase 4)
 
 ## Rules (from Talha)
 - Never remove or silently delete anything. Every current admin page stays; it can only be moved or grouped. Ask first before removing.
