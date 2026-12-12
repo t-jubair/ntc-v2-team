@@ -3,7 +3,7 @@
 Read this file first. Follow it phase by phase. After each phase: tick items, fill in "Done notes", update "Current state".
 
 ## Current state
-- **Phase:** 2, 2B and T done. Next: Phase 3 (dashboard)
+- **Phase:** 2, 2B, T and 3 done. Next: Phase 4 (page design system)
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
 - **Last deployed commit:** 1736b57 (Phase T round 3)
 
@@ -66,9 +66,9 @@ Playlist: https://youtube.com/playlist?list=PLAwq-0tI4Axs ("SCPSC NTC 1.0", 3 vi
 - [x] T.5 Perfect on phone, tablet, laptop, big screen; reduced-motion respected; only nearby videos load (speed)
 
 ## Phase 3: Dashboard
-- [ ] 3.1 "Needs attention" row: pending payments, volunteers, CAs, open support tickets (click to open)
-- [ ] 3.2 Remove the "6 DIGIT PARTICIPANT ID" chip; tidy the welcome card; quick actions (Scan passes, Add segment, Site switches)
-- [ ] 3.3 Heading + "View participants" button aligned
+- [x] 3.1 "Needs attention" row: pending payments, volunteers, CAs, open support tickets (click to open)
+- [x] 3.2 Remove the "6 DIGIT PARTICIPANT ID" chip; tidy the welcome card; quick actions (Scan passes, Add segment, Site switches)
+- [x] 3.3 Heading + "View participants" button aligned
 
 ## Phase 4: Page design system
 - [ ] 4.1 One page header style (title, short line, actions on the right) on every page/tab
@@ -93,6 +93,7 @@ Playlist: https://youtube.com/playlist?list=PLAwq-0tI4Axs ("SCPSC NTC 1.0", 3 vi
 
 ## Done notes
 (newest first)
+- 12 Dec, Phase 3 (dashboard, `overview()` in adminops.js + "Phase 3: Dashboard" block in admin.css): welcome card keeps "LIVE OPERATIONS" + text, adds a Dhaka-time greeting and live status chips (registration / volunteer apps / CA apps / results, plus a warning chip when maintenance is on; chips open Site switches). The decorative "6 DIGIT PARTICIPANT ID" chip is replaced by a countdown to the event (from site_config.event_start/event_end, falls back to 4–6 Feb 2027; shows "Live" during, "Done" after). New "Needs attention": payments to verify, volunteer apps, CA apps, open support tickets (green when something waits, "All clear" otherwise; click opens the page). New "Quick actions": gate pass scanner (the old welcome button, kept), check-in desk, add segment (opens the Create segment form), site switches, send notification, walk-in roster. Same 6 numbers kept, now 3 per row and clickable. Recent registrations: heading left, "View participants" right; friendly empty state. Everything is filtered by the admin's role (only pages they can open). Tested: all 18 dashboard buttons open the right page/form, Refresh, 0 console errors, 1440 + 500 px, no sideways scroll.
 - 12 Dec, Phase T round 3 (Talha: "video still, only sound; button should stop sound not pause; play only when on screen"): cover image now fades to the video ~0.15 s after it really starts (was ~4 s, so people heard sound over a still picture). Tapping the middle reel or the button = sound on/off only (a mute/sound icon flashes on the reel); the video never pauses on tap. Plays only while at least ~55% of the reels are on screen; scroll away = video and sound stop and the cover image returns; scroll back = carries on. Middle player is prepared ~900 px before the section so it starts quickly.
 - 12 Dec, Phase T round 2 (Talha: "always a video left, middle and right; autoplay with sound"): reels rebuilt as an endless ring (no scroll-snap track; cards placed by transform around a centre). Starts on the middle video of the playlist; always neighbours on both sides; next after the last wraps to the first. Swipe/drag (1 swipe = 1 reel), arrows, dots, keys, trackpad sideways scroll. Sound is ON by default: plays with sound once the visitor has touched the page anywhere; before that browsers only allow muted autoplay, so the button shows "Tap for sound" (pulsing) and the first tap anywhere turns sound on. Also fixed in core/router.js: a same-page re-render (fresh settings / sign-in arriving after load) no longer throws the visitor back to the top; real navigation still starts at the top.
 - 12 Dec, Phase T: teaser-reels.js (loaded in index.html). 9:16 cards, scroll-snap + scale by distance, arrows/dots/keys/mouse drag, centre reel autoplays muted (not with reduced motion or data saver), others pause, players kept only for nearby reels, own Sound button, loop by seeking on end. YouTube title/logo cropped (iframe taller than card) and its start icon hidden by keeping the cover image ~4 s then crossfading. Landscape videos cropped to fill. Fallback: one playlist player if the API fails. CSP script-src + https://www.youtube.com (vercel.json and web/_headers). DB: site_config.teaser_video_url = playlist link. Tested local + live, desktop + 375 phone, 0 CSP violations. Known noise: one 404 per landscape video (tall thumbnail check).
