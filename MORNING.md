@@ -17,3 +17,9 @@
 - Real signed-in admin check (needs item 2)
 - Full flow test: sign-up → register → approve → check-in → certificate (needs item 2)
 - Handover notes (ROADMAP 8.5)
+
+## Update (12 Dec, morning)
+- Vercel paused all 3 sites on the account (402 DEPLOYMENT_DISABLED, usage limit). Code is fine. Moving the NTC demo to a new host.
+- Talha is now admin; "Continue with my NTC account" is live in the database (v2-15).
+- Login is email only (v2-17 removes public access to the phone lookup; function kept).
+- Teaser: waiting for the YouTube link.

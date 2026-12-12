@@ -288,15 +288,14 @@ function mountAuthPage(){
   const identifier=Input({
    id:"login-identifier",
    name:"identifier",
-   label:"Email or phone",
-   type:"text",
-   autocomplete:"username",
-   placeholder:"name@example.com or 01712345678",
+   label:"Email",
+   type:"email",
+   autocomplete:"email",
+   placeholder:"name@example.com",
    validate:v=>{
     const s=v.trim();
-    if(!s)return "Enter your email or phone number";
-    if(s.includes("@"))return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)?"":"Enter a valid email address";
-    return normalizePhone(s).length>=7?"":"Enter a valid phone number";
+    if(!s)return "Enter your email address";
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)?"":"Enter a valid email address";
    }
   });
 
@@ -316,17 +315,12 @@ function mountAuthPage(){
    onclick:async()=>{
     setFormMsg("");
     const raw=identifier.getValue().trim();
-    if(!raw){identifier.setError("Enter your email or phone number");identifier.focus();return}
+    if(!raw){identifier.setError("Enter your email address");identifier.focus();return}
     if(!identifier.validateNow()){identifier.focus();return}
     forgotBtn.disabled=true;
     try{
      await withLoader(async()=>{
       let targetEmail=raw.toLowerCase();
-      if(!raw.includes("@")){
-       const {data,error}=await withTimeout(sb.rpc("resolve_login_email",{p_identifier:raw}),8000);
-       if(error)throw error;
-       targetEmail=data||"";
-      }
       if(targetEmail){
        const {error}=await withTimeout(sb.auth.resetPasswordForEmail(targetEmail,{redirectTo:location.origin+location.pathname}),8000);
        if(error)throw error;
@@ -366,14 +360,8 @@ function mountAuthPage(){
     await withLoader(async()=>{
      const rawId=identifier.getValue().trim();
      let email=rawId.toLowerCase();
-     if(!rawId.includes("@")){
-      const {data:resolved,error:resErr}=await withTimeout(sb.rpc("resolve_login_email",{p_identifier:rawId}),8000);
-      if(resErr)throw resErr;
-      if(!resolved)throw new Error("Invalid email/phone or password.");
-      email=resolved;
-     }
      const {error}=await withTimeout(sb.auth.signInWithPassword({email,password:password.getValue()}),8000);
-     if(error)throw new Error(/invalid login/i.test(error.message)?"Invalid email/phone or password.":error.message);
+     if(error)throw new Error(/invalid login/i.test(error.message)?"Invalid email or password.":error.message);
      if(sessionStorage.getItem("ntc_after_login")==="/admin.html"){sessionStorage.removeItem("ntc_after_login");location.replace("/admin.html");return}
     },"Logging in…");
    }catch(x){

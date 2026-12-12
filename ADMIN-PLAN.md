@@ -30,8 +30,8 @@ Roles: super_admin, finance_admin, volunteer_ca_lead, segment_judge, cms_editor,
 - [x] B5 All dates shown and saved in **Dhaka time** (today they follow the device's clock)
 
 ### C. Sign-in
-- [~] C1 ⏸ Button and flow built and tested up to the database step. "Sign in with my NTC account" on the admin page, for accounts listed as admins. Needs a database change (`supabase/v2-15-admin-account-login.sql`) that was held for your approval. The organizer username login stays.
-- [ ] C2 ⏸ Your account (me.talhajubair@…) added as admin: held for your approval, same step
+- [x] C1 (approved 12 Dec, v2-15 applied) Button and flow built and tested up to the database step. "Sign in with my NTC account" on the admin page, for accounts listed as admins. Needs a database change (`supabase/v2-15-admin-account-login.sql`) that was held for your approval. The organizer username login stays.
+- [x] C2 (approved 12 Dec, done) Your account (me.talhajubair@…) added as admin: held for your approval, same step
 
 ### D. Bugs found
 - [x] D1 Site controls could not change Registration opens, Event end or the Notify-me switch (database supported them; the form did not show them). Added.
