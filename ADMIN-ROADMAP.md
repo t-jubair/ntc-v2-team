@@ -3,7 +3,7 @@
 Read this file first. Follow it phase by phase. After each phase: tick items, fill in "Done notes", update "Current state".
 
 ## Current state
-- **Phase:** 1 done. Next: Phase 2 (new menu)
+- **Phase:** 2 done. Now 2B (sign-in page), then T (teaser reels)
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
 - **Last deployed commit:** beb7598 (Phase 1)
 
@@ -39,17 +39,30 @@ Menu: 24 items in 5 groups, needs scrolling, related pages scattered, names inco
 
 ## Phase 2: New menu (24 items become 9)
 Each new item is one page with tabs inside. All current pages kept.
-- [ ] 2.1 Dashboard: Overview
-- [ ] 2.2 Participants: Directory · Teams & bans · Duplicates & schools
-- [ ] 2.3 Payments: Payment queue · Promo codes · Refunds · Cyber Pass
-- [ ] 2.4 Competitions: Segments · Marks & results · Judging locks · Typing rankings · Certificates
-- [ ] 2.5 Applications: Volunteers · Campus Ambassadors
-- [ ] 2.6 Event day: QR scanner · Check-in desk · Walk-ins
-- [ ] 2.7 Website: Switches & dates · Page content · Notifications
-- [ ] 2.8 Support inbox (own item, unread badge)
-- [ ] 2.9 System: Admin access · Security · Audit log · Trash · Bulk tools & backup
-- [ ] 2.10 Roles still only see their own items/tabs; badges move to the new items; menu search still finds every tab; last tab remembered
-- [ ] 2.11 Sidebar: install button + name/role move into a small account menu; menu fits without scrolling
+- [x] 2.1 Dashboard: Overview
+- [x] 2.2 Participants: Directory · Teams & bans · Duplicates & schools
+- [x] 2.3 Payments: Payment queue · Promo codes · Refunds · Cyber Pass
+- [x] 2.4 Competitions: Segments · Marks & results · Judging locks · Typing rankings · Certificates
+- [x] 2.5 Applications: Volunteers · Campus Ambassadors
+- [x] 2.6 Event day: QR scanner · Check-in desk · Walk-ins
+- [x] 2.7 Website: Switches & dates · Page content · Notifications
+- [x] 2.8 Support inbox (own item, unread badge)
+- [x] 2.9 System: Admin access · Security · Audit log · Trash · Bulk tools & backup
+- [x] 2.10 Roles still only see their own items/tabs; badges move to the new items; menu search still finds every tab; last tab remembered
+- [x] 2.11 Sidebar: install button + name/role move into a small account menu; menu fits without scrolling
+
+## Phase 2B: Admin sign-in page redesign (asked 12 Dec)
+- [ ] 2B.1 New look matching the site: split layout (brand panel + sign-in card), NTC mark, clear "Continue as <your email>" as the main way in
+- [ ] 2B.2 Username + password form kept (D1: keep both for now), shown as the second option
+- [ ] 2B.3 Show/hide password, caps-lock hint, friendly errors, loading state, phone layout
+
+## Phase T: Public teaser reels (asked 12 Dec)
+Playlist: https://youtube.com/playlist?list=PLAwq-0tI4Axs ("SCPSC NTC 1.0", 3 videos on 12 Dec). New videos added to the playlist must show up by themselves.
+- [ ] T.1 Small endpoint on the Cloudflare host reads the playlist (video ids, Short or not), cached a few minutes
+- [ ] T.2 Teaser section becomes a reel carousel: 9:16 cards, swipe/drag/arrows/dots, centre card plays (muted autoplay), others pause, smooth snap and scale
+- [ ] T.3 No YouTube title/logo/controls visible (cropped + covered); own mute/unmute button
+- [ ] T.4 Admin Site controls "Teaser video" field accepts the playlist link; fallback if the endpoint fails (one playlist player)
+- [ ] T.5 Perfect on phone, tablet, laptop, big screen; reduced-motion respected; only nearby videos load (speed)
 
 ## Phase 3: Dashboard
 - [ ] 3.1 "Needs attention" row: pending payments, volunteers, CAs, open support tickets (click to open)
@@ -73,10 +86,11 @@ Each new item is one page with tabs inside. All current pages kept.
 - [ ] 6.3 Update ROADMAP.md, What's new entry, memory
 
 ## Open decisions (ask Talha, do not guess)
-- D1 Admin sign-in: keep both (username/password accounts + NTC account), or NTC account only? Until answered: keep both.
+- D1 Admin sign-in: Talha (12 Dec): keep both for now; may change later.
 - D2 Tools Talha won't use (CSV import, walk-ins…): until answered, keep all, placed inside System/Event day.
-- D3 YouTube teaser link.
+- D3 Teaser: answered 12 Dec, YouTube playlist (see Phase T).
 
 ## Done notes
 (newest first)
+- 12 Dec, Phase 2: adminops.js panel(): `sections` (9 items, icon paths) replace `groups`; inner tabs = `.page-tabs` in the top bar; last tab per section in localStorage `adm_last`; `window.AdminNav` {sections, open(id)}; Payment page split by `paymentDesk(c, part)` into queue/promos/refunds tabs; account menu (`.acct-row` + `.acct-menu` holds Lock panel + Install). admin-v2.js: search lists tabs ("Refunds · Payments"), KEYS keyed by tab id. CSS "Phase 2" block (shell width only on >960px). Tested all 27 tabs, 0 errors, phone OK. Old adminops backup: scratchpad adminops-before-p2.js.
 - 12 Dec, Phase 1: v2-18 migration fixes admin_duplicates (qualified columns). adminops.js: emptyState() helper, Event setup empty state, Overview participants = accounts with a registration, Cyber Pass heading follows price. admin.css: .admin-empty, phone empty-table fix. Tested live in Chrome (desktop + phone), 0 errors. 1.7 still waits for the YouTube link; "Are you sure?" moved to Phase 5.
