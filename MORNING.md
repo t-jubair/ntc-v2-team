@@ -24,4 +24,4 @@
 - Login is email only (v2-17 removes public access to the phone lookup; function kept).
 - Teaser: waiting for the YouTube link.
 - **New demo address (Cloudflare, free, no bandwidth cap): https://ntc-v2.me-talhajubair.workers.dev** - all pages, live data and security headers checked. Deployed from this Mac with `wrangler deploy` (see HOSTING.md). The Vercel address comes back by itself if the Vercel account is restored.
-- To do (Talha, 1 minute): Supabase -> Authentication -> URL Configuration: set Site URL to the new address and add `https://ntc-v2.me-talhajubair.workers.dev/**` to Redirect URLs, otherwise sign-up confirmation emails link to the paused Vercel site.
+- Done: Supabase Site URL is now the Cloudflare address; `https://ntc-v2.me-talhajubair.workers.dev/**` added to Redirect URLs (Vercel URLs kept).
