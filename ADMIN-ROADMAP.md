@@ -5,7 +5,7 @@ Read this file first. Follow it phase by phase. After each phase: tick items, fi
 ## Current state
 - **Phase:** 2, 2B and T done. Next: Phase 3 (dashboard)
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
-- **Last deployed commit:** beb7598 (Phase 1)
+- **Last deployed commit:** 3dde945 (Phase T)
 
 ## Rules (from Talha)
 - Never remove or silently delete anything. Every current admin page stays; it can only be moved or grouped. Ask first before removing.
