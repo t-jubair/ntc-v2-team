@@ -3,7 +3,8 @@
 Read this file first. Follow it phase by phase. After each phase: tick items, fill in "Done notes", update "Current state".
 
 ## Current state
-- **Phase:** 2, 2B, T, 3 and 4 done. Next: Phase 5 (safety and empty states)
+- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). Next: Phase 4B (inside-page redesign), then 5
+- **Version:** one shared history in `web/src/js/core/changelog.js` (public footer, What's new, admin sidebar and sign-in). Add a new entry at the top for every release, and bump `VERSION` in `web/sw.js` to match.
 - **Change log:** every added / changed / removed item is listed in `ADMIN-CHANGES.md` (Talha asked for this). Update it every phase.
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
 - **Last deployed commit:** 8f638d0 (Phase 4)
@@ -78,6 +79,22 @@ Playlist: https://youtube.com/playlist?list=PLAwq-0tI4Axs ("SCPSC NTC 1.0", 3 vi
 - [x] 4.4 Same buttons, spacing, cards and tables everywhere; consistent names ("Typing rankings", no "desk/manager" mix)
 - [x] 4.5 Top bar: "Live data" becomes a real "Updated x min ago" with Refresh
 
+## Phase 4B: Inside-page redesign (found 12 Dec in a page-by-page look)
+Phase 4 unified headings, buttons and Site controls. These pages still have the old layout inside (long full-width stacks, unlabelled dropdowns, raw data):
+- [ ] 4B.1 Audit log: "Change" column shows raw JSON; make it readable (what changed, before → after)
+- [ ] 4B.2 Admin accounts: form in a card with labels, role names in words ("CMS editor" not "cms_editor"), accounts table tidy
+- [ ] 4B.3 Security: the full-width red bar becomes a proper danger card with explanation
+- [ ] 4B.4 Judging locks: label the segment dropdown, explain the state, normal-size "Hold to lock" button
+- [ ] 4B.5 Certificates: issue form with labels in a 2-column card
+- [ ] 4B.6 Marks & results: guidance before a segment is chosen; tidy marks table
+- [ ] 4B.7 Notifications: send form in two columns (who → message), preview of who will receive it
+- [ ] 4B.8 Bulk tools: CSV import and bulk review as two clear cards, labelled controls
+- [ ] 4B.9 Cyber Pass: settings in a card with labels; purchase requests table
+- [ ] 4B.10 Duplicates: institution normalizer as a labelled card
+- [ ] 4B.11 Check-in desk and Volunteers toolbar: tidy search/scan row, clear empty guidance
+- [ ] 4B.12 Participant directory and Teams & bans: proper search box and record cards
+Rule: same inventory check as Phase 4 (no button/field lost), notes in ADMIN-CHANGES.md.
+
 ## Phase 5: Safety and empty states
 - [ ] 5.1 "Are you sure?" on reject, revoke, delete, ban, bulk actions
 - [ ] 5.2 Every empty table/page: short friendly message + main action button
@@ -94,6 +111,7 @@ Playlist: https://youtube.com/playlist?list=PLAwq-0tI4Axs ("SCPSC NTC 1.0", 3 vi
 
 ## Done notes
 (newest first)
+- 12 Dec, v2.10.0 version label: CHANGELOG moved from data.js to new shared `core/changelog.js` (loaded by index.html and admin.html); entries 2.9.0 and 2.10.0 added. Admin sidebar + sign-in show "Version x · Updated date, time"; click = What's new dialog; a "New version is live — Reload now / Later" bar appears if a newer version is deployed while the admin is open (checks every 5 min and when the tab comes back). sw.js cache name → ntc-v2.10.0. Page-by-page look of all 27 pages → Phase 4B list.
 - 12 Dec, Phase 4 (details in ADMIN-CHANGES.md): Site controls in 5 sections + sticky save bar + Discard + maintenance warning (same 13 switches / 12 fields / names); one shared `.section-heading` style for all pages (admin.css "Phase 4" block); headings/lines added to Page content + 5 pages; Payment queue heading first; "Live data" → "Updated x min ago" (`freshness()` + `loadedAt` in adminops.js); top-bar titles match menu names; form buttons natural width. Fixed old bug: Page content Add item / Edit / Team form crashed (admin-cms.js `E()` assigned `dataset`). Verified with a before/after inventory of all 27 pages: no button or field lost; only "Discard changes" added; 0 errors; 1440 + 500 px.
 - 12 Dec, Phase 3 (dashboard, `overview()` in adminops.js + "Phase 3: Dashboard" block in admin.css): welcome card keeps "LIVE OPERATIONS" + text, adds a Dhaka-time greeting and live status chips (registration / volunteer apps / CA apps / results, plus a warning chip when maintenance is on; chips open Site switches). The decorative "6 DIGIT PARTICIPANT ID" chip is replaced by a countdown to the event (from site_config.event_start/event_end, falls back to 4–6 Feb 2027; shows "Live" during, "Done" after). New "Needs attention": payments to verify, volunteer apps, CA apps, open support tickets (green when something waits, "All clear" otherwise; click opens the page). New "Quick actions": gate pass scanner (the old welcome button, kept), check-in desk, add segment (opens the Create segment form), site switches, send notification, walk-in roster. Same 6 numbers kept, now 3 per row and clickable. Recent registrations: heading left, "View participants" right; friendly empty state. Everything is filtered by the admin's role (only pages they can open). Tested: all 18 dashboard buttons open the right page/form, Refresh, 0 console errors, 1440 + 500 px, no sideways scroll.
 - 12 Dec, Phase T round 3 (Talha: "video still, only sound; button should stop sound not pause; play only when on screen"): cover image now fades to the video ~0.15 s after it really starts (was ~4 s, so people heard sound over a still picture). Tapping the middle reel or the button = sound on/off only (a mute/sound icon flashes on the reel); the video never pauses on tap. Plays only while at least ~55% of the reels are on screen; scroll away = video and sound stop and the cover image returns; scroll back = carries on. Middle player is prepared ~900 px before the section so it starts quickly.

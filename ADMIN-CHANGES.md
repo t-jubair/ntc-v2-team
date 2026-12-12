@@ -5,6 +5,23 @@ Newest phase first. "Removed" is always listed, even when empty.
 
 ---
 
+## Version label, v2.10.0 (12 Dec 2026)
+
+### Removed
+- Nothing. (The version history list moved from `data.js` to a new shared file `changelog.js`; same content plus two new entries.)
+
+### Added
+- Admin sidebar (above your account): "Version 2.10.0 · Updated 12 Dec 2026, 3:05 PM". Click it to see What's new.
+- Admin sign-in page: the same version line under "Back to the public site".
+- What's new window in the admin with the full update history (same list as the public site footer).
+- "New version 2.x is live: Reload now / Later" bar when a newer version goes live while the admin is open.
+- Two new entries in the history: 2.9.0 (teaser reels, new admin menu, sign-in page, dashboard) and 2.10.0 (Phase 4 + this label).
+
+### Changed
+- Public footer now shows v2.10.0 (it reads the same list).
+
+---
+
 ## Phase 4: page design system (12 Dec 2026)
 
 **Checked:** before starting, every button, switch and field on all 27 admin pages was recorded. After the changes the same check was run again:

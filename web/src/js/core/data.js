@@ -63,17 +63,7 @@ const DEVS=[
  ["Samin Yasir Sami","Frontend Engineer","Interface, pages and the participant experience.",1]
 ];
 /* Site version shown in the footer. Bump with every release; newest entry first. */
-const CHANGELOG=[
- ["2.8.0","12 Dec 2026",["Install the site as an app on your phone (footer: Install app); a friendly page when you are offline","Admin console: menu search, NTC logo, tables that read well on phones","Admin site controls: registration opening date, event end and the Notify-me switch, all in Dhaka time","Admins can install the console as its own app, with the QR scanner","Safer sign-in and contact form: limits against bulk lookups and spam","One account per phone number","Missing profile picture? Tap + on My profile to add it","About: the school card shows the address instead of repeating the name","Faster home page: the title image is less than half the size"]],
- ["2.7.0","12 Dec 2026",["About page: the event, then Ex-Cap, the two clubs and the school","Logo order: Ex-Cap and SCPSC on top, the two clubs below (Contact page, and the footer on phones; desktop footer keeps one row)","Fest protocols now have their own page (More menu)","New look for Log in, Edit profile, Volunteer and Campus Ambassador forms","Cyber Pass page: payment details now load","Admins can test event registration before opening day","Participants: Class 5–12 only. Rubik's Cube is open to everyone; Classes 5–6 can join only Rubik's Cube","Phones: one set of scroll buttons, smaller and out of the way","Event pages show the event's name in the browser tab"]],
- ["2.6.0","12 Dec 2026",["Green background across the site","Official 3-day schedule (admins can edit it)","Cyber Pass: one pass for all four quizzes","Fast Typing Exam page","Event registration asks for team details and takes entry uploads","Gate passes, profile tabs and live notifications","SCPSC venue logo; Ex-Cap's affiliated clubs credited","Developers page and version info"]],
- ["2.5.0","10 Dec 2026",["Neon countdown","Scroll walk-through for Our segments","New Events page with search and filters","Step-by-step account sign-up"]],
- ["2.4.0","10 Dec 2026",["Step-by-step event registration","Restyled Volunteer and Campus Ambassador forms"]],
- ["2.3.0","10 Dec 2026",["New About, Event, Contact and Maintenance pages"]],
- ["2.2.0","10 Dec 2026",["Living circuit hero","Three-milestone countdown","Notify-me list"]],
- ["2.1.0","10 Dec 2026",["NTC 1.0 icons, new menu bar and footer"]]
-];
-const SITE_VERSION=CHANGELOG[0][0],SITE_UPDATED=CHANGELOG[0][1];
+/* CHANGELOG, SITE_VERSION and SITE_UPDATED now live in changelog.js (shared with the admin panel) */
 const VENUE_MAP="https://www.google.com/maps/search/?api=1&query=Savar+Cantonment+Public+School+and+College";
 /* v2: event timeline (Asia/Dhaka). Values saved in Site settings override these defaults. */
 const DATES={launch:"2026-12-15T00:00:00+06:00",opens:"2026-12-25T10:00:00+06:00",closes:"2027-01-25T23:59:59+06:00",start:"2027-02-04T09:00:00+06:00",end:"2027-02-06T20:00:00+06:00"};
