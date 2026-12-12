@@ -3,7 +3,7 @@
 (()=>{
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const svg=(d,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const ICON={"#developers":"M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14","/verify/":"M9 12l2 2 4-4M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z","#contact":"M5 4h4l2 5-2 1a11 11 0 0 0 5 5l1-2 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z","#privacy":"M6 10V8a6 6 0 0 1 12 0v2M5 10h14v11H5z","#home":"M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z","#about":"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"};
+const ICON={"#developers":"M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14","/verify/":"M9 12l2 2 4-4M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z","#contact":"M5 4h4l2 5-2 1a11 11 0 0 0 5 5l1-2 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z","#privacy":"M6 10V8a6 6 0 0 1 12 0v2M5 10h14v11H5z","#faq":"M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z","#home":"M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z","#about":"M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"};
 
 /* ---- More menu (desktop) ---- */
 const bar=document.querySelector("header .bar"),nav=document.getElementById("nav");

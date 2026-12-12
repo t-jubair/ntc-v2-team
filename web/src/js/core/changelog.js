@@ -1,6 +1,7 @@
 /* One version history for the whole project: the public footer, "What's new" and the admin panel all read this.
    Add a new entry at the TOP for every release: [version, date, [changes], time (Dhaka, optional)]. */
 const CHANGELOG=[
+ ["2.16.0","12 Dec 2026",["Message the team from the home page or the Contact page: name, phone, email, topic and your question","Home page: the map and the message box sit side by side","New FAQ page under More with 25 answers and a search; the home page keeps the 6 most asked questions in a new design","Admin: new Support inbox to read messages and reply by email or SMS"],"7:58 PM"],
  ["2.15.0","12 Dec 2026",["Fast Typing Exam: mistakes are checked word by word, like standard typing tests, so one slip costs only that word","Fast Typing Exam: finishing the passage early ends the exam and uses your real time, so fast typists are not held back"],"7:43 PM"],
  ["2.14.0","12 Dec 2026",["Fast Typing Exam: stays closed until an organiser switches it on; admins can test it before","Fast Typing Exam: only people registered for Speed Typing can take it","Fast Typing Exam: mistakes now lower the score, and very low accuracy is not ranked","Registration works again: the competition list is back"],"7:37 PM"],
  ["2.13.0","12 Dec 2026",["Admin: clicking a menu section opens its first page, at the top","Cyber Pass: the page recognises when you are signed in","Register: waits for sign-in to load instead of asking you to log in again","Clearer message when a segment is not set up yet"],"5:39 PM"],
@@ -23,6 +24,26 @@ window.NTC_VERSION={version:SITE_VERSION,updated:SITE_UPDATED,time:CHANGELOG[0][
 /* Detailed notes for the organising team, shown in the admin "What's new" window (System side).
    Same versions as CHANGELOG above, explained in full: what changed, where to find it, and why. */
 const TEAM_NOTES={
+ "2.16.0":{
+  "Message the team (public site)":[
+   "A \"Message the team\" box is on the home page (new \"Find us, or ask us anything\" section, beside the Google map) and on the Contact page (beside the map, which now stretches to the same height).",
+   "Fields: topic (General, Registration, Payment, Competitions, Cyber Pass, Sponsorship), name, phone, email and the question. A signed-in person's name, phone and email fill in by themselves.",
+   "The phone must be a Bangladeshi mobile number (01XXXXXXXXX). After sending, the box shows \"Message sent\" with the email and phone the team will reply to.",
+   "The old Contact form's \"Subject\" box was replaced by the topic buttons; the subject is saved as the topic. Spam limits are the same as before (5 per hour per device, 3 per hour per email)."
+  ],
+  "Admin: Support inbox":[
+   "Messages appear as a list with tabs: Needs reply, Replied, Resolved, All, plus search. Open a message to see the conversation in a window.",
+   "Reply by Email or SMS. With Brevo / SMSQ connected, \"Send email\" / \"Send SMS\" sends it from the site. Brevo and SMSQ are NOT connected yet (Talha will share the keys), so for now the button offers to open your own email or SMS app with the reply ready. WhatsApp is also there for SMS replies.",
+   "Every reply is saved in the conversation with how it was sent, and the message becomes \"Replied\". If the sender has an NTC account, the reply also shows in their profile Alerts.",
+   "Status (Open, In progress, Replied, Resolved) and the organizer note are kept, under \"Status and organizer note\" in the window."
+  ],
+  "FAQ":[
+   "New FAQ page (More → FAQ): 25 questions in 8 topics (About the carnival, Registration, Fees and payment, Cyber Pass and quizzes, Fast Typing Exam, On the carnival days, Results and certificates, Volunteers and Campus Ambassadors), with search and topic buttons.",
+   "Home page FAQ redesigned: two columns, numbered cards, only the 6 most asked questions, and buttons to \"See all questions\" and \"Ask the team\".",
+   "Admin → Website → Page content → FAQ still works: a question with category \"Home\" shows on the home page (instead of the built-in 6); any other category adds it to that topic on the FAQ page (a new category makes a new topic).",
+   "The \"FAQs\" switch in Site switches still hides the home FAQ section."
+  ]
+ },
  "2.15.0":{
   "Fast Typing Exam: fairer scoring (the standard way, as on Monkeytype and 10FastFingers)":[
    "Word by word: each typed word is compared with the same word in the passage. Wrong, missing or extra letters in that word are mistakes. Before, letters were compared by position, so one skipped letter made every later letter wrong and the person could drop below the 85% minimum.",

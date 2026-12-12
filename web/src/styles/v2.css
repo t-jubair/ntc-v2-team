@@ -975,3 +975,101 @@ dialog.ios-install .btn{width:100%}
 @media(max-width:560px){.reels{--r:18px}.reels-bar{gap:10px}}
 @media(max-width:380px){.reels-sound{padding:0 12px 0 10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){.reel-skel,.reels-sound.needs-tap{animation:none}.reels-dot,.reel-poster,.reel-player iframe{transition:none}}
+
+/* ===== v2.16: message box, map + message layout, FAQ ===== */
+.msgbox{position:relative;display:flex!important;flex-direction:column;gap:16px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:linear-gradient(160deg,rgba(57,255,20,.07),rgba(12,18,13,.86) 38%);backdrop-filter:blur(20px);padding:24px;box-shadow:0 18px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);min-width:0}
+.msgbox>*{grid-column:auto!important}
+.msgbox-head{display:flex;gap:14px;align-items:flex-start}
+.msgbox-head h2{margin:0;font:700 21px Sora,sans-serif;color:var(--text)}
+.msgbox-head p{margin:4px 0 0;color:#a9b8ac;font-size:14px;line-height:1.5}
+.msgbox-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:var(--neon-c);background:var(--neon-soft);border:1px solid var(--neon-line);box-shadow:0 0 22px rgba(57,255,20,.18)}
+.msgbox-topics{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.msgbox-topics legend{width:100%;margin:0 0 8px;padding:0;color:#8fa093;font:600 11px Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.msgbox-topics label{position:relative;display:inline-flex;cursor:pointer}
+.msgbox-topics input{position:absolute;opacity:0;pointer-events:none}
+.msgbox-topics span{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#c9d6cc;font-size:13px;transition:background .2s,border-color .2s,color .2s}
+.msgbox-topics label:hover span{border-color:rgba(57,255,20,.4)}
+.msgbox-topics input:checked+span{background:var(--neon-c);border-color:var(--neon-c);color:#031004;font-weight:600}
+.msgbox-topics input:focus-visible+span{outline:2px solid var(--neon-c);outline-offset:2px}
+.msgbox-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mb-f{display:grid;gap:6px;min-width:0;position:relative}
+.mb-f>span{color:#a9b8ac;font-size:13px;font-weight:500}
+.mb-wide{grid-column:1/-1}
+.mb-f input,.mb-f textarea{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.35);color:var(--text);font:15px Inter,sans-serif;transition:border-color .2s,box-shadow .2s}
+.mb-f textarea{resize:vertical;min-height:110px;line-height:1.5}
+.mb-f input:focus,.mb-f textarea:focus{outline:0;border-color:var(--neon-line);box-shadow:0 0 0 3px rgba(57,255,20,.14)}
+.mb-f input::placeholder,.mb-f textarea::placeholder{color:#6f7d72}
+.mb-count{justify-self:end;color:#6f7d72;font-size:11px}
+.msgbox-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.msgbox-foot small{color:#7f8f83;font-size:12px}.msgbox-foot small a{color:#bfe9b3}
+.msgbox-foot .btn{min-width:170px}
+.msgbox-status{margin:0;color:#ffb4a8;font-size:13px}.msgbox-status:empty{display:none}
+.msgbox.is-sent>:not(.msgbox-done){visibility:hidden}
+.msgbox-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:28px;border-radius:22px;animation:mbIn .35s var(--ease-out) both}
+.msgbox-done h3{margin:0;font:700 22px Sora,sans-serif}.msgbox-done p{margin:0;max-width:340px;color:#a9b8ac;line-height:1.55}
+.msgbox-ok{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--neon-c);color:#031004;font:700 28px Sora,sans-serif;font-style:normal;box-shadow:0 0 32px rgba(57,255,20,.45)}
+@keyframes mbIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+/* Home: map and message box side by side */
+.home-reach .reach-head{margin-bottom:22px}.home-reach .reach-head h2{margin:0}
+.reach-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.reach-map{position:relative;min-height:420px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+.reach-map .mapbox,.reach-map .mapbox iframe{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;border:0;border-radius:0}
+.reach-pin{position:absolute;left:14px;right:14px;bottom:14px;display:grid;gap:2px;padding:12px 16px;border-radius:16px;background:rgba(5,12,7,.82);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);color:var(--text);text-decoration:none}
+.reach-pin b{font:600 14px Sora,sans-serif}.reach-pin span{color:var(--neon-c);font-size:12px}
+.reach-pin:hover{border-color:var(--neon-line)}
+/* Contact: map column fills the height of the message box */
+.ct3 .c2{align-items:stretch}
+.ct3 .ct-mapcol{display:grid;grid-template-rows:minmax(300px,1fr) auto;gap:14px;align-content:stretch}
+.ct3 .contact-map{position:relative;min-height:300px;border-radius:20px;overflow:hidden}
+.ct3 .contact-map .mapbox,.ct3 .contact-map .mapbox iframe{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;border-radius:20px}
+@media(max-width:900px){.reach-grid{grid-template-columns:1fr}.reach-map{min-height:300px}.ct3 .ct-mapcol{grid-template-rows:auto auto}.ct3 .contact-map{height:300px}}
+@media(max-width:520px){.msgbox{padding:18px;border-radius:20px}.msgbox-grid{grid-template-columns:1fr}.msgbox-foot .btn{width:100%}.msgbox-head h2{font-size:19px}}
+/* Home FAQ: two columns, numbered cards */
+.faq2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:40px;align-items:start}
+.faq2-side{position:sticky;top:110px}.faq2-side h2{margin:0 0 10px;font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+.faq2-side .sec-lead{margin:0 0 20px;max-width:340px}
+.faq2-acts{display:flex;flex-wrap:wrap;gap:10px}
+.faq2-list{max-width:none;margin:0}
+.faq .fq{margin:0 0 10px;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.025));overflow:hidden;transition:border-color .25s,background .25s,box-shadow .25s}
+.faq .fq:hover{border-color:rgba(57,255,20,.32)}
+.faq .fq[open]{border-color:var(--neon-line);background:linear-gradient(180deg,rgba(57,255,20,.08),rgba(255,255,255,.03));box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 0 1px rgba(57,255,20,.08)}
+.faq .fq summary{display:flex;align-items:center;gap:14px;padding:16px 18px;list-style:none;cursor:pointer;font:600 16px Sora,sans-serif;color:var(--text)}
+.faq .fq summary::-webkit-details-marker{display:none}
+.fq-n{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:rgba(57,255,20,.1);border:1px solid rgba(57,255,20,.25);color:var(--neon-c);font:700 12px Sora,sans-serif}
+.fq-q{flex:1;min-width:0}
+.fq-ic{flex:none;position:relative;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.18);transition:transform .3s var(--ease-out),background .25s,border-color .25s}
+.fq-ic::before,.fq-ic::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.6px;background:currentColor;transform:translate(-50%,-50%);border-radius:2px}
+.fq-ic::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s var(--ease-out)}
+.fq[open] .fq-ic{background:var(--neon-c);border-color:var(--neon-c);color:#031004}
+.fq[open] .fq-ic::after{transform:translate(-50%,-50%) rotate(0)}
+.faq .fq .fq-a{padding:0 18px 16px 66px}
+.faq .fq .fq-a p{margin:0;color:#b7c4ba;line-height:1.65}
+.faq-pg .faq .fq .fq-a{padding-left:18px}
+@media(max-width:900px){.faq2{grid-template-columns:1fr;gap:22px}.faq2-side{position:static}}
+@media(max-width:520px){.faq .fq summary{padding:14px;gap:10px;font-size:15px}.faq .fq .fq-a{padding:0 14px 14px}.fq-n{width:30px;height:30px}}
+/* FAQ page */
+.faq-pg{max-width:900px}
+.faq-search input{width:100%;box-sizing:border-box;padding:14px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);color:var(--text);font:15px Inter,sans-serif}
+.faq-search input:focus{outline:0;border-color:var(--neon-line);box-shadow:0 0 0 3px rgba(57,255,20,.14)}
+.faq-cats{display:flex;gap:8px;overflow-x:auto;margin:16px 0 8px;padding-bottom:6px;scrollbar-width:thin}
+.faq-cats a{flex:none;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cfdcd2;font-size:13px;text-decoration:none;white-space:nowrap}
+.faq-cats a:hover{border-color:var(--neon-line);color:var(--neon-c)}
+.faq-group{scroll-margin-top:110px;margin-top:30px}
+.faq-group h2{margin:0 0 14px;font:700 20px Sora,sans-serif;display:flex;align-items:center;gap:10px}
+.faq-group h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--neon-c);box-shadow:0 0 12px var(--neon-c)}
+.faq-pg .faq{max-width:none}
+.faq-none{margin:26px 0;color:#a9b8ac}
+.faq-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:40px 0 10px;padding:24px;border-radius:22px;border:1px solid var(--neon-line);background:linear-gradient(135deg,rgba(57,255,20,.1),rgba(12,18,13,.8))}
+.faq-cta h2{margin:0 0 4px;font:700 20px Sora,sans-serif}.faq-cta p{margin:0;color:#a9b8ac}
+.faq .fq summary::after{content:none!important;display:none}
+.faq .fq .fq-a p{margin:0}
+.faq2-side,.faq2-side h2{text-align:left}.faq2-side h2{margin-bottom:10px}
+.home-reach .reach-head{text-align:center}.home-reach .reach-head h2{margin:0}
+.msgbox-head h2,.msgbox-done h3{text-align:left}.msgbox-done h3{text-align:center}
+.faq-group h2,.faq-cta h2{text-align:left;margin-bottom:14px}.faq-cta h2{margin-bottom:4px}
+@media(min-width:521px){.msgbox .msgbox-foot .btn{width:auto}}
+@media(max-width:900px){.faq2-side,.faq2-side h2{text-align:center}.faq2-side .sec-lead{margin-left:auto;margin-right:auto}.faq2-acts{justify-content:center}}
+.faq-cats{flex-wrap:wrap;overflow:visible}
+@media(max-width:620px){.faq-cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-4px;margin-right:-4px;padding:0 4px 4px}.faq-cats::-webkit-scrollbar{display:none}}
+.faq2-side .sec-lead{text-align:left}
+@media(max-width:900px){.faq2-side .sec-lead{text-align:center}}

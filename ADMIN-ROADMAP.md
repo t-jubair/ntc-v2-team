@@ -3,7 +3,7 @@
 Read this file first. Follow it phase by phase. After each phase: tick items, fill in "Done notes", update "Current state".
 
 ## Current state
-- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). 4B and 5 done (v2.12.0). Phase 7 done (v2.15.0). Next: waiting for Talha's next request
+- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). 4B and 5 done (v2.12.0). Phase 8 done (v2.16.0) except sending: waiting for Talha's Brevo + SMSQ details
 - **Version:** one shared history in `web/src/js/core/changelog.js` (public footer, What's new, admin sidebar and sign-in). Add a new entry at the top for every release, and bump `VERSION` in `web/sw.js` to match.
 - **Change log:** every added / changed / removed item is listed in `ADMIN-CHANGES.md` (Talha asked for this). Update it every phase.
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
@@ -101,12 +101,21 @@ Rule: same inventory check as Phase 4 (no button/field lost), notes in ADMIN-CHA
 - [x] 5.2 Every empty table/page: short friendly message + main action button
 - Done: new `web/src/js/admin/admin-safety.js` (loaded by admin.html). Found and fixed: hold-to-confirm code was never loaded in the admin, so the 3 "Hold to…" buttons fired on one click. Tested on copies of buttons (no handlers) and with form submit swapped for a logger, so nothing was sent to the database. 27 pages, 0 errors; 500px no overflow.
 
+## Phase 8: Message the team + Support inbox replies + FAQ (12 Dec, v2.16.0)
+- [x] 8.1 Message box (name, phone, email, topic, question) on Home beside the map and on Contact beside the map (same height)
+- [x] 8.2 Admin Support inbox: list + conversation window; reply by email / SMS; fallback to own email/SMS app or WhatsApp; replies saved; account Alerts
+- [x] 8.3 Server function support-send deployed (Brevo email ready to switch on; SMSQ adapter waits for API details)
+- [x] 8.4 FAQ page under More (25 Qs, 8 topics, search); home FAQ redesigned with 6 key questions
+- [ ] 8.5 Connect Brevo: `supabase secrets set --project-ref irdffoyzzjhhbbgbyoqn BREVO_API_KEY=… BREVO_SENDER_EMAIL=… BREVO_SENDER_NAME="NTC 1.0"` (Talha to share; sender must be verified in Brevo)
+- [ ] 8.6 Connect SMSQ: write sendSms() in supabase/functions/support-send/index.ts from SMSQ's API docs, set SMSQ_API_KEY / SMSQ_API_URL, set SMS_ADAPTER_DONE=true, redeploy
+- Test note: no real support message was created; the inbox was tested with sample messages in the browser only.
+
 ## Phase 7: Fast Typing Exam switch + judging ✅ (12 Dec, v2.14.0)
 - [x] 7.1 Switch "Exam open to participants" (Admin → Competitions → Typing rankings). Off = admin test only; on = registered for Speed Typing only
 - [x] 7.2 Judging (Talha chose): mistakes + score penalty + minimum accuracy; cheating signals (left page, pastes, reloads, backspaces)
 - [x] 7.3 Talha did NOT choose: judge Verified/Disqualified review, rankings by class group. Do not add unless asked
-- [x] 7.4 SQL: supabase/v2-13-typing-switch-judging.sql (applied)
-- [x] 7.5 v2.15.0: word-by-word mistakes + finish-early real time (Talha: "do what is actually done everywhere"); SQL v2-14-typing-word-scoring.sql applied; tested with sample answers + fake-database page test
+- [x] 7.4 SQL: supabase/v2-19-typing-switch-judging.sql (applied)
+- [x] 7.5 v2.15.0: word-by-word mistakes + finish-early real time (Talha: "do what is actually done everywhere"); SQL v2-20-typing-word-scoring.sql applied; tested with sample answers + fake-database page test
 
 ## Phase 6: Bugs from Talha + phone pass and final check ✅ (12 Dec, v2.13.0 + v2.14.0)
 Talha's report (12 Dec): admin test registration shows an error; Cyber Pass page says "Log in or create account" while logged in; admin menu click opens the page scrolled to the middle. Wants every command and logic working, and a detailed What's new so the team sees every update. Do NOT bring in the team's later ntc-testing commits (fix 5.4/5.6/5.7).

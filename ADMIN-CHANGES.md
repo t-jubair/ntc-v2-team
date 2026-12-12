@@ -5,13 +5,38 @@ Newest phase first. "Removed" is always listed, even when empty.
 
 ---
 
+## Phase 8: message the team, support inbox replies, FAQ, v2.16.0 (12 Dec 2026)
+
+### Removed
+- Contact form "Subject" text box. Replaced by topic buttons; the subject column is still filled (with the topic).
+- The old Support inbox table layout. Everything it had (received time, name/email, subject and message, status, organizer note, save) is in the new list + window.
+
+### Database
+- supabase/v2-21-support-inbox.sql (applied): support_tickets.phone and .topic; status "replied"; support_replies table; admin_support_data now includes replies; new admin_support_recipient and admin_support_reply_log.
+- Renamed my earlier files to keep the order: v2-13-typing-switch-judging.sql → v2-19-…, v2-14-typing-word-scoring.sql → v2-20-… (content unchanged, already applied).
+- New server function supabase/functions/support-send (deployed, no keys yet): sends email with Brevo; SMS with SMSQ once its API details are known.
+
+### Added
+- Message box on Home (beside the map) and Contact (beside the map, same height). Phone + topic. Auto-fill for signed-in users. Sent state.
+- Admin Support inbox: tabs, search, conversation window, reply by email / SMS / own app / WhatsApp, saved replies, account Alerts.
+- FAQ page (More → FAQ) with 25 questions, 8 topics, search. Home FAQ redesign with 6 key questions.
+
+### Changed
+- More → FAQ now opens the FAQ page (before: scrolled to the home FAQ). Home FAQ section id is now "home-faq".
+
+### Waiting for Talha
+- Brevo: API key, sender email (must be verified in Brevo), sender name, optional reply-to.
+- SMSQ: API documentation/URL, API key, sender ID. The SMS sending code is written once these are known.
+
+---
+
 ## Phase 7B: standard typing scoring, v2.15.0 (12 Dec 2026)
 
 ### Removed
 - Nothing.
 
 ### Changed
-- Mistakes counted word by word instead of letter position (supabase/v2-14-typing-word-scoring.sql: new typing_score_text, typing_exam_submit updated; same arguments, same columns).
+- Mistakes counted word by word instead of letter position (supabase/v2-20-typing-word-scoring.sql: new typing_score_text, typing_exam_submit updated; same arguments, same columns).
 - Accuracy = correct / (correct + mistakes) (before: correct / typed).
 - Finishing the passage early ends the exam and uses the real time (before: always 2 minutes, which capped scores at about 62–70 WPM).
 - Exam page highlighting follows the same word-by-word rule.
@@ -28,7 +53,7 @@ Newest phase first. "Removed" is always listed, even when empty.
 
 ### Database (Talha approved)
 - Restored from ~/Documents/NTC_v2_data_backup_2026-12-12: 26 events (6 hidden), 31 schedule_slots, 6 typing_passages. Nothing else.
-- supabase/v2-13-typing-switch-judging.sql applied: new site_config columns typing_exam_open (off), typing_min_accuracy (85), typing_error_penalty (1); new typing_attempts columns errors, backspaces, tab_switches, paste_attempts, resumes; new functions typing_ranked, admin_typing_settings; typing_exam_submit now takes an optional p_signals.
+- supabase/v2-19-typing-switch-judging.sql applied: new site_config columns typing_exam_open (off), typing_min_accuracy (85), typing_error_penalty (1); new typing_attempts columns errors, backspaces, tab_switches, paste_attempts, resumes; new functions typing_ranked, admin_typing_settings; typing_exam_submit now takes an optional p_signals.
 
 ### Added
 - Typing exam open switch with admin test while closed; registered-only when open.
