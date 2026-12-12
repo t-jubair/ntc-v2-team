@@ -5,7 +5,6 @@
   const HOST = "https://www.youtube-nocookie.com";
   const CACHE_MS = 30 * 60 * 1000;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const saveData = !!navigator.connection?.saveData;
   let apiPromise = null;
 
   const h = (tag, props = {}, ...kids) => {
@@ -96,102 +95,148 @@
       title: "SCPSC National Tech Carnival 1.0 reels", loading: "lazy", allow: "autoplay; encrypted-media; picture-in-picture", referrerPolicy: "strict-origin-when-cross-origin"
     });
     root.classList.add("reels-fallback");
-    root.replaceChildren(h("div", { className: "reels-viewport" }, h("div", { className: "reels-track" }, h("article", { className: "reel is-active is-wide" }, h("div", { className: "reel-media" }, frame)))));
+    root.replaceChildren(h("div", { className: "reels-stage" }, h("article", { className: "reel is-active is-wide" }, h("div", { className: "reel-media" }, frame))));
   }
 
+  // Endless ring: one card per video, positioned around a centre. Always a video left, centre and right.
   function build(root, ids) {
-    const track = h("div", { className: "reels-track", tabIndex: 0 });
-    track.setAttribute("role", "region"); track.setAttribute("aria-roledescription", "carousel"); track.setAttribute("aria-label", "Event reels. Use the arrow keys to move between reels.");
+    const n = ids.length;
+    const stage = h("div", { className: "reels-stage", tabIndex: 0 });
+    stage.setAttribute("role", "region"); stage.setAttribute("aria-roledescription", "carousel"); stage.setAttribute("aria-label", "Event reels. Use the left and right arrow keys to change reel.");
     const dots = h("div", { className: "reels-dots" });
     const prev = h("button", { type: "button", className: "reels-nav", ariaLabel: "Previous reel" }, svg(ICON.prev));
     const next = h("button", { type: "button", className: "reels-nav", ariaLabel: "Next reel" }, svg(ICON.next));
-    const soundLabel = h("span", { textContent: "Sound off" });
-    const sound = h("button", { type: "button", className: "reels-sound" }, svg(ICON.muted), soundLabel);
-    sound.setAttribute("aria-pressed", "false");
+    const soundLabel = h("span", { textContent: "Sound on" });
+    const sound = h("button", { type: "button", className: "reels-sound on" }, svg(ICON.sound), soundLabel);
+    sound.setAttribute("aria-pressed", "true");
     const live = h("p", { className: "reels-live" }); live.setAttribute("aria-live", "polite");
 
     const cards = ids.map((id, i) => {
       const media = h("div", { className: "reel-media" }, h("div", { className: "reel-player" }));
       const state = h("span", { className: "reel-state" }, svg(ICON.play));
-      const tap = h("button", { type: "button", className: "reel-tap", ariaLabel: `Reel ${i + 1} of ${ids.length}` });
-      const card = h("article", { className: "reel" }, media, h("span", { className: "reel-index", textContent: String(i + 1).padStart(2, "0") }), state, tap);
+      const card = h("article", { className: "reel" }, media, h("span", { className: "reel-index", textContent: String(i + 1).padStart(2, "0") }), state);
       card.setAttribute("aria-roledescription", "slide");
-      card.setAttribute("aria-label", `${i + 1} of ${ids.length}`);
+      card.setAttribute("aria-label", `${i + 1} of ${n}`);
       media.prepend(poster(card, id));
       const dot = h("button", { type: "button", className: "reels-dot", ariaLabel: `Go to reel ${i + 1}` });
-      dot.onclick = () => go(i);
+      dot.onclick = () => goTo(i);
       dots.append(dot);
-      tap.onclick = () => { if (moved) return; if (i !== active) go(i); else toggle(); };
+      card.addEventListener("click", () => { if (moved) return; if (i === active) toggle(); else goTo(i); });
       return card;
     });
-    track.append(...cards);
+    stage.append(...cards);
+    root.replaceChildren(stage, h("div", { className: "reels-bar" }, prev, dots, next, sound), live);
+    if (n < 2) { prev.hidden = next.hidden = dots.hidden = true; }
 
-    const ui = h("div", { className: "reels-bar" }, prev, dots, next, sound);
-    root.replaceChildren(h("div", { className: "reels-viewport" }, track), ui, live);
-    if (ids.length < 2) { prev.hidden = next.hidden = true; dots.hidden = true; }
-
-    let active = -1, soundOn = false, visible = false, userPaused = false, settleT = 0, raf = 0, moved = false;
+    const mod = (a, m) => ((a % m) + m) % m;
+    const wrap = d => { const r = mod(d + n / 2, n) - n / 2; return r === -n / 2 && n % 2 === 0 ? n / 2 : r; };
+    const reach = Math.min(2, (n - 1) / 2);
+    let pos = Math.floor(n / 2), active = -1, visible = false, userPaused = false, moved = false;
+    let soundOn = true, unlocked = !!navigator.userActivation?.hasBeenActive, anim = 0, wheelT = 0, drag = null;
     const players = new Map();
-    const autoplay = () => !reduce.matches && !saveData;
 
-    const centreOf = i => { const c = cards[i]; return c.offsetLeft - (track.clientWidth - c.offsetWidth) / 2; };
-    function go(i, instant) {
-      i = Math.max(0, Math.min(cards.length - 1, i));
-      track.scrollTo({ left: centreOf(i), behavior: instant || reduce.matches ? "auto" : "smooth" });
-    }
-
-    function measure() {
-      raf = 0;
-      const r = track.getBoundingClientRect(), cx = r.left + r.width / 2;
-      let best = 0, bestD = Infinity;
+    const step = () => (cards[0].offsetWidth || 300) * 0.74;
+    function render() {
+      const s = step();
       cards.forEach((c, i) => {
-        const b = c.getBoundingClientRect(), d = (b.left + b.width / 2 - cx) / (b.width || 1);
-        c.style.setProperty("--d", Math.min(Math.abs(d), 1.6).toFixed(3));
-        if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
+        const d = n > 1 ? wrap(i - pos) : 0, a = Math.abs(d);
+        const scale = 1 - Math.min(a, 2) * 0.13;
+        const op = a <= reach ? 1 : Math.max(0, (reach + 0.5 - a) / 0.5);
+        c.style.transform = `translate3d(${(d * s).toFixed(2)}px,0,0) scale(${scale.toFixed(4)})`;
+        c.style.opacity = op.toFixed(3);
+        c.style.zIndex = String(100 - Math.round(a * 10));
+        c.style.visibility = op <= 0.01 ? "hidden" : "visible";
+        c.style.setProperty("--d", Math.min(a, 1.6).toFixed(3));
       });
-      if (best !== active) select(best);
-      clearTimeout(settleT); settleT = setTimeout(settle, 140);
+      const now = mod(Math.round(pos), n);
+      if (now !== active) select(now);
     }
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(measure); };
 
     function select(i) {
       active = i;
       cards.forEach((c, k) => { c.classList.toggle("is-active", k === i); if (k !== i) c.classList.remove("is-live"); });
       [...dots.children].forEach((d, k) => { d.classList.toggle("on", k === i); d.setAttribute("aria-current", k === i ? "true" : "false"); });
-      prev.disabled = i === 0; next.disabled = i === cards.length - 1;
-      live.textContent = `Reel ${i + 1} of ${cards.length}`;
+      live.textContent = `Reel ${i + 1} of ${n}`;
       userPaused = false;
     }
 
-    function cmd(i, fn) { const p = players.get(i); try { if (p?.ready) p.player[fn](); } catch {} }
-    function applySound(i) { const p = players.get(i); if (!p?.ready) return; try { if (soundOn) { p.player.unMute(); p.player.setVolume(100); } else p.player.mute(); } catch {} }
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    function animateTo(target, ms = 460) {
+      cancelAnimationFrame(anim);
+      const from = pos, dist = target - from;
+      if (Math.abs(dist) < 0.001) { pos = target; render(); settle(); return; }
+      const dur = reduce.matches ? 160 : Math.min(720, ms + Math.abs(dist) * 90), t0 = performance.now();
+      const tick = now => {
+        const t = Math.min(1, (now - t0) / dur);
+        pos = from + dist * ease(t); render();
+        if (t < 1) anim = requestAnimationFrame(tick);
+        else { pos = mod(Math.round(target), n); render(); settle(); }
+      };
+      anim = requestAnimationFrame(tick);
+    }
+    const goTo = i => animateTo(pos + wrap(i - pos));
+    const nudge = k => animateTo(Math.round(pos) + k);
+
+    // Players -------------------------------------------------------------
+    function cmd(i, fn, ...args) { const p = players.get(i); try { if (p?.ready) return p.player[fn](...args); } catch {} }
+    function applySound(i) {
+      const p = players.get(i); if (!p?.ready) return;
+      try { if (soundOn && unlocked) { p.player.unMute(); p.player.setVolume(100); } else p.player.mute(); } catch {}
+    }
+    function showSoundState() {
+      const waiting = soundOn && !unlocked;
+      sound.classList.toggle("on", soundOn);
+      sound.classList.toggle("needs-tap", waiting);
+      sound.setAttribute("aria-pressed", String(soundOn));
+      sound.querySelector(".reels-ic").replaceWith(svg(soundOn && !waiting ? ICON.sound : ICON.muted));
+      soundLabel.textContent = !soundOn ? "Sound off" : waiting ? "Tap for sound" : "Sound on";
+    }
+    function play(i) {
+      applySound(i); cmd(i, "playVideo");
+      if (soundOn && !unlocked) return;
+      // If the browser refuses sound before the visitor has interacted, keep playing muted and wait for a tap.
+      setTimeout(() => {
+        if (i !== active || !players.get(i)?.ready) return;
+        const st = cmd(i, "getPlayerState");
+        if (soundOn && st !== 1 && st !== 3) { unlocked = false; showSoundState(); applySound(i); cmd(i, "playVideo"); }
+      }, 900);
+    }
 
     function create(i) {
       const YT = window.YT; if (!YT?.Player || players.has(i)) return;
       const card = cards[i], slot = card.querySelector(".reel-player"), holder = h("div");
       slot.replaceChildren(holder);
-      const entry = { ready: false, player: null };
+      const entry = { ready: false, player: null, shown: false, t: 0 };
       players.set(i, entry);
       entry.player = new YT.Player(holder, {
         host: HOST, videoId: ids[i],
-        playerVars: { autoplay: 0, mute: 1, controls: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0, origin: location.origin },
+        playerVars: { autoplay: 0, mute: soundOn && unlocked ? 0 : 1, controls: 0, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0, origin: location.origin },
         events: {
-          onReady: () => { entry.ready = true; const f = entry.player.getIframe?.(); if (f) { f.title = `Reel ${i + 1}`; f.tabIndex = -1; } applySound(i); if (i === active && visible && !userPaused && autoplay()) cmd(i, "playVideo"); },
+          onReady: () => {
+            entry.ready = true;
+            const f = entry.player.getIframe?.(); if (f) { f.title = `Reel ${i + 1}`; f.tabIndex = -1; }
+            if (i === active && visible && !userPaused) play(i); else applySound(i);
+          },
+          onAutoplayBlocked: () => { unlocked = false; showSoundState(); applySound(i); cmd(i, "playVideo"); },
           onStateChange: e => {
             if (e.data === 0) { try { entry.player.seekTo(0, true); if (i === active && visible && !userPaused) entry.player.playVideo(); } catch {} return; }
-            if (e.data === 1 && i === active && !card.classList.contains("is-live")) { clearTimeout(entry.t); entry.t = setTimeout(() => { if (i === active) card.classList.add("is-live"); }, entry.shown ? 1800 : 4200); entry.shown = true; }
+            if (e.data === 1 && i === active && !card.classList.contains("is-live")) {
+              clearTimeout(entry.t);
+              entry.t = setTimeout(() => { if (i === active) card.classList.add("is-live"); }, entry.shown ? 1800 : 4200);
+              entry.shown = true;
+            }
             if (e.data === 1) { card.classList.add("is-playing"); card.classList.remove("is-paused"); if (i !== active || !visible) cmd(i, "pauseVideo"); }
-            else if (e.data === 2) { card.classList.remove("is-playing"); if (i === active) card.classList.add("is-paused"); }
+            else if (e.data === 2) { card.classList.remove("is-playing"); if (i === active && userPaused) card.classList.add("is-paused"); }
           }
         }
       });
     }
 
     function prune() {
-      for (const [i, p] of players) if (Math.abs(i - active) > 2) {
+      for (const [i, p] of players) if (Math.abs(wrap(i - active)) > 1) {
+        clearTimeout(p.t);
         try { p.player.destroy(); } catch {}
         players.delete(i);
-        clearTimeout(p.t);
         cards[i].classList.remove("is-playing", "is-paused", "is-live");
         cards[i].querySelector(".reel-player").replaceChildren();
       }
@@ -201,71 +246,110 @@
       players.forEach((p, i) => { if (i !== active) cmd(i, "pauseVideo"); });
       if (!visible) { cmd(active, "pauseVideo"); return; }
       if (!players.has(active)) create(active);
-      else if (!userPaused && autoplay()) { applySound(active); cmd(active, "playVideo"); }
-      if (!autoplay() && !cards[active].classList.contains("is-playing")) cards[active].classList.add("is-paused");
+      else if (!userPaused) play(active);
       prune();
     }
 
     function toggle() {
       const card = cards[active];
-      if (!players.has(active)) { userPaused = false; create(active); setTimeout(() => cmd(active, "playVideo"), 400); return; }
-      if (card.classList.contains("is-playing")) { userPaused = true; cmd(active, "pauseVideo"); }
-      else { userPaused = false; applySound(active); cmd(active, "playVideo"); }
+      if (!players.has(active)) { userPaused = false; create(active); return; }
+      if (card.classList.contains("is-playing")) { userPaused = true; cmd(active, "pauseVideo"); card.classList.add("is-paused"); }
+      else { userPaused = false; card.classList.remove("is-paused"); play(active); }
     }
 
-    prev.onclick = () => go(active - 1);
-    next.onclick = () => go(active + 1);
-    sound.onclick = () => {
-      soundOn = !soundOn;
-      sound.setAttribute("aria-pressed", String(soundOn));
-      sound.classList.toggle("on", soundOn);
-      sound.querySelector(".reels-ic").replaceWith(svg(soundOn ? ICON.sound : ICON.muted));
-      soundLabel.textContent = soundOn ? "Sound on" : "Sound off";
-      applySound(active);
-      if (soundOn && !cards[active].classList.contains("is-playing")) toggle();
+    // First real interaction anywhere on the page lets the browser play sound.
+    const unlock = e => {
+      if (unlocked || sound.contains(e.target)) return;
+      unlocked = true; showSoundState();
+      if (soundOn) { applySound(active); if (visible && !userPaused) cmd(active, "playVideo"); }
     };
-    track.addEventListener("scroll", onScroll, { passive: true });
-    track.addEventListener("keydown", e => {
-      if (e.key === "ArrowRight") { e.preventDefault(); go(active + 1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); go(active - 1); }
-      if (e.key === " " || e.key === "Enter") { if (e.target === track) { e.preventDefault(); toggle(); } }
+    const UNLOCK = ["pointerdown", "keydown", "touchend"];
+    UNLOCK.forEach(t => document.addEventListener(t, unlock, { capture: true, passive: true }));
+
+    // Controls ------------------------------------------------------------
+    prev.onclick = () => nudge(-1);
+    next.onclick = () => nudge(1);
+    sound.onclick = () => {
+      if (!unlocked) { unlocked = true; soundOn = true; }
+      else soundOn = !soundOn;
+      showSoundState(); applySound(active);
+      if (soundOn && visible && !cards[active].classList.contains("is-playing")) { userPaused = false; settle(); }
+    };
+    stage.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); nudge(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); nudge(-1); }
+      else if ((e.key === " " || e.key === "Enter") && e.target === stage) { e.preventDefault(); toggle(); }
     });
 
-    // Mouse drag (touch already swipes natively).
-    let dragX = 0, dragLeft = 0, dragging = false;
-    track.addEventListener("pointerdown", e => {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
-      dragging = true; moved = false; dragX = e.clientX; dragLeft = track.scrollLeft;
-      track.classList.add("dragging");
+    // Swipe / drag (touch and mouse). Vertical page scrolling stays native.
+    stage.addEventListener("pointerdown", e => {
+      if (n < 2 || (e.pointerType === "mouse" && e.button !== 0)) return;
+      cancelAnimationFrame(anim);
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, pos0: pos, claimed: false, hist: [[performance.now(), pos]] };
+      moved = false;
+      if (e.pointerType === "mouse") e.preventDefault();
     });
-    addEventListener("pointermove", e => {
-      if (!dragging) return;
-      const dx = e.clientX - dragX;
-      if (Math.abs(dx) > 5) moved = true;
-      track.scrollLeft = dragLeft - dx;
+    stage.addEventListener("pointermove", e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.claimed) {
+        if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { drag.claimed = true; moved = true; try { stage.setPointerCapture(e.pointerId); } catch {} stage.classList.add("dragging"); }
+        else if (Math.abs(dy) > 10) { drag = null; animateTo(Math.round(pos)); return; }
+        else return;
+      }
+      pos = drag.pos0 - dx / step();
+      drag.hist.push([performance.now(), pos]); if (drag.hist.length > 6) drag.hist.shift();
+      render();
     });
-    addEventListener("pointerup", () => {
-      if (!dragging) return;
-      dragging = false;
-      track.classList.remove("dragging");
-      go(active);
+    const endDrag = e => {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      const d = drag; drag = null; stage.classList.remove("dragging");
+      if (!d.claimed) return;
+      const [t0, p0] = d.hist[0], [t1, p1] = d.hist[d.hist.length - 1];
+      const v = t1 > t0 ? (p1 - p0) / (t1 - t0) : 0;
+      // Land where the finger left it; a quick flick that didn't reach halfway still moves one reel.
+      const start = Math.round(d.pos0);
+      let target = Math.round(pos);
+      if (target === start && Math.abs(v) > 0.0015) target = start + Math.sign(v);
+      animateTo(target, 380);
       setTimeout(() => { moved = false; }, 0);
+    };
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+    stage.addEventListener("wheel", e => {
+      if (n < 2 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault(); cancelAnimationFrame(anim);
+      pos += e.deltaX / step() / 1.6; render();
+      clearTimeout(wheelT); wheelT = setTimeout(() => animateTo(Math.round(pos), 300), 120);
+    }, { passive: false });
+
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting && e.intersectionRatio >= 0.3 && !document.hidden;
+      if (visible) loadApi().then(() => settle()).catch(() => {});
+      else players.forEach((p, i) => cmd(i, "pauseVideo"));
+    }, { threshold: [0, 0.3, 0.6] });
+    io.observe(root);
+    const onVis = () => { if (document.hidden) cmd(active, "pauseVideo"); else if (visible) settle(); };
+    document.addEventListener("visibilitychange", onVis);
+    addEventListener("resize", render);
+    // The page can be re-rendered (new settings, sign-in): when this carousel leaves the page, release everything.
+    const gone = new MutationObserver(() => {
+      if (root.isConnected) return;
+      gone.disconnect(); io.disconnect(); cancelAnimationFrame(anim);
+      UNLOCK.forEach(t => document.removeEventListener(t, unlock, { capture: true }));
+      document.removeEventListener("visibilitychange", onVis); removeEventListener("resize", render);
+      players.forEach(p => { clearTimeout(p.t); try { p.player.destroy(); } catch {} }); players.clear();
     });
+    gone.observe(document.body, { childList: true, subtree: true });
 
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting && e.intersectionRatio >= 0.35 && !document.hidden;
-      if (visible) { loadApi().then(() => settle()).catch(() => {}); } else cmd(active, "pauseVideo");
-    }, { threshold: [0, 0.35, 0.6] }).observe(root);
-    document.addEventListener("visibilitychange", () => { if (document.hidden) cmd(active, "pauseVideo"); else if (visible) settle(); });
-    addEventListener("resize", () => { go(active, true); onScroll(); });
-
-    requestAnimationFrame(() => { select(0); go(0, true); measure(); });
+    showSoundState();
+    render();
   }
 
   async function mount(stage, list) {
     const root = h("div", { className: "reels" });
     root.dataset.reels = list;
-    root.append(h("div", { className: "reels-viewport" }, h("div", { className: "reels-track loading" }, [0, 1, 2].map(() => h("div", { className: "reel reel-skel" })))));
+    root.append(h("div", { className: "reels-stage loading" }, [-1, 0, 1].map(k => { const c = h("div", { className: "reel reel-skel" }); c.style.setProperty("--k", k); return c; })));
     stage.replaceWith(root);
     let ids = readCache(list);
     try {
