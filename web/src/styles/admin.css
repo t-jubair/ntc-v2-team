@@ -381,3 +381,16 @@ dialog.loader-dialog::backdrop{background:#000;-webkit-backdrop-filter:none;back
  .audit-arrow{display:none}
 }
 @media (max-width:560px){.admin-content .card-actions .btn{width:100%}}
+
+/* ---------- Phase 5: safety + empty states ---------- */
+[data-hold-confirm]{position:relative;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+[data-hold-confirm].holding,[data-hold-confirm].hold-done{background-image:linear-gradient(90deg,rgba(255,255,255,.28) var(--hold-progress,0%),transparent var(--hold-progress,0%))!important}
+[data-hold-confirm].hold-done{box-shadow:0 0 0 2px rgba(57,255,20,.5)}
+.hold-cancel{animation:hold-nudge .3s ease}
+@keyframes hold-nudge{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.admin-content .table-wrap.is-empty table:has(tbody:empty)::after{content:none}
+.admin-content .table-wrap.is-empty{border-bottom-left-radius:0;border-bottom-right-radius:0;margin-bottom:0}
+.admin-content .table-empty{display:grid;justify-items:center;gap:6px;text-align:center;padding:26px 18px 28px;border:1px solid var(--l);border-top:0;border-radius:0 0 16px 16px;background:rgba(255,255,255,.015);margin-bottom:16px}
+.admin-content .table-empty b{color:var(--t);font-size:15px}
+.admin-content .table-empty p{margin:0;color:var(--m);font-size:13px;max-width:460px;line-height:1.5}
+.admin-content .table-empty .btn{margin-top:6px;width:auto}

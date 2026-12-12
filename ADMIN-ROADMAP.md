@@ -3,7 +3,7 @@
 Read this file first. Follow it phase by phase. After each phase: tick items, fill in "Done notes", update "Current state".
 
 ## Current state
-- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). 4B done (v2.11.0). Next: Phase 5 (safety and empty states)
+- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). 4B and 5 done (v2.12.0). Next: Phase 6 (phone pass and final check)
 - **Version:** one shared history in `web/src/js/core/changelog.js` (public footer, What's new, admin sidebar and sign-in). Add a new entry at the top for every release, and bump `VERSION` in `web/sw.js` to match.
 - **Change log:** every added / changed / removed item is listed in `ADMIN-CHANGES.md` (Talha asked for this). Update it every phase.
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
@@ -96,9 +96,10 @@ Phase 4 unified headings, buttons and Site controls. These pages still have the 
 Rule: same inventory check as Phase 4 (no button/field lost), notes in ADMIN-CHANGES.md.
 - Done: baseline of all 27 pages taken before; after: 0 buttons/fields/choices lost, 0 errors; only change = role choices show plain names (same saved values). Phone (500px): no sideways scroll on any of the 12 pages.
 
-## Phase 5: Safety and empty states
-- [ ] 5.1 "Are you sure?" on reject, revoke, delete, ban, bulk actions
-- [ ] 5.2 Every empty table/page: short friendly message + main action button
+## Phase 5: Safety and empty states ✅ (12 Dec 2026, v2.12.0)
+- [x] 5.1 "Are you sure?" on reject, revoke, delete, ban, bulk actions
+- [x] 5.2 Every empty table/page: short friendly message + main action button
+- Done: new `web/src/js/admin/admin-safety.js` (loaded by admin.html). Found and fixed: hold-to-confirm code was never loaded in the admin, so the 3 "Hold to…" buttons fired on one click. Tested on copies of buttons (no handlers) and with form submit swapped for a logger, so nothing was sent to the database. 27 pages, 0 errors; 500px no overflow.
 
 ## Phase 6: Phone pass and final check
 - [ ] 6.1 Every page at 390 px: no sideways scroll, tabs scroll sideways, buttons reachable

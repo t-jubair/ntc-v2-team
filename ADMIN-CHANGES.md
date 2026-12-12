@@ -5,6 +5,38 @@ Newest phase first. "Removed" is always listed, even when empty.
 
 ---
 
+## Phase 5: safety and empty pages, v2.12.0 (12 Dec 2026)
+
+All of this lives in one new file, `web/src/js/admin/admin-safety.js`. It does not change what any button does: it only asks first, and Cancel means nothing happens.
+
+### Removed
+- Nothing.
+- The plain "No records to show" line under empty tables is replaced by a message (below). Typing rankings keeps its own "No typing attempts match." line, unchanged.
+
+### Fixed
+- **"Hold to…" buttons did not need a hold.** The hold code was only loaded on the public site, so in the admin these fired on a single click: "Hold to revoke all sessions" (Admin accounts), "Hold to revoke all active admin sessions" (Security) and "Hold to toggle marks lock" (Judging). Now a press-and-hold of about 1 second is needed, a short tap shows "Press and hold the button to confirm", and keyboard users get an "Are you sure?" window instead.
+
+### Added: "Are you sure?" before
+- Move to trash (Teams & bans, Walk-ins)
+- Reject a Cyber Pass order
+- Revoke a certificate
+- Log a refund (shows amount, person and reason)
+- Bulk "Apply to selected" (shows how many and approve/reject)
+- CSV import "Save validated rows" (shows row count and what is imported)
+- Institution name normalizer (shows old and new name)
+- Sending a notification to a filtered group (shows who gets it)
+- Admin accounts: turning an account off, or giving someone Super Admin
+- Site switches: turning maintenance ON or closing registration
+- Volunteers, Campus Ambassadors and segment registrations: saving a status change to Rejected or Revoked
+- Already asking before this phase, left as they were: payment reject and waive, bans, page-content delete, typing attempt reset, broadcast to everyone.
+
+### Added: empty pages
+- 17 empty tables now say what will appear there, e.g. "No payments waiting", "Inbox is clear", "Trash is empty", "No duplicates found".
+- Shortcut buttons: Add promo code (Promo codes), Add item (Page content), Check site switches (Volunteers, CAs), Open check-in desk (Walk-ins).
+- With a search or filter in use, an empty table says "Nothing matches" instead.
+
+---
+
 ## Phase 4B: inside-page redesign, v2.11.0 (12 Dec 2026)
 
 Checked by recording every button, field and dropdown choice on all 27 pages before, and comparing after.
