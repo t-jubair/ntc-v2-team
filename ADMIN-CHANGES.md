@@ -5,6 +5,38 @@ Newest phase first. "Removed" is always listed, even when empty.
 
 ---
 
+## Phase 4B: inside-page redesign, v2.11.0 (12 Dec 2026)
+
+Checked by recording every button, field and dropdown choice on all 27 pages before, and comparing after.
+
+### Removed
+- Nothing. No button, field or choice was lost on any page.
+
+### Added
+- **Audit log:** "Change" column now lists each changed field as before → after (old in red, new in green), plus a "Show full data" toggle with the complete raw record. Action shows Added / Changed / Deleted tags.
+- **Notifications:** a live line under the filters saying who will receive the message (one participant, everyone matching the filters, or everyone).
+- **Marks & results:** guidance box before a segment is chosen ("Pick a segment to start" / "No segments yet").
+- **Teams & bans:** match count next to the search box; "Banned" tag on banned people.
+- **Security:** an explanation list (who is signed out, nothing is deleted, hold to confirm).
+- **Certificates:** a count in the "Issued certificates" heading; short hints under Record type and Segment.
+
+### Changed (layout only, same actions)
+- **Admin accounts:** form in a labelled card (Username, Password, Role, Account active); role choices show plain names, e.g. "Finance Admin (payments)", with the same saved values; table shows Active/Off tags and plain role names.
+- **Security:** the full-width red bar is now a "Sign out every admin" danger card with a normal-size button.
+- **Judging locks:** labelled Segment dropdown, a status chip (green when open, amber when frozen) and a normal-size hold button, all in one card.
+- **Certificates:** issue form in a two-column labelled card.
+- **Notifications:** two cards side by side, "Who gets it" and "Message".
+- **Bulk tools:** "CSV import preview" and "Bulk registration review" are labelled cards; the loose checkbox is now a "Select all pending in segment" switch.
+- **Cyber Pass:** settings in a "Pass settings" card.
+- **Duplicates:** the institution name fixer is a labelled two-column card.
+- **Check-in desk:** search and scan buttons inside a "Find a participant" card.
+- **Volunteers:** "Find applications" and "Check a volunteer pass" as two side-by-side cards.
+- **Participant directory:** full-width search box; Export CSV moved to the top right.
+- **Teams & bans:** full-width search, person cards with ID chip, name and contact line.
+- On phones, all two-column layouts stack into one column.
+
+---
+
 ## Version label, v2.10.0 (12 Dec 2026)
 
 ### Removed

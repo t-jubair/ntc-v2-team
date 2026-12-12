@@ -3,7 +3,7 @@
 Read this file first. Follow it phase by phase. After each phase: tick items, fill in "Done notes", update "Current state".
 
 ## Current state
-- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). Next: Phase 4B (inside-page redesign), then 5
+- **Phase:** 2, 2B, T, 3 and 4 done + version label (v2.10.0). 4B done (v2.11.0). Next: Phase 5 (safety and empty states)
 - **Version:** one shared history in `web/src/js/core/changelog.js` (public footer, What's new, admin sidebar and sign-in). Add a new entry at the top for every release, and bump `VERSION` in `web/sw.js` to match.
 - **Change log:** every added / changed / removed item is listed in `ADMIN-CHANGES.md` (Talha asked for this). Update it every phase.
 - **Live demo:** https://ntc-v2.me-talhajubair.workers.dev/admin.html (sign in: "Continue with my NTC account")
@@ -79,21 +79,22 @@ Playlist: https://youtube.com/playlist?list=PLAwq-0tI4Axs ("SCPSC NTC 1.0", 3 vi
 - [x] 4.4 Same buttons, spacing, cards and tables everywhere; consistent names ("Typing rankings", no "desk/manager" mix)
 - [x] 4.5 Top bar: "Live data" becomes a real "Updated x min ago" with Refresh
 
-## Phase 4B: Inside-page redesign (found 12 Dec in a page-by-page look)
+## Phase 4B: Inside-page redesign ✅ (12 Dec 2026, v2.11.0)
 Phase 4 unified headings, buttons and Site controls. These pages still have the old layout inside (long full-width stacks, unlabelled dropdowns, raw data):
-- [ ] 4B.1 Audit log: "Change" column shows raw JSON; make it readable (what changed, before → after)
-- [ ] 4B.2 Admin accounts: form in a card with labels, role names in words ("CMS editor" not "cms_editor"), accounts table tidy
-- [ ] 4B.3 Security: the full-width red bar becomes a proper danger card with explanation
-- [ ] 4B.4 Judging locks: label the segment dropdown, explain the state, normal-size "Hold to lock" button
-- [ ] 4B.5 Certificates: issue form with labels in a 2-column card
-- [ ] 4B.6 Marks & results: guidance before a segment is chosen; tidy marks table
-- [ ] 4B.7 Notifications: send form in two columns (who → message), preview of who will receive it
-- [ ] 4B.8 Bulk tools: CSV import and bulk review as two clear cards, labelled controls
-- [ ] 4B.9 Cyber Pass: settings in a card with labels; purchase requests table
-- [ ] 4B.10 Duplicates: institution normalizer as a labelled card
-- [ ] 4B.11 Check-in desk and Volunteers toolbar: tidy search/scan row, clear empty guidance
-- [ ] 4B.12 Participant directory and Teams & bans: proper search box and record cards
+- [x] 4B.1 Audit log: "Change" column shows raw JSON; make it readable (what changed, before → after)
+- [x] 4B.2 Admin accounts: form in a card with labels, role names in words ("CMS editor" not "cms_editor"), accounts table tidy
+- [x] 4B.3 Security: the full-width red bar becomes a proper danger card with explanation
+- [x] 4B.4 Judging locks: label the segment dropdown, explain the state, normal-size "Hold to lock" button
+- [x] 4B.5 Certificates: issue form with labels in a 2-column card
+- [x] 4B.6 Marks & results: guidance before a segment is chosen; tidy marks table
+- [x] 4B.7 Notifications: send form in two columns (who → message), preview of who will receive it
+- [x] 4B.8 Bulk tools: CSV import and bulk review as two clear cards, labelled controls
+- [x] 4B.9 Cyber Pass: settings in a card with labels; purchase requests table
+- [x] 4B.10 Duplicates: institution normalizer as a labelled card
+- [x] 4B.11 Check-in desk and Volunteers toolbar: tidy search/scan row, clear empty guidance
+- [x] 4B.12 Participant directory and Teams & bans: proper search box and record cards
 Rule: same inventory check as Phase 4 (no button/field lost), notes in ADMIN-CHANGES.md.
+- Done: baseline of all 27 pages taken before; after: 0 buttons/fields/choices lost, 0 errors; only change = role choices show plain names (same saved values). Phone (500px): no sideways scroll on any of the 12 pages.
 
 ## Phase 5: Safety and empty states
 - [ ] 5.1 "Are you sure?" on reject, revoke, delete, ban, bulk actions
