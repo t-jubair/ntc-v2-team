@@ -6,3 +6,6 @@ node_modules/
 .claude/
 supabase/supabase/
 web/supabase/
+
+# tool caches
+.wrangler/
